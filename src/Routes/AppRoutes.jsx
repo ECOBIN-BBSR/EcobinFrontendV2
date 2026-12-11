@@ -1,24 +1,92 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
-import Landing from "../pages/Landing";
+import LandingPage from "../pages/landing/LandingPage";
 import Login from "../pages/Login";
 
+import DashboardLayout from "../components/dashboard/DashboardLayout";
+import BuyerDashboard from "../pages/collector/CollectorDashboard";
+import SellerDashboard from "../pages/seller/SellerDashboard";
+import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
+import ProtectedRoutes from "./ProtectedRoutes";
+
+function DashboardAccess({ role }) {
+    return <ProtectedRoutes allowedRoles={[role]} />;
+}
+
 function AppRoutes() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        {/* Landing page */}
-        <Route path="/" element={<Landing />} />
+    return (
+        <Routes>
+            {/* Landing Page */}
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<Login />} />
 
-        {/* Public routes */}
-        <Route path="/login" element={<Login />} />
+            <Route
+    path="/unauthorized"
+    element={<h1>Unauthorized Access</h1>}
+/>
 
-        {/* Unknown routes */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
+            {/* Collector Routes */}
+            <Route element={<DashboardAccess role="COLLECTOR" />}>
+                <Route
+                    path="/collector"
+                    element={<DashboardLayout role="COLLECTOR" />}
+                >
+                    <Route index element={<BuyerDashboard />} />
+                    <Route
+                        path="browse"
+                        element={<RoutePlaceholder title="Browse Products" />}
+                    />
+                    <Route
+                        path="my-bids"
+                        element={<RoutePlaceholder title="My Bids" />}
+                    />
+                    <Route
+                        path="my-pickups"
+                        element={<RoutePlaceholder title="My Pickups" />}
+                    />
+                    <Route
+                        path="my-chats"
+                        element={<RoutePlaceholder title="My Chats" />}
+                    />
+                </Route>
+            </Route>
+
+            {/* Seller Routes */}
+            <Route element={<DashboardAccess role="SELLER" />}>
+                <Route
+                    path="/seller"
+                    element={<DashboardLayout role="SELLER" />}
+                >
+                    <Route index element={<SellerDashboard />} />
+                    <Route
+                        path="my-products"
+                        element={<RoutePlaceholder title="My Products" />}
+                    />
+                    <Route
+                        path="bids"
+                        element={<RoutePlaceholder title="Bids" />}
+                    />
+                    <Route
+                        path="bids"
+                        element={<RoutePlaceholder title="Bids" />}
+                    />
+                    <Route
+                        path="pickups"
+                        element={<RoutePlaceholder title="Pickups" />}
+                    />
+                    <Route
+                        path="chats"
+                        element={<RoutePlaceholder title="Chats" />}
+                    />
+                </Route>
+            </Route>
+
+            {/* Invalid routes */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+
+        </Routes>
+    );
 }
 
 export default AppRoutes;
