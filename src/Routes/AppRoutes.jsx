@@ -27,10 +27,10 @@ function AppRoutes() {
 />
 
             {/* Collector Routes */}
-            <Route element={<DashboardAccess role="COLLECTOR" />}>
+            <Route element={<DashboardAccess role="Collector" />}>
                 <Route
                     path="/collector"
-                    element={<DashboardLayout role="COLLECTOR" />}
+                    element={<DashboardLayout role="Collector" />}
                 >
                     <Route index element={<BuyerDashboard />} />
                     <Route
@@ -53,10 +53,10 @@ function AppRoutes() {
             </Route>
 
             {/* Seller Routes */}
-            <Route element={<DashboardAccess role="SELLER" />}>
+            <Route element={<DashboardAccess role="Seller" />}>
                 <Route
                     path="/seller"
-                    element={<DashboardLayout role="SELLER" />}
+                    element={<DashboardLayout role="Seller" />}
                 >
                     <Route index element={<SellerDashboard />} />
                     <Route

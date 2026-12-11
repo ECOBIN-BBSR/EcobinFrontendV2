@@ -16,7 +16,7 @@ function FormInput({
         type={type}
         placeholder={placeholder}
         value={value}
-        onChange={onChange}
+        onChange={(e) => onChange(e.target.value)}
         required={required}
         autoComplete={autoComplete}
       />

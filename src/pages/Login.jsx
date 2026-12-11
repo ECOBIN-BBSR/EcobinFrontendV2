@@ -28,9 +28,9 @@ function Login() {
       const result = await login({ email, password });
 
       if (result.accountType === "Seller") {
-        navigate("/seller/dashboard", { replace: true });
+        navigate("/seller", { replace: true });
       } else if (result.accountType === "Collector") {
-        navigate("/collector/dashboard", { replace: true });
+        navigate("/collector", { replace: true });
       } else {
         setError("Unknown account type.");
       }

@@ -13,7 +13,7 @@ import {
 
 const navigation = {
 
-    COLLECTOR: [
+    Collector: [
         {
             name: "Dashboard",
             path: "/collector",
@@ -41,7 +41,7 @@ const navigation = {
         }
     ],
 
-    SELLER: [
+    Seller: [
         {
             name: "Dashboard",
             path: "/seller",
