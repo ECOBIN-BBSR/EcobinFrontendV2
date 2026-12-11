@@ -1,11 +1,11 @@
 
 import { useNavigate } from "react-router-dom";
 
-import HeroSection from "../components/landing/HeroSection";
-import HeroIllustration from "../components/landing/HeroIllustration";
-import FeatureStrip from "../components/landing/FeatureStrip";
+import HeroSection from "../../components/landing/HeroSection";
+import HeroIllustration from "../../components/landing/HeroIllustration";
+import FeatureStrip from "../../components/landing/FeatureStrip";
 
-import "../Styles/landing.css";
+import "../../Styles/landing.css";
 
 function Landing() {
   const navigate = useNavigate();
