@@ -11,10 +11,6 @@ import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 
 function DashboardAccess({ role }) {
-    if (import.meta.env.DEV) {
-        return <Outlet />;
-    }
-
     return <ProtectedRoutes allowedRoles={[role]} />;
 }
 
@@ -25,6 +21,10 @@ function AppRoutes() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<Login />} />
 
+            <Route
+    path="/unauthorized"
+    element={<h1>Unauthorized Access</h1>}
+/>
 
             {/* Collector Routes */}
             <Route element={<DashboardAccess role="COLLECTOR" />}>

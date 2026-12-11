@@ -10,11 +10,23 @@ import {
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(
+    import.meta.env.DEV
+        ? {
+            userId: 1,
+            name: "Test Seller",
+            email: "seller@test.com",
+            accountType: "SELLER", // Or COLLECTOR
+        }
+        : null
+);
+
+const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const initializeAuth = async () => {
+      if (import.meta.env.DEV) return;
+
       try {
         const result = await refreshToken();
 
