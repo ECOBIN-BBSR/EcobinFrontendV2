@@ -1,9 +1,8 @@
-
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import LandingPage from "../pages/landing/LandingPage";
 import Login from "../pages/Login";
-
+import MyAccount from "../pages/account/MyAccount";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import BuyerDashboard from "../pages/collector/CollectorDashboard";
 import SellerDashboard from "../pages/seller/SellerDashboard";
@@ -47,8 +46,9 @@ function AppRoutes() {
                     />
                     <Route
                         path="my-chats"
-                        element={<RoutePlaceholder title="My Chats" />}
-                    />
+                        element={<RoutePlaceholder title="My Chats" />}/>
+                    <Route path="my-account" element={<MyAccount />}
+                />
                 </Route>
             </Route>
 
@@ -79,6 +79,7 @@ function AppRoutes() {
                         path="chats"
                         element={<RoutePlaceholder title="Chats" />}
                     />
+                    <Route path="my-account" element={<MyAccount />}/>
                 </Route>
             </Route>
 
