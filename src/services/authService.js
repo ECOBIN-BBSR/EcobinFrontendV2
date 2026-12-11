@@ -1,39 +1,38 @@
 
 import api, {
-  setAccessToken,
-  clearAccessToken,
+    setAccessToken,
+    clearAccessToken,
+    refreshAccessToken,
 } from "./api";
 
 export const registerSeller = async (data) => {
-  const response = await api.post("/auth/register/seller", data);
-  return response.data;
+    const response = await api.post("/auth/register/seller", data);
+    return response.data;
 };
 
 export const registerCollector = async (data) => {
-  const response = await api.post("/auth/register/collector", data);
-  return response.data;
+    const response = await api.post("/auth/register/collector", data);
+    return response.data;
 };
 
 export const login = async (data) => {
-  const response = await api.post("/auth/login", data);
+    const response = await api.post("/auth/login", data);
 
-  setAccessToken(response.data.accessToken);
+    setAccessToken(response.data.accessToken);
 
-  return response.data;
+    return response.data;
 };
 
 export const refreshToken = async () => {
-  const response = await api.post("/auth/refresh");
+    const result = await refreshAccessToken();
 
-  setAccessToken(response.data.accessToken);
-
-  return response.data;
+    return result;
 };
 
 export const logout = async () => {
-  try {
-    await api.post("/auth/logout");
-  } finally {
-    clearAccessToken();
-  }
+    try {
+        await api.post("/auth/logout");
+    } finally {
+        clearAccessToken();
+    }
 };
