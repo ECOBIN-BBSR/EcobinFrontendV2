@@ -44,7 +44,7 @@ function AddProduct({ onSubmit }) {
     const deadlineInputRef = useRef(null);
 
     const [formData, setFormData] = useState({
-        title: "",
+        name: "",
         description: "",
         category: "",
         condition: "",
@@ -147,7 +147,7 @@ function AddProduct({ onSubmit }) {
 
         const payload = {
             ...formData,
-            title: formData.title.trim(),
+            name: formData.name.trim(),
             description: formData.description.trim(),
             brand: formData.brand.trim(),
             model: formData.model.trim(),
@@ -164,7 +164,7 @@ function AddProduct({ onSubmit }) {
             }
 
             setFormData({
-                title: "",
+                name: "",
                 description: "",
                 category: "",
                 condition: "",
@@ -211,9 +211,9 @@ function AddProduct({ onSubmit }) {
                     <input
                         id="product-title"
                         type="text"
-                        name="title"
+                        name="name"
                         placeholder="e.g. Dell Inspiron 15 Laptop"
-                        value={formData.title}
+                        value={formData.name}
                         onChange={handleChange}
                         required
                     />
