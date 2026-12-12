@@ -16,7 +16,10 @@ body,
     background: #f5f7fa;
 }
 
-/* TOPBAR */
+
+/* ================================
+   TOPBAR
+================================ */
 
 .topbar {
     height: 65px;
@@ -32,34 +35,199 @@ body,
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 25px;
+    padding: 0 28px;
 
-    background: white;
-    border-bottom: 1px solid #e5e7eb;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e5eee8;
+
+    box-shadow: 0 2px 8px rgba(15, 50, 30, 0.04);
 }
 
-.topbar-left,
+/* LEFT SECTION */
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar-brand {
+    margin: 0;
+
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+
+    color: #14532d;
+}
+
+/* RIGHT SECTION */
+
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 }
 
-.topbar-left h2 {
-    font-size: 21px;
-    margin: 0;
-    color: #073763;
-}
+/* COMMON BUTTON STYLING */
 
 .menu-button,
 .topbar-icon,
-.profile-button {
-    border: none;
-    background: transparent;
-    cursor: pointer;
+.profile-button,
+.logout-button {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+
+    border: none;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* MENU BUTTON */
+
+.menu-button {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    background: transparent;
+    color: #374151;
+}
+
+.menu-button:hover {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+/* NOTIFICATION BUTTON */
+
+.topbar-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: transparent;
+    color: #4b5563;
+}
+
+.topbar-icon:hover {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+/* PROFILE BUTTON */
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 13px;
+
+    border-radius: 9px;
+
+    background: transparent;
+    color: #374151;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-button:hover {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 14px;
+
+    border-radius: 9px;
+
+    background: #fff5f5;
+    color: #dc2626;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 1px solid #fee2e2;
+}
+
+.logout-button:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.topbar button:focus-visible {
+    outline: 2px solid #16a34a;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .topbar-brand {
+        font-size: 21px;
+    }
+
+    .profile-button span {
+        display: none;
+    }
+
+    .profile-button {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .logout-button span {
+        display: none;
+    }
+
+    .logout-button {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .topbar-brand {
+        font-size: 19px;
+    }
 }
 
 /* SIDEBAR */
