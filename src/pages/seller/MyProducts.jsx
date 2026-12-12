@@ -7,7 +7,7 @@ import { getProductsByUser } from "../../services/productService";
 
 import ProductOverview from "../../components/products/ProductOverview";
 
-import "../../Styles/myProducts.css";
+import "../../Styles/products/myProducts.css";
 
 function MyProducts() {
     const navigate = useNavigate();

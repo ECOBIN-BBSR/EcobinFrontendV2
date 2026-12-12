@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Package } from "lucide-react";
 
-import "../../Styles/productCards.css";
+import "../../Styles/products/productCards.css";
 
 function ProductOverview({ product, onViewDetails }) {
     const [imageFailed, setImageFailed] = useState(false);
