@@ -1,14 +1,14 @@
 
 import { NavLink } from "react-router-dom";
+
 import {
     LayoutDashboard,
     Package,
     Search,
     Gavel,
-    ShoppingBag,
-    PlusCircle,
-    ClipboardList,
-    User
+    MessageCircle,
+    Truck,
+    ClipboardList
 } from "lucide-react";
 
 const navigation = {
@@ -29,15 +29,15 @@ const navigation = {
             path: "/collector/my-bids",
             icon: Gavel
         },
-                {
+        {
             name: "My Chats",
             path: "/collector/my-chats",
-            icon: User
+            icon: MessageCircle
         },
         {
             name: "My Pickups",
             path: "/collector/my-pickups",
-            icon: User
+            icon: Truck
         }
     ],
 
@@ -57,10 +57,10 @@ const navigation = {
             path: "/seller/bids",
             icon: Gavel
         },
-                {
+        {
             name: "Chats",
             path: "/seller/chats",
-            icon: User
+            icon: MessageCircle
         },
         {
             name: "Pickups",
@@ -71,7 +71,7 @@ const navigation = {
 
 };
 
-function Sidebar({ role, collapsed, activePath }) {
+function Sidebar({ role, collapsed }) {
 
     const items = navigation[role] || [];
 
@@ -80,33 +80,42 @@ function Sidebar({ role, collapsed, activePath }) {
 
             <div className="sidebar-content">
 
-                {items.map((item) => {
+                <div className="sidebar-section-label">
+                    MENU
+                </div>
 
-                    const Icon = item.icon;
+                <nav className="sidebar-navigation">
 
-                    return (
-                        <NavLink
-                            key={item.path}
-                            to={item.path}
-                            end={item.path === `/${role.toLowerCase()}`}
-                            className={({ isActive }) =>
-                                `sidebar-link ${
-                                    isActive || item.path === activePath
-                                        ? "active"
-                                        : ""
-                                }`
-                            }
-                            title={collapsed ? item.name : ""}
-                        >
-                            <Icon size={20} />
+                    {items.map((item) => {
 
-                            {!collapsed && (
-                                <span>{item.name}</span>
-                            )}
+                        const Icon = item.icon;
 
-                        </NavLink>
-                    );
-                })}
+                        return (
+                            <NavLink
+                                key={item.path}
+                                to={item.path}
+                                end={item.path === `/${role.toLowerCase()}`}
+                                className={({ isActive }) =>
+                                    `sidebar-link ${isActive ? "active" : ""}`
+                                }
+                                title={collapsed ? item.name : undefined}
+                                aria-label={item.name}
+                            >
+                                <span className="sidebar-icon">
+                                    <Icon size={20} strokeWidth={2} />
+                                </span>
+
+                                {!collapsed && (
+                                    <span className="sidebar-link-text">
+                                        {item.name}
+                                    </span>
+                                )}
+
+                            </NavLink>
+                        );
+                    })}
+
+                </nav>
 
             </div>
 
