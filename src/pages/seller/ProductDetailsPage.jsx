@@ -3,6 +3,7 @@ import { ArrowLeft, Package, RefreshCw } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import ProductDetails from "../../components/products/ProductDetails";
+import ProductBidPanel from "../../components/products/ProductBidPanel";
 import { getProductById } from "../../services/productService";
 
 import "../../Styles/products/productDetailsPage.css";
@@ -11,7 +12,8 @@ function ProductDetailsPage({
     backPath = "/seller/my-products",
     backLabel = "My Products",
     description = "Review your listing and keep track of its activity.",
-    bidsPath = "/seller/bids"
+    bidsPath = "/seller/bids",
+    showBidPanel = false
 }) {
     const { productId } = useParams();
     const navigate = useNavigate();
@@ -109,6 +111,10 @@ function ProductDetailsPage({
                         })
                     }
                 />
+            )}
+
+            {!loading && !error && product && showBidPanel && (
+                <ProductBidPanel product={product} />
             )}
         </div>
     );

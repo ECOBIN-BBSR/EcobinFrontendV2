@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import LandingPage from "../pages/landing/LandingPage";
 import Login from "../pages/Login";
@@ -49,6 +49,7 @@ function AppRoutes() {
                                 backLabel="Browse Products"
                                 description="Explore this product's details and listing information."
                                 bidsPath="/collector/my-bids"
+                                showBidPanel
                             />
                         }
                     />
