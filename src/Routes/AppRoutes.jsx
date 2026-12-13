@@ -11,7 +11,7 @@ import AddProductPage from "../pages/seller/AddProductPage";
 import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
 import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
-import SellerPickups from "../pages/seller/sellerPickups";
+import SellerPickups from "../pages/seller/SellerPickups"
 
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;

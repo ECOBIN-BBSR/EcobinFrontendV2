@@ -9,13 +9,13 @@ import {
 
 import { getProductsByUser } from "../../services/productService";
 import { useAuth } from "../../context/AuthContext";
-
-import PickupStats from "../../components/seller/Pickup/PickupStats";
-import PickupToolbar from "../../components/seller/Pickup/PickupToolbar";
-import PickupList from "../../components/seller/Pickup/PickupList";
-import CreatePickupModal from "../../components/seller/Pickup/CreatePickupModal";
-import PickupDetailsModal from "../../components/seller/Pickup/PickupDetailsModal";
-import CancelPickupModal from "../../components/seller/Pickup/CancelPickupModal";
+import { getAllCollectors } from "../../services/userServices";
+import PickupStats from "../../components/seller/pickup/PickupStats";
+import PickupToolbar from "../../components/seller/pickup/PickupToolbar";
+import PickupList from "../../components/seller/pickup/PickupList";
+import CreatePickupModal from "../../components/seller/pickup/CreatePickupModal";
+import PickupDetailsModal from "../../components/seller/pickup/PickupDetailsModal";
+import CancelPickupModal from "../../components/seller/pickup/CancelPickupModal";
 
 import "../../Styles/seller/sellerPickups.css";
 
@@ -29,13 +29,16 @@ function SellerPickups() {
 
     const [deliveries, setDeliveries] = useState([]);
     const [products, setProducts] = useState([]);
+    const [collectors, setCollectors] = useState([]);
 
     const [loading, setLoading] = useState(true);
     const [productsLoading, setProductsLoading] = useState(false);
+    const [collectorsLoading, setCollectorsLoading] = useState(false);
     const [submitting, setSubmitting] = useState(false);
 
     const [error, setError] = useState("");
     const [productsError, setProductsError] = useState("");
+    const [collectorsError, setCollectorsError] = useState("");
 
     const [search, setSearch] = useState("");
     const [activeFilter, setActiveFilter] = useState("All");
@@ -103,6 +106,29 @@ function SellerPickups() {
             setProductsLoading(false);
         }
     }, [user?.userId]);
+
+    // Fetch all collectors
+    useEffect(() => {
+        const fetchCollectors = async () => {
+            try {
+                setCollectorsLoading(true);
+                setCollectorsError("");
+
+                const result = await getAllCollectors();
+
+                setCollectors(Array.isArray(result) ? result : []);
+            } catch (err) {
+                setCollectorsError(
+                    err.response?.data?.message ||
+                    "Unable to load collectors."
+                );
+            } finally {
+                setCollectorsLoading(false);
+            }
+        };
+
+        fetchCollectors();
+    }, []);
 
     // Dashboard statistics
     const stats = useMemo(() => ({
@@ -341,6 +367,9 @@ function SellerPickups() {
                     products={products}
                     productsLoading={productsLoading}
                     productsError={productsError}
+                    collectors={collectors}
+                    collectorsLoading={collectorsLoading}
+                    collectorsError={collectorsError}
                     submitting={submitting}
                     onClose={closeCreateModal}
                     onSubmit={handleCreatePickup}

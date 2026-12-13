@@ -4,3 +4,8 @@ export const getMyProfile = async () => {
   const response = await api.get("/users/me");
   return response.data;
 };
+
+export const getAllCollectors = async () => {
+    const response = await api.get("/users/collectors");
+    return response.data;
+};
