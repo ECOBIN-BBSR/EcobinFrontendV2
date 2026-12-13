@@ -1,15 +1,21 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Package, RefreshCw } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import ProductDetails from "../../components/products/ProductDetails";
 import { getProductById } from "../../services/productService";
 
 import "../../Styles/products/productDetailsPage.css";
 
-function ProductDetailsPage() {
+function ProductDetailsPage({
+    backPath = "/seller/my-products",
+    backLabel = "My Products",
+    description = "Review your listing and keep track of its activity.",
+    bidsPath = "/seller/bids"
+}) {
     const { productId } = useParams();
     const navigate = useNavigate();
+    const location = useLocation();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -57,14 +63,17 @@ function ProductDetailsPage() {
 
     return (
         <div className="product-details-page">
-            <Link className="product-details-backlink" to="/seller/my-products">
+            <Link
+                className="product-details-backlink"
+                to={location.state?.backTo || backPath}
+            >
                 <ArrowLeft size={17} aria-hidden="true" />
-                <span>Back to My Products</span>
+                <span>Back to {backLabel}</span>
             </Link>
 
             <header className="product-details-page-header">
                 <h1>Product details</h1>
-                <p>Review your listing and keep track of its activity.</p>
+                <p>{description}</p>
             </header>
 
             {loading && (
@@ -95,7 +104,7 @@ function ProductDetailsPage() {
                     key={product.id || productId}
                     product={product}
                     onViewBids={() =>
-                        navigate("/seller/bids", {
+                        navigate(bidsPath, {
                             state: { productId: product.id }
                         })
                     }

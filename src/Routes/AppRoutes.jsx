@@ -9,6 +9,7 @@ import SellerDashboard from "../pages/seller/SellerDashboard";
 import MyProducts from "../pages/seller/MyProducts";
 import AddProductPage from "../pages/seller/AddProductPage";
 import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
+import BrowseProductsPage from "../pages/collector/BrowseProductsPage";
 import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/sellerPickups";
@@ -38,7 +39,18 @@ function AppRoutes() {
                     <Route index element={<BuyerDashboard />} />
                     <Route
                         path="browse"
-                        element={<RoutePlaceholder title="Browse Products" />}
+                        element={<BrowseProductsPage />}
+                    />
+                    <Route
+                        path="browse/:productId"
+                        element={
+                            <ProductDetailsPage
+                                backPath="/collector/browse"
+                                backLabel="Browse Products"
+                                description="Explore this product's details and listing information."
+                                bidsPath="/collector/my-bids"
+                            />
+                        }
                     />
                     <Route
                         path="my-bids"

@@ -23,7 +23,7 @@ export const AuthProvider = ({ children }) => {
             userId: 1,
             name: "Test Seller",
             email: "seller@test.com",
-            accountType: "Seller", // Or COLLECTOR
+            accountType: "Collector", // Or COLLECTOR
         }
         : null
     );
