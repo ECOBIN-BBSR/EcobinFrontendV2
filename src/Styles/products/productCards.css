@@ -325,6 +325,20 @@
 }
 
 @media (max-width: 760px) {
+    .product-bid-panel {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .product-bid-panel-action {
+        align-items: stretch;
+    }
+
+    .product-bid-panel-action .product-details-button {
+        width: 100%;
+    }
+
     .product-details-card {
         grid-template-columns: 1fr;
     }

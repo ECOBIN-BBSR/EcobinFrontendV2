@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import LandingPage from "../pages/landing/LandingPage";
 import Login from "../pages/Login";
@@ -9,6 +9,7 @@ import SellerDashboard from "../pages/seller/SellerDashboard";
 import MyProducts from "../pages/seller/MyProducts";
 import AddProductPage from "../pages/seller/AddProductPage";
 import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
+import BrowseProductsPage from "../pages/collector/BrowseProductsPage";
 import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/SellerPickups"
@@ -39,7 +40,19 @@ function AppRoutes() {
                     <Route index element={<BuyerDashboard />} />
                     <Route
                         path="browse"
-                        element={<RoutePlaceholder title="Browse Products" />}
+                        element={<BrowseProductsPage />}
+                    />
+                    <Route
+                        path="browse/:productId"
+                        element={
+                            <ProductDetailsPage
+                                backPath="/collector/browse"
+                                backLabel="Browse Products"
+                                description="Explore this product's details and listing information."
+                                bidsPath="/collector/my-bids"
+                                showBidPanel
+                            />
+                        }
                     />
                     <Route
                         path="my-bids"
