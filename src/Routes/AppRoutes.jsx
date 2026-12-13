@@ -12,6 +12,7 @@ import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
 import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/SellerPickups"
+import CollectorPickups from "../pages/collector/CollectorPickups";
 
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
@@ -52,6 +53,10 @@ function AppRoutes() {
                         path="my-chats"
                         element={<RoutePlaceholder title="My Chats" />}/>
                     <Route path="my-account" element={<MyAccount />}
+                />
+                <Route
+                    path="pickups"
+                    element={<CollectorPickups />}
                 />
                 </Route>
             </Route>

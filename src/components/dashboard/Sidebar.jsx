@@ -36,7 +36,7 @@ const navigation = {
         },
         {
             name: "My Pickups",
-            path: "/collector/my-pickups",
+            path: "/collector/pickups",
             icon: User
         }
     ],
