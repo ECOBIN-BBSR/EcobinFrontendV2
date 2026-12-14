@@ -489,7 +489,7 @@
 .how-eyebrow {
   display: inline-block;
   color: #20bd50;
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 1.8px;
   margin-bottom: 12px;
@@ -546,7 +546,7 @@
 
 .process-item h3 {
   color: #17452a;
-  font-size: 19px;
+  font-size: 24px;
   font-weight: 700;
   margin: 0 0 9px;
 }
@@ -1585,4 +1585,98 @@
   .footer-column a {
     font-size: 14px;
   }
+}
+
+/* =====================================
+   LANDING PAGE STICKY NAVBAR
+===================================== */
+
+.landing-navbar {
+  position: sticky;
+  top: 12px;
+  z-index: 1000;
+
+  width: calc(100% - 64px);
+  margin: 12px auto;
+
+  background: rgba(226, 242, 229, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(190, 220, 195, 0.5);
+  border-radius: 20px;
+
+  box-shadow: 0 6px 24px rgba(35, 75, 45, 0.07);
+  box-sizing: border-box;
+}
+
+.landing-navbar-inner {
+  width: 100%;
+  max-width: none;
+
+  min-height: 64px;
+  padding: 0 clamp(28px, 4vw, 65px);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+}
+
+.landing-navbar-logo {
+  color: #14532d;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.landing-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.landing-navbar-links a {
+  color: #355b40;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.landing-navbar-links a:hover {
+  color: #16803d;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .landing-navbar {
+    width: calc(100% - 24px);
+    top: 8px;
+    margin: 8px auto;
+    border-radius: 15px;
+  }
+
+  .landing-navbar-inner {
+    min-height: 58px;
+    padding: 0 16px;
+  }
+
+  .landing-navbar-logo {
+    font-size: 20px;
+  }
+
+  .landing-navbar-links {
+    gap: 12px;
+  }
+
+  .landing-navbar-links a {
+    font-size: 11px;
+  }
+}
+html {
+  scroll-behavior: smooth;
 }

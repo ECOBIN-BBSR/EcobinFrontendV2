@@ -6,6 +6,8 @@ import HeroIllustration from "../../components/landing/HeroIllustration";
 import FeatureStrip from "../../components/landing/FeatureStrip";
 import "../../Styles/landing.css";
 
+import LandingNavbar from "../../components/landing/LandingNavbar";
+
 import {
   Smartphone,
   Laptop,
@@ -33,7 +35,7 @@ function Landing() {
       <main className="landing-container">
 
         {/* SECTION 1: Hero */}
-        <section className="hero-section">
+        <section className="hero-section" id="home">
 
           <HeroSection
             onStartSelling={handleLoginNavigation}
@@ -47,12 +49,13 @@ function Landing() {
           />
 
         </section>
-
+        {/* Navigation Bar */}
+        <LandingNavbar />
         {/* Feature Strip */}
         <FeatureStrip />
 
         {/* SECTION 2: Seller and Buyer */}
-        <section className="audience-section" id="audience">
+        <section className="audience-section" id="about-us">
 
           <div className="audience-heading">
             <h2>One platform. Two possibilities.</h2>
