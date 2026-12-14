@@ -1,4 +1,15 @@
-import { X } from "lucide-react";
+
+import {
+    X,
+    MapPin,
+    CalendarDays,
+    Clock,
+    User,
+    Mail,
+    Phone,
+    Truck,
+    Package
+} from "lucide-react";
 
 const getValue = (obj, ...keys) => {
     for (const key of keys) {
@@ -10,80 +21,334 @@ const getValue = (obj, ...keys) => {
     return null;
 };
 
-const formatDate = date => {
-    if (!date) return "Not available";
+function Detail({ label, value }) {
+    return (
+        <div className="pickup-detail-row">
+            <span>{label}</span>
+            <strong>{value ?? "Not available"}</strong>
+        </div>
+    );
+}
 
-    return new Date(date).toLocaleString("en-IN", {
+function formatDateTime(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return date.toLocaleString("en-IN", {
         dateStyle: "medium",
         timeStyle: "short"
     });
-};
+}
 
 function PickupDetailsModal({ delivery, onClose }) {
-    const schedules = getValue(
-        delivery,
-        "proposedSchedules",
-        "ProposedSchedules"
-    ) || [];
+    const id = getValue(delivery, "id", "Id");
+    const status = getValue(delivery, "status", "Status");
 
-    const details = [
-        ["Product ID", getValue(delivery, "productId", "ProductId")],
-        ["Collector ID", getValue(delivery, "collectorId", "CollectorId") ?? "Not assigned"],
-        ["Pickup Address", getValue(delivery, "pickupAddress", "PickupAddress")],
-        ["Status", getValue(delivery, "status", "Status")],
-        ["Notes", getValue(delivery, "notes", "Notes") || "No notes"],
-        ["Created At", formatDate(getValue(delivery, "createdAt", "CreatedAt"))]
-    ];
+    // Already enriched in SellerPickups.jsx
+    const collector = getValue(delivery, "collector", "Collector");
+
+    const schedules =
+        getValue(
+            delivery,
+            "proposedSchedules",
+            "ProposedSchedules",
+            "scheduleOptions",
+            "ScheduleOptions"
+        ) || [];
+
+    const histories =
+        getValue(
+            delivery,
+            "statusHistories",
+            "StatusHistories"
+        ) || [];
 
     return (
         <div className="pickup-modal-overlay">
             <div className="pickup-modal">
+
+                {/* Header */}
                 <div className="pickup-modal-header">
                     <div>
                         <h2>Pickup Details</h2>
-                        <p>
-                            Request #{getValue(delivery, "id", "Id")}
-                        </p>
+                        <p>Request #{id}</p>
                     </div>
 
                     <button type="button" onClick={onClose}>
-                        <X />
+                        <X size={21} />
                     </button>
                 </div>
 
                 <div className="pickup-details-body">
-                    {details.map(([label, value]) => (
-                        <div className="pickup-detail-row" key={label}>
-                            <span>{label}</span>
-                            <strong>{value ?? "Not available"}</strong>
-                        </div>
-                    ))}
 
-                    <h3>Proposed Schedules</h3>
+                    {/* Collector Information */}
+                    <h3>
+                        <Truck
+                            size={17}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
+                        />
+                        Collector Information
+                    </h3>
+
+                    {collector ? (
+                        <>
+                            <Detail
+                                label="Collector ID"
+                                value={getValue(collector, "id", "Id")}
+                            />
+
+                            <div className="pickup-detail-row">
+                                <span>Name</span>
+                                <strong>
+                                    <User
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {getValue(collector, "name", "Name") ?? "Not available"}
+                                </strong>
+                            </div>
+
+                            <div className="pickup-detail-row">
+                                <span>Email</span>
+                                <strong>
+                                    <Mail
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {getValue(collector, "email", "Email") ?? "Not available"}
+                                </strong>
+                            </div>
+
+                            <div className="pickup-detail-row">
+                                <span>Phone</span>
+                                <strong>
+                                    <Phone
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {getValue(collector, "phone", "Phone") ?? "Not available"}
+                                </strong>
+                            </div>
+
+                            <div className="pickup-detail-row">
+                                <span>Address</span>
+                                <strong>
+                                    <MapPin
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {getValue(collector, "address", "Address") ?? "Not available"}
+                                </strong>
+                            </div>
+                        </>
+                    ) : (
+                        <p>
+                            {getValue(delivery, "collectorId", "CollectorId")
+                                ? "Collector information unavailable."
+                                : "No collector assigned yet."}
+                        </p>
+                    )}
+
+                    {/* Delivery Information */}
+                    <h3>
+                        <Package
+                            size={17}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
+                        />
+                        Delivery Information
+                    </h3>
+
+                    <Detail
+                        label="Delivery ID"
+                        value={id}
+                    />
+
+                    <Detail
+                        label="Product ID"
+                        value={getValue(delivery, "productId", "ProductId")}
+                    />
+
+                    <Detail
+                        label="Collector ID"
+                        value={getValue(delivery, "collectorId", "CollectorId")}
+                    />
+
+                    <Detail
+                        label="Status"
+                        value={status}
+                    />
+
+                    <Detail
+                        label="Pickup Address"
+                        value={getValue(delivery, "pickupAddress", "PickupAddress")}
+                    />
+
+                    <Detail
+                        label="Notes"
+                        value={getValue(delivery, "notes", "Notes") || "No notes"}
+                    />
+
+                    <Detail
+                        label="Selected Schedule ID"
+                        value={getValue(
+                            delivery,
+                            "selectedScheduleId",
+                            "SelectedScheduleId"
+                        )}
+                    />
+
+                    <Detail
+                        label="Created At"
+                        value={formatDateTime(
+                            getValue(delivery, "createdAt", "CreatedAt")
+                        )}
+                    />
+
+                    <Detail
+                        label="Updated At"
+                        value={formatDateTime(
+                            getValue(delivery, "updatedAt", "UpdatedAt")
+                        )}
+                    />
+
+                    {/* Proposed Schedules */}
+                    <h3>
+                        <CalendarDays
+                            size={17}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
+                        />
+                        Proposed Schedules
+                    </h3>
 
                     {schedules.length === 0 && (
                         <p>No proposed schedules available.</p>
                     )}
 
-                    {schedules.map((schedule, index) => (
+                    {schedules.map((schedule, index) => {
+                        const scheduleId = getValue(schedule, "id", "Id");
+
+                        return (
+                            <div
+                                className="pickup-detail-schedule"
+                                key={scheduleId ?? index}
+                            >
+                                <strong>
+                                    Schedule {scheduleId ? `#${scheduleId}` : index + 1}
+                                </strong>
+
+                                <p>
+                                    <Clock
+                                        size={13}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 5
+                                        }}
+                                    />
+                                    Start: {formatDateTime(
+                                        getValue(schedule, "startAt", "StartAt")
+                                    )}
+                                </p>
+
+                                <p>
+                                    End: {formatDateTime(
+                                        getValue(schedule, "endAt", "EndAt")
+                                    )}
+                                </p>
+
+                                <p>
+                                    Created by: {
+                                        getValue(
+                                            schedule,
+                                            "createdByUserId",
+                                            "CreatedByUserId"
+                                        ) ?? "Not available"
+                                    }
+                                </p>
+                            </div>
+                        );
+                    })}
+
+                    {/* Status History */}
+                    <h3>Status History</h3>
+
+                    {histories.length === 0 && (
+                        <p>No status history available.</p>
+                    )}
+
+                    {histories.map((history, index) => (
                         <div
                             className="pickup-detail-schedule"
-                            key={getValue(schedule, "id", "Id") ?? index}
+                            key={`${getValue(history, "changedAt", "ChangedAt")}-${index}`}
                         >
-                            <strong>Schedule {index + 1}</strong>
+                            <strong>
+                                {getValue(history, "previousStatus", "PreviousStatus") || "Initial"}
+                                {" → "}
+                                {getValue(history, "newStatus", "NewStatus")}
+                            </strong>
+
                             <p>
-                                Start: {formatDate(
-                                    getValue(schedule, "startAt", "StartAt")
+                                Changed by: {
+                                    getValue(
+                                        history,
+                                        "changedByUserId",
+                                        "ChangedByUserId"
+                                    ) ?? "Not available"
+                                }
+                            </p>
+
+                            <p>
+                                {formatDateTime(
+                                    getValue(history, "changedAt", "ChangedAt")
                                 )}
                             </p>
-                            <p>
-                                End: {formatDate(
-                                    getValue(schedule, "endAt", "EndAt")
-                                )}
-                            </p>
+
+                            {getValue(history, "remarks", "Remarks") && (
+                                <p>
+                                    Remarks: {getValue(history, "remarks", "Remarks")}
+                                </p>
+                            )}
                         </div>
                     ))}
+
                 </div>
+
+                {/* Footer */}
+                <div className="pickup-modal-actions">
+                    <button
+                        type="button"
+                        className="pickup-secondary-btn"
+                        onClick={onClose}
+                    >
+                        Close
+                    </button>
+                </div>
+
             </div>
         </div>
     );

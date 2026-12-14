@@ -1,12 +1,15 @@
+
 import {
     MapPin,
-    Package,
     CalendarDays,
     Eye,
     CheckCircle,
     XCircle,
     Truck,
-    ClipboardCheck
+    ClipboardCheck,
+    UserRound,
+    Mail,
+    Phone
 } from "lucide-react";
 
 function CollectorPickupCard({
@@ -19,22 +22,32 @@ function CollectorPickupCard({
     onViewDetails
 }) {
     const id = delivery.id ?? delivery.Id;
-    const productId = delivery.productId ?? delivery.ProductId;
-    const address = delivery.pickupAddress ?? delivery.PickupAddress;
     const status = delivery.status ?? delivery.Status;
     const createdAt = delivery.createdAt ?? delivery.CreatedAt;
+
+    const seller = delivery.seller ?? delivery.Seller;
+
+    const sellerName = seller?.name ?? seller?.Name;
+    const sellerEmail = seller?.email ?? seller?.Email;
+    const sellerPhone = seller?.phone ?? seller?.Phone;
+    const sellerAddress = seller?.address ?? seller?.Address;
 
     const formatDate = value => {
         if (!value) return "Not available";
 
-        return new Date(value).toLocaleDateString();
+        return new Date(value).toLocaleString([], {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        });
     };
 
     return (
         <div className="pickup-card">
 
             <div className="pickup-card-top">
-
                 <div className="pickup-card-id">
                     <span>Delivery ID</span>
                     <h3>#{id}</h3>
@@ -43,28 +56,34 @@ function CollectorPickupCard({
                 <span className={`pickup-status ${String(status).toLowerCase()}`}>
                     {status}
                 </span>
-
             </div>
 
+            {/* Seller details */}
             <div className="pickup-card-details">
 
                 <div>
-                    <Package size={17} />
-                    <span>
-                        Product ID: {productId}
-                    </span>
+                    <UserRound size={17} />
+                    <span>{sellerName || "Name unavailable"}</span>
+                </div>
+
+                <div>
+                    <Mail size={17} />
+                    <span>{sellerEmail || "Email unavailable"}</span>
+                </div>
+
+                <div>
+                    <Phone size={17} />
+                    <span>{sellerPhone || "Phone unavailable"}</span>
                 </div>
 
                 <div>
                     <MapPin size={17} />
-                    <span>{address || "No pickup address available"}</span>
+                    <span>{sellerAddress || "Address unavailable"}</span>
                 </div>
 
                 <div>
                     <CalendarDays size={17} />
-                    <span>
-                        Requested: {formatDate(createdAt)}
-                    </span>
+                    <span>Requested: {formatDate(createdAt)}</span>
                 </div>
 
             </div>
@@ -147,7 +166,6 @@ function CollectorPickupCard({
                 </button>
 
             </div>
-
         </div>
     );
 }

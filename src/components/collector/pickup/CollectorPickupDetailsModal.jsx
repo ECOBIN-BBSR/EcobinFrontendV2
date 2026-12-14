@@ -1,10 +1,19 @@
-import { X, MapPin, CalendarDays, Clock } from "lucide-react";
+import {
+    X,
+    MapPin,
+    CalendarDays,
+    Clock,
+    User,
+    Mail,
+    Phone,
+    Store
+} from "lucide-react";
 
 function Detail({ label, value }) {
     return (
         <div className="pickup-detail-row">
             <span>{label}</span>
-            <strong>{value || "Not available"}</strong>
+            <strong>{value ?? "Not available"}</strong>
         </div>
     );
 }
@@ -12,6 +21,8 @@ function Detail({ label, value }) {
 function CollectorPickupDetailsModal({ delivery, onClose }) {
     const id = delivery.id ?? delivery.Id;
     const status = delivery.status ?? delivery.Status;
+
+    const seller = delivery.seller ?? delivery.Seller ?? null;
 
     const schedules =
         delivery.scheduleOptions ??
@@ -26,7 +37,16 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
     const formatDateTime = value => {
         if (!value) return "Not available";
 
-        return new Date(value).toLocaleString();
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
     };
 
     return (
@@ -34,6 +54,7 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
 
             <div className="pickup-modal">
 
+                {/* Header */}
                 <div className="pickup-modal-header">
                     <div>
                         <h2>Delivery Details</h2>
@@ -47,6 +68,88 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
 
                 <div className="pickup-details-body">
 
+                    {/* Seller Information */}
+                    <h3>
+                        <Store
+                            size={17}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
+                        />
+                        Seller Information
+                    </h3>
+
+                    {seller ? (
+                        <>
+                            <Detail
+                                label="Seller ID"
+                                value={seller.id ?? seller.Id}
+                            />
+
+                            <div className="pickup-detail-row">
+                                <span>Name</span>
+                                <strong>
+                                    <User
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {seller.name ?? seller.Name ?? "Not available"}
+                                </strong>
+                            </div>
+
+                            <div className="pickup-detail-row">
+                                <span>Email</span>
+                                <strong>
+                                    <Mail
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {seller.email ?? seller.Email ?? "Not available"}
+                                </strong>
+                            </div>
+
+                            <div className="pickup-detail-row">
+                                <span>Phone</span>
+                                <strong>
+                                    <Phone
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {seller.phone ?? seller.Phone ?? "Not available"}
+                                </strong>
+                            </div>
+
+                            <div className="pickup-detail-row">
+                                <span>Seller Address</span>
+                                <strong>
+                                    <MapPin
+                                        size={15}
+                                        style={{
+                                            display: "inline",
+                                            marginRight: 6
+                                        }}
+                                    />
+                                    {seller.address ?? seller.Address ?? "Not available"}
+                                </strong>
+                            </div>
+                        </>
+                    ) : (
+                        <p>Seller information is unavailable.</p>
+                    )}
+
+                    {/* Delivery Information */}
+                    <h3>Delivery Information</h3>
+
                     <Detail
                         label="Delivery ID"
                         value={id}
@@ -55,11 +158,6 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                     <Detail
                         label="Product ID"
                         value={delivery.productId ?? delivery.ProductId}
-                    />
-
-                    <Detail
-                        label="Seller ID"
-                        value={delivery.sellerId ?? delivery.SellerId}
                     />
 
                     <Detail
@@ -104,10 +202,14 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                         )}
                     />
 
+                    {/* Schedule Options */}
                     <h3>
                         <CalendarDays
                             size={17}
-                            style={{ display: "inline", marginRight: 7 }}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
                         />
                         Schedule Options
                     </h3>
@@ -118,8 +220,12 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
 
                     {schedules.map(schedule => {
                         const scheduleId = schedule.id ?? schedule.Id;
-                        const startAt = schedule.startAt ?? schedule.StartAt;
-                        const endAt = schedule.endAt ?? schedule.EndAt;
+
+                        const startAt =
+                            schedule.startAt ?? schedule.StartAt;
+
+                        const endAt =
+                            schedule.endAt ?? schedule.EndAt;
 
                         return (
                             <div
@@ -154,6 +260,7 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                         );
                     })}
 
+                    {/* Status History */}
                     <h3>Status History</h3>
 
                     {histories.length === 0 && (
@@ -199,6 +306,7 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
 
                 </div>
 
+                {/* Footer */}
                 <div className="pickup-modal-actions">
                     <button
                         type="button"
