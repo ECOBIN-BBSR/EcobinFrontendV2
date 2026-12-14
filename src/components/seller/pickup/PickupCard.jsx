@@ -32,7 +32,8 @@ function PickupCard({
     onCancel
 }) {
     const id = getValue(delivery, "id", "Id");
-    const status = getValue(delivery, "status", "Status");
+    const rawStatus = getValue(delivery, "status", "Status");
+    const status = rawStatus != null ? String(rawStatus) : "Unknown";
 
     const productId = getValue(delivery, "productId", "ProductId");
     const collectorId = getValue(delivery, "collectorId", "CollectorId");
@@ -47,8 +48,8 @@ function PickupCard({
                     <h3>#{id}</h3>
                 </div>
 
-                <span className={`pickup-status ${(status || "Requested").toLowerCase()}`}>
-                    {status || "Unknown"}
+                <span className={`pickup-status ${status.toLowerCase()}`}>
+                    {status}
                 </span>
             </div>
 
