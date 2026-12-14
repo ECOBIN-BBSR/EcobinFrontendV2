@@ -1,0 +1,253 @@
+
+/* =================================
+   REGISTER FORM
+================================= */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+/* FORM GROUP */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #1f2937;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.form-group input {
+    height: 46px;
+}
+
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+/* =================================
+   ACCOUNT TYPE SELECTOR
+================================= */
+
+.account-type-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.account-type-selector > label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.account-type-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.account-type-options button {
+    height: 45px;
+    padding: 10px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #374151;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.account-type-options button:hover {
+    border-color: #16a34a;
+    color: #15803d;
+}
+
+.account-type-options button.active {
+    background: #ecfdf3;
+    border-color: #16a34a;
+    color: #15803d;
+}
+
+.account-type-options button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =================================
+   REGISTER BUTTON
+================================= */
+
+.auth-form .login-button {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #16a34a;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.auth-form .login-button:hover {
+    background: #15803d;
+}
+
+.auth-form .login-button:active {
+    transform: scale(0.99);
+}
+
+.auth-form .login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.auth-form .login-error {
+    margin: 0;
+    padding: 10px 12px;
+
+    border-radius: 7px;
+
+    background: #fef2f2;
+    color: #dc2626;
+
+    font-size: 13px;
+}
+
+/* =================================
+   LOGIN / SIGNUP SWITCH
+================================= */
+
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.auth-switch p {
+    margin: 0;
+
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.auth-switch a {
+    color: #15803d;
+    font-weight: 600;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-switch a:hover {
+    color: #166534;
+    text-decoration: underline;
+}
+
+/* =================================
+   REGISTER FORM SCROLLING
+================================= */
+
+.login-content {
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #16a34a #f1f5f9;
+}
+
+.login-form-container {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .auth-form {
+        gap: 14px;
+    }
+
+    .form-group input {
+        height: 44px;
+    }
+
+    .account-type-options {
+        gap: 10px;
+    }
+
+    .auth-switch {
+        margin-top: 16px;
+        padding-bottom: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 13px;
+    }
+
+    .account-type-options button {
+        font-size: 13px;
+    }
+}

@@ -31,6 +31,8 @@ function Login() {
         navigate("/seller", { replace: true });
       } else if (result.accountType === "Collector") {
         navigate("/collector", { replace: true });
+      }else if(result.accountType === "SuperAdmin"){
+        navigate("/superadmin", {replace: true})
       } else {
         setError("Unknown account type.");
       }

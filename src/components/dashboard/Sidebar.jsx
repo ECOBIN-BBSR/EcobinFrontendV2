@@ -8,7 +8,9 @@ import {
     ShoppingBag,
     PlusCircle,
     ClipboardList,
-    User
+    User,
+    Users,
+    Truck
 } from "lucide-react";
 
 const navigation = {
@@ -66,6 +68,26 @@ const navigation = {
             name: "Pickups",
             path: "/seller/pickups",
             icon: ClipboardList
+        }
+    ],
+    SuperAdmin: [
+        { 
+            name: "Dashboard", 
+            path: "/superadmin", 
+            icon: LayoutDashboard 
+        },
+        { 
+            name: "Users", 
+            path: "/superadmin/users", 
+            icon: Users },
+        { 
+            name: "Bids", 
+            path: "/superadmin/bids", 
+            icon: Gavel },
+        { 
+            name: "Pickups / Deliveries", 
+            path: "/superadmin/deliveries", 
+            icon: Truck 
         }
     ]
 

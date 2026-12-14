@@ -14,6 +14,8 @@ import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/SellerPickups"
 import CollectorPickups from "../pages/collector/CollectorPickups";
+import Register from "../pages/Register";
+import UsersPage from "../pages/superadmin/Users";
 
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
@@ -25,6 +27,7 @@ function AppRoutes() {
             {/* Landing Page */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
             <Route
     path="/unauthorized"
@@ -109,6 +112,33 @@ function AppRoutes() {
                     <Route path="my-account" element={<MyAccount />}/>
 
                     <Route path="pickups" element={<SellerPickups />} />
+                </Route>
+            </Route>
+
+            {/* SuperAdmin Routes */}
+            <Route element={<DashboardAccess role="SuperAdmin" />}>
+                <Route
+                    path="/superadmin"
+                    element={<DashboardLayout role="SuperAdmin" />}
+                >
+                    <Route index element={<RoutePlaceholder title="SuperAdmin Dashboard" />} />
+
+                    <Route path="users" element={<UsersPage title ="Manage Users" />} />
+
+                    <Route
+                        path="bids"
+                        element={<RoutePlaceholder title="Manage Bids" />}
+                    />
+
+                    <Route
+                        path="deliveries"
+                        element={<RoutePlaceholder title="Manage Pickups / Deliveries" />}
+                    />
+
+                    <Route
+                        path="my-account"
+                        element={<MyAccount />}
+                    />
                 </Route>
             </Route>
 

@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 import FormInput from "./FormInput";
 import PasswordInput from "./PasswordInput";
 import RememberMe from "./RememberMe";
@@ -46,9 +48,7 @@ function LoginForm({
           />
 
           {error && (
-            <p className="login-error">
-              {error}
-            </p>
+            <p className="login-error">{error}</p>
           )}
 
           <button
@@ -60,6 +60,17 @@ function LoginForm({
           </button>
 
         </form>
+
+        {/* Signup Link */}
+        <div className="auth-switch">
+          <p>
+            Don't have an account?{" "}
+            <Link to="/register">
+              Sign Up
+            </Link>
+          </p>
+        </div>
+
       </div>
     </section>
   );
