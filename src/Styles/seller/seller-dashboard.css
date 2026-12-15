@@ -1,0 +1,21 @@
+.seller-error {
+  padding: 14px;
+  margin: 16px 0;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 9px;
+}
+
+.empty-dashboard-message {
+  color: #78827a;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.impact-data-note {
+  font-size: 10px;
+  color: #68736a;
+  margin-top: 10px;
+}
