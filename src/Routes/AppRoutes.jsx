@@ -6,6 +6,7 @@ import MyAccount from "../pages/account/MyAccount";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import BuyerDashboard from "../pages/collector/CollectorDashboard";
 import SellerDashboard from "../pages/seller/SellerDashboard";
+import SellerBidsPage from "../pages/seller/SellerBidsPage";
 import MyProducts from "../pages/seller/MyProducts";
 import AddProductPage from "../pages/seller/AddProductPage";
 import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
@@ -99,11 +100,7 @@ function AppRoutes() {
                     />
                     <Route
                         path="bids"
-                        element={<RoutePlaceholder title="Bids" />}
-                    />
-                    <Route
-                        path="bids"
-                        element={<RoutePlaceholder title="Bids" />}
+                        element={<SellerBidsPage />}
                     />
 
                     <Route
