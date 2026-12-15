@@ -35,6 +35,14 @@ function CollectorPickupCard({
 
     const seller = delivery.seller ?? delivery.Seller;
 
+    // Product information
+    const product = delivery.product ?? delivery.Product;
+
+    const productName =
+        product?.name ??
+        product?.Name ??
+        "Product information unavailable";
+
     const sellerName = seller?.name ?? seller?.Name;
     const sellerEmail = seller?.email ?? seller?.Email;
     const sellerPhone = seller?.phone ?? seller?.Phone;
@@ -97,15 +105,13 @@ function CollectorPickupCard({
         }
     ];
 
-    const availableActions = actions[status] ?? [];
-
     return (
         <div className="pickup-card">
 
             <div className="pickup-card-top">
                 <div className="pickup-card-id">
-                    <span>Delivery ID</span>
-                    <h3>#{id}</h3>
+                    <span>Pickup Request #{id}</span>
+                    <h3>{productName}</h3>
                 </div>
 
                 <span
@@ -202,7 +208,9 @@ function CollectorPickupCard({
                         <div className="pickup-actions-list">
                             {actions.map(action => {
                                 const Icon = action.icon;
-                                const StatusIcon = action.enabled ? LockOpen : Lock;
+                                const StatusIcon = action.enabled
+                                    ? LockOpen
+                                    : Lock;
 
                                 return (
                                     <button
@@ -225,7 +233,9 @@ function CollectorPickupCard({
                                         <StatusIcon
                                             size={17}
                                             className={`action-lock-icon ${
-                                                action.enabled ? "unlocked" : "locked"
+                                                action.enabled
+                                                    ? "unlocked"
+                                                    : "locked"
                                             }`}
                                         />
                                     </button>

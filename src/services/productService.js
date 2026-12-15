@@ -58,6 +58,16 @@ export const getProductsByCategory = async (category) => {
     return response.data;
 };
 
+// POST: Get products by IDs
+export const getProductsByIds = async (productIds) => {
+    const response = await api.post(
+        `${PRODUCT_API}/by-ids`,
+        { productIds }
+    );
+
+    return response.data;
+};
+
 // PATCH: Update product details
 export const updateProduct = async (id, productData) => {
     const response = await api.patch(

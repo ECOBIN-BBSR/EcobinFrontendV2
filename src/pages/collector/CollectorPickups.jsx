@@ -12,6 +12,7 @@ import {
 } from "../../services/deliveryService";
 
 import { getUsersByIds } from "../../services/userServices";
+import { getProductsByIds } from "../../services/productService";
 
 import CollectorPickupStats from "../../components/collector/pickup/CollectorPickupStats";
 import CollectorPickupToolbar from "../../components/collector/pickup/CollectorPickupToolbar";
@@ -68,7 +69,7 @@ function CollectorPickups() {
 
     const [reason, setReason] = useState("");
 
-    // Fetch deliveries and their associated sellers
+    // Fetch deliveries, sellers and products
     const fetchDeliveries = useCallback(async () => {
         try {
             setLoading(true);
@@ -90,25 +91,53 @@ function CollectorPickups() {
                 )
             ];
 
-            // 3. Fetch all sellers in one request
+            // 3. Extract unique product IDs
+            const productIds = [
+                ...new Set(
+                    deliveryList
+                        .map(getProductId)
+                        .filter(id => typeof id === "string" && id.trim())
+                        .map(id => id.trim())
+                )
+            ];
+
+            // 4. Fetch sellers and products independently
             let sellers = [];
+            let products = [];
 
-            if (sellerIds.length > 0) {
-                try {
-                    const sellerResult = await getUsersByIds(sellerIds);
+            const [sellerResponse, productResponse] = await Promise.allSettled([
+                sellerIds.length > 0
+                    ? getUsersByIds(sellerIds)
+                    : Promise.resolve([]),
 
-                    sellers = Array.isArray(sellerResult)
-                        ? sellerResult
-                        : [];
-                } catch (sellerError) {
-                    console.error(
-                        "Unable to load seller information:",
-                        sellerError
-                    );
-                }
+                productIds.length > 0
+                    ? getProductsByIds(productIds)
+                    : Promise.resolve([])
+            ]);
+
+            if (sellerResponse.status === "fulfilled") {
+                sellers = Array.isArray(sellerResponse.value)
+                    ? sellerResponse.value
+                    : [];
+            } else {
+                console.error(
+                    "Unable to load seller information:",
+                    sellerResponse.reason
+                );
             }
 
-            // 4. Create seller lookup map
+            if (productResponse.status === "fulfilled") {
+                products = Array.isArray(productResponse.value)
+                    ? productResponse.value
+                    : [];
+            } else {
+                console.error(
+                    "Unable to load product information:",
+                    productResponse.reason
+                );
+            }
+
+            // 5. Create seller lookup map
             const sellerMap = new Map(
                 sellers.map(seller => [
                     Number(seller.id ?? seller.Id),
@@ -116,11 +145,30 @@ function CollectorPickups() {
                 ])
             );
 
-            // 5. Attach seller information to each delivery
-            const enrichedDeliveries = deliveryList.map(delivery => ({
-                ...delivery,
-                seller: sellerMap.get(getSellerId(delivery)) ?? null
-            }));
+            // 6. Create product lookup map
+            const productMap = new Map(
+                products.map(product => [
+                    String(product.id ?? product.Id).toLowerCase(),
+                    product
+                ])
+            );
+
+            // 7. Attach seller and product information to deliveries
+            const enrichedDeliveries = deliveryList.map(delivery => {
+                const productId = getProductId(delivery);
+
+                return {
+                    ...delivery,
+
+                    seller:
+                        sellerMap.get(getSellerId(delivery)) ?? null,
+
+                    product:
+                        productMap.get(
+                            String(productId ?? "").toLowerCase()
+                        ) ?? null
+                };
+            });
 
             setDeliveries(enrichedDeliveries);
 
@@ -165,6 +213,7 @@ function CollectorPickups() {
         return deliveries.filter(delivery => {
             const id = String(getId(delivery) ?? "");
             const productId = String(getProductId(delivery) ?? "");
+
             const address = getAddress(delivery).toLowerCase();
 
             const sellerName = (
@@ -173,11 +222,18 @@ function CollectorPickups() {
                 ""
             ).toLowerCase();
 
+            const productName = (
+                delivery.product?.name ??
+                delivery.product?.Name ??
+                ""
+            ).toLowerCase();
+
             const status = getStatus(delivery);
 
             const matchesSearch =
                 id.toLowerCase().includes(query) ||
                 productId.toLowerCase().includes(query) ||
+                productName.includes(query) ||
                 address.includes(query) ||
                 sellerName.includes(query);
 
@@ -189,19 +245,24 @@ function CollectorPickups() {
         });
     }, [deliveries, search, activeFilter]);
 
-    // Attach previously fetched seller information to delivery details
+    // Attach previously fetched seller and product information
+    // to delivery details
     const enrichDeliveryDetails = (details, originalDelivery) => {
-        const sellerId = getSellerId(details);
-
-        const existingSeller = deliveries.find(
-            delivery => getSellerId(delivery) === sellerId
-        )?.seller;
+        const existingDelivery = deliveries.find(
+            delivery => getId(delivery) === getId(details)
+        );
 
         return {
             ...details,
+
             seller:
-                existingSeller ??
+                existingDelivery?.seller ??
                 originalDelivery?.seller ??
+                null,
+
+            product:
+                existingDelivery?.product ??
+                originalDelivery?.product ??
                 null
         };
     };
