@@ -335,7 +335,12 @@ function ProductBidPanel({ product }) {
                         : error
                             ? "Unavailable"
                             : formattedAmount !== null
-                                ? `Rs. ${formattedAmount}`
+                                ? (
+                                    <>
+                                        Rs. {formattedAmount}
+                                        {isOwnHighestBid && " (You)"}
+                                    </>
+                                )
                                 : "No bids yet"}
                 </p>
 
@@ -496,7 +501,12 @@ function ProductBidPanel({ product }) {
                             <span>Current highest bid</span>
                             <strong>
                                 {formattedAmount !== null
-                                    ? `Rs. ${formattedAmount}`
+                                    ? (
+                                        <>
+                                            Rs. {formattedAmount}
+                                            {isOwnHighestBid && " (You)"}
+                                        </>
+                                    )
                                     : "No bids yet"}
                             </strong>
                         </div>

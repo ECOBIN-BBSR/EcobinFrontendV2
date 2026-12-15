@@ -10,6 +10,7 @@ import MyProducts from "../pages/seller/MyProducts";
 import AddProductPage from "../pages/seller/AddProductPage";
 import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
 import BrowseProductsPage from "../pages/collector/BrowseProductsPage";
+import MyBids from "../pages/collector/MyBids";
 import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/SellerPickups"
@@ -59,7 +60,7 @@ function AppRoutes() {
                     />
                     <Route
                         path="my-bids"
-                        element={<RoutePlaceholder title="My Bids" />}
+                        element={<MyBids />}
                     />
                     <Route
                         path="my-pickups"
