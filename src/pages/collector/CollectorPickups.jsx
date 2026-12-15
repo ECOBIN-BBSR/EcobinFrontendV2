@@ -211,39 +211,28 @@ function CollectorPickups() {
         const query = search.trim().toLowerCase();
 
         return deliveries.filter(delivery => {
-            const id = String(getId(delivery) ?? "");
-            const productId = String(getProductId(delivery) ?? "");
+            const searchableFields = [
+                getId(delivery),
+                getProductId(delivery),
+                getAddress(delivery),
+                delivery.seller?.name ?? delivery.seller?.Name,
+                delivery.product?.name ?? delivery.product?.Name,
+                delivery.product?.brand ?? delivery.product?.Brand,
+                delivery.product?.category ?? delivery.product?.Category
+            ];
 
-            const address = getAddress(delivery).toLowerCase();
-
-            const sellerName = (
-                delivery.seller?.name ??
-                delivery.seller?.Name ??
-                ""
-            ).toLowerCase();
-
-            const productName = (
-                delivery.product?.name ??
-                delivery.product?.Name ??
-                ""
-            ).toLowerCase();
-
-            const status = getStatus(delivery);
-
-            const matchesSearch =
-                id.toLowerCase().includes(query) ||
-                productId.toLowerCase().includes(query) ||
-                productName.includes(query) ||
-                address.includes(query) ||
-                sellerName.includes(query);
+            const matchesSearch = searchableFields.some(value =>
+                String(value ?? "").toLowerCase().includes(query)
+            );
 
             const matchesFilter =
                 activeFilter === "All" ||
-                status === activeFilter;
+                getStatus(delivery) === activeFilter;
 
             return matchesSearch && matchesFilter;
         });
     }, [deliveries, search, activeFilter]);
+
 
     // Attach previously fetched seller and product information
     // to delivery details

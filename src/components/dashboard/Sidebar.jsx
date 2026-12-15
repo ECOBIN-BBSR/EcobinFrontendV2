@@ -88,6 +88,11 @@ const navigation = {
             name: "Pickups / Deliveries", 
             path: "/superadmin/deliveries", 
             icon: Truck 
+        },
+        { 
+            name: "Products", 
+            path: "/superadmin/products", 
+            icon: Package
         }
     ]
 

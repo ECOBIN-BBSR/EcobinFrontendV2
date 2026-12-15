@@ -18,6 +18,7 @@ import SellerPickups from "../pages/seller/SellerPickups"
 import CollectorPickups from "../pages/collector/CollectorPickups";
 import Register from "../pages/Register";
 import UsersPage from "../pages/superadmin/Users";
+import SuperAdminProductsPage from "../pages/superadmin/SuperAdminProductsPage";
 
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
@@ -126,6 +127,10 @@ function AppRoutes() {
                     <Route
                         path="bids"
                         element={<RoutePlaceholder title="Manage Bids" />}
+                    />
+                    <Route
+                        path="products"
+                        element={<SuperAdminProductsPage />}
                     />
 
                     <Route
