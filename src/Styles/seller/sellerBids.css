@@ -55,6 +55,10 @@
 }
 
 .seller-bids-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
     margin: 0 0 18px;
     padding: 12px 15px;
     color: #72500d;
@@ -63,6 +67,104 @@
     border-radius: 10px;
     font-size: 13px;
     line-height: 1.5;
+}
+
+.seller-bids-notice > p {
+    margin: 0;
+}
+
+.seller-bids-lock-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.seller-bids-lock-button,
+.seller-bids-info-button {
+    min-height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.seller-bids-lock-button {
+    padding: 0 13px;
+    color: #fff;
+    background: #188548;
+    border: 1px solid #188548;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.seller-bids-lock-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.seller-bids-info-button {
+    display: inline-grid;
+    width: 36px;
+    padding: 0;
+    place-items: center;
+    color: #287341;
+    background: #fff;
+    border: 1px solid #b8d5c1;
+}
+
+.seller-bids-lock-actions > span {
+    color: #526157;
+    font-size: 12px;
+}
+
+.seller-bids-decision-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    background: #f4f7f5;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+}
+
+.seller-bids-decision-actions p {
+    margin: 0;
+    color: #526157;
+    font-size: 13px;
+}
+
+.seller-bids-decision-actions > div {
+    display: flex;
+    gap: 8px;
+}
+
+.seller-bids-decision-button {
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.seller-bids-decision-button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.seller-bids-decision-button--accept {
+    color: #fff;
+    background: #188548;
+    border-color: #188548;
+}
+
+.seller-bids-decision-button--reject {
+    color: #a52c2c;
+    background: #fff;
+    border-color: #d78a8a;
 }
 
 .seller-bids-highest {
@@ -77,10 +179,25 @@
     border-radius: 14px;
 }
 
+.seller-bids-highest--accepted {
+    background: linear-gradient(110deg, #e8f6eb, #f4fbf5);
+    border-color: #80bd8d;
+}
+
 .seller-bids-highest span {
     color: #526157;
     font-size: 14px;
     font-weight: 650;
+}
+
+.seller-bids-highest .seller-bids-highest-status {
+    padding: 5px 10px;
+    color: #176b36;
+    background: #d7efdd;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
 }
 
 .seller-bids-highest strong {
@@ -132,6 +249,37 @@
     border-radius: 11px;
 }
 
+.seller-bids-list li.seller-bids-list-item--accepted {
+    background: #f0faf2;
+    border-color: #80bd8d;
+    box-shadow: inset 3px 0 #32934f;
+}
+
+.seller-bids-list li > span:last-of-type {
+    min-width: 88px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.seller-bids-status--accepted {
+    color: #176b36 !important;
+    background: #e4f5e9;
+}
+
+.seller-bids-status--rejected {
+    color: #a52c2c !important;
+    background: #fdeaea;
+}
+
+.seller-bids-status--pending {
+    color: #5f6872 !important;
+    background: #edf0f2;
+}
+
 .seller-bids-list li > span {
     color: #68766d;
     font-size: 13px;
@@ -178,6 +326,28 @@
 }
 
 @media (max-width: 600px) {
+    .seller-bids-notice {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .seller-bids-lock-actions {
+        flex-wrap: wrap;
+    }
+
+    .seller-bids-decision-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .seller-bids-decision-actions > div {
+        flex-wrap: wrap;
+    }
+
+    .seller-bids-list li {
+        flex-wrap: wrap;
+    }
+
     .seller-bids-header {
         align-items: flex-start;
         flex-direction: column;
