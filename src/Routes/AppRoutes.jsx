@@ -94,7 +94,7 @@ function AppRoutes() {
                     />
                     <Route
                         path="my-products/:productId"
-                        element={<ProductDetailsPage />}
+                        element={<ProductDetailsPage sellerActions />}
                     />
                     <Route
                         path="bids"

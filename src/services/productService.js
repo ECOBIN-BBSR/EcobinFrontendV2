@@ -3,7 +3,7 @@ import api from "./api";
 
 const PRODUCT_API = "http://localhost:8081/api/v1/products";
 
-// GET: Get all products
+// GET: Get all active products
 export const getAllProducts = async () => {
     const response = await api.get(PRODUCT_API);
     return response.data;
@@ -34,16 +34,6 @@ export const createProduct = async (productData, images = []) => {
     return response.data;
 };
 
-// PATCH: Update product status
-export const updateProductStatus = async (id, status) => {
-    const response = await api.patch(
-        `${PRODUCT_API}/${id}/status`,
-        { status }
-    );
-
-    return response.data;
-};
-
 // GET: Get product by ID
 export const getProductById = async (id) => {
     const response = await api.get(`${PRODUCT_API}/${id}`);
@@ -63,6 +53,35 @@ export const getProductsByUser = async (userId) => {
 export const getProductsByCategory = async (category) => {
     const response = await api.get(
         `${PRODUCT_API}/category/${encodeURIComponent(category)}`
+    );
+
+    return response.data;
+};
+
+// PATCH: Update product details
+export const updateProduct = async (id, productData) => {
+    const response = await api.patch(
+        `${PRODUCT_API}/${id}`,
+        productData
+    );
+
+    return response.data;
+};
+
+// PATCH: Update product status
+export const updateProductStatus = async (id, status) => {
+    const response = await api.patch(
+        `${PRODUCT_API}/${id}/status`,
+        { status }
+    );
+
+    return response.data;
+};
+
+// DELETE: Soft delete product
+export const deleteProduct = async (id) => {
+    const response = await api.delete(
+        `${PRODUCT_API}/${id}`
     );
 
     return response.data;
