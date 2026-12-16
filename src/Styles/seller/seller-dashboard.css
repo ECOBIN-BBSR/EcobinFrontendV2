@@ -1,21 +1,647 @@
+
+/* ---------- GLOBAL DASHBOARD ---------- */
+
+.seller-dashboard {
+  width: 100%;
+  min-height: 100%;
+  padding: 28px 30px;
+  box-sizing: border-box;
+  background: #f7f9f6;
+  color: #26352b;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.seller-dashboard * {
+  box-sizing: border-box;
+}
+
+/* ---------- PAGE HEADER ---------- */
+
+.seller-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.seller-page-header h1 {
+  font-size: 25px;
+  font-weight: 750;
+  color: #173d2b;
+  margin: 0 0 7px;
+  letter-spacing: -0.5px;
+}
+
+.seller-page-header p {
+  font-size: 13px;
+  color: #7b857d;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   KPI STAT CARDS
+===================================================== */
+
+.seller-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.seller-stat-card {
+  background: #ffffff;
+  border: 1px solid #e4eae4;
+  border-radius: 14px;
+  padding: 17px 18px;
+  min-width: 0;
+  box-shadow: 0 2px 5px rgba(28, 65, 43, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seller-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(28, 65, 43, 0.07);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stat-top > span {
+  font-size: 12px;
+  color: #737d75;
+  font-weight: 500;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf4ed;
+  color: #176442;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.seller-stat-card h2 {
+  font-size: 27px;
+  font-weight: 750;
+  color: #202b24;
+  margin: 0 0 7px;
+  letter-spacing: -0.6px;
+}
+
+.seller-stat-card p {
+  font-size: 11px;
+  color: #879088;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   ANALYTICS GRID
+===================================================== */
+
+.seller-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1.05fr 0.95fr;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.seller-panel {
+  background: #ffffff;
+  border: 1px solid #e3e9e3;
+  border-radius: 14px;
+  padding: 19px;
+  min-width: 0;
+  box-shadow: 0 2px 6px rgba(28, 65, 43, 0.035);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h3,
+.seller-panel h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #28342c;
+  margin: 0 0 5px;
+}
+
+.panel-heading p {
+  font-size: 11px;
+  color: #89928b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   SALES OVERVIEW
+===================================================== */
+
+.sales-panel {
+  min-height: 280px;
+}
+
+.sales-chart {
+  min-height: 180px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #fbfcfa;
+  border-radius: 10px;
+}
+
+.sales-chart .empty-dashboard-message {
+  max-width: 260px;
+}
+
+/* =====================================================
+   CATEGORY DISTRIBUTION
+===================================================== */
+
+.category-panel {
+  min-height: 280px;
+}
+
+.category-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 185px;
+}
+
+.category-chart {
+  position: relative;
+  width: 48%;
+  height: 190px;
+  min-width: 115px;
+  flex-shrink: 0;
+}
+
+.category-chart .recharts-responsive-container {
+  position: relative;
+  z-index: 1;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.donut-center strong {
+  font-size: 24px;
+  font-weight: 750;
+  color: #202b24;
+}
+
+.donut-center span {
+  font-size: 11px;
+  color: #7b857d;
+  margin-top: 3px;
+}
+
+.category-legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 11px;
+  color: #58645b;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.legend-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-item strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: #26352b;
+}
+
+/* =====================================================
+   TOP PERFORMING PRODUCTS
+===================================================== */
+
+.top-products-panel {
+  min-height: 280px;
+}
+
+.top-products-panel .empty-dashboard-message {
+  min-height: 175px;
+}
+
+/* =====================================================
+   BOTTOM DASHBOARD GRID
+===================================================== */
+
+.seller-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* =====================================================
+   ENVIRONMENTAL IMPACT
+===================================================== */
+
+.impact-panel {
+  background: #eaf5ec;
+  border: 1px solid #bcdcc4;
+  padding: 19px;
+}
+
+.impact-heading {
+  margin-bottom: 16px;
+}
+
+.impact-heading h3 {
+  color: #204c34;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.impact-heading p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #62836b;
+  margin: 0;
+}
+
+.impact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.impact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e7eee7;
+  border-radius: 9px;
+  padding: 11px 12px;
+  min-width: 0;
+}
+
+.impact-item > span {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8f3eb;
+  color: #28734d;
+  font-size: 15px;
+}
+
+.impact-item p {
+  flex: 1;
+  min-width: 0;
+  font-size: 10px;
+  color: #6f7a71;
+  margin: 0;
+}
+
+.impact-item strong {
+  font-size: 12px;
+  color: #246c48;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.impact-data-note {
+  font-size: 10px;
+  color: #718778;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+
+/* =====================================================
+   RECENT TRANSACTIONS
+===================================================== */
+
+.transactions-panel {
+  min-width: 0;
+}
+
+.transactions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.transactions-heading h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #28342c;
+  margin: 0;
+}
+
+.transactions-heading > span {
+  font-size: 11px;
+  color: #8a938b;
+  text-align: right;
+}
+
+/* =====================================================
+   EMPTY STATES
+===================================================== */
+
+.empty-dashboard-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #89938b;
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 22px 12px;
+  margin: 0;
+}
+
 .seller-error {
-  padding: 14px;
+  padding: 14px 16px;
   margin: 16px 0;
   color: #b42318;
   background: #fef3f2;
   border: 1px solid #fecdca;
   border-radius: 9px;
+  font-size: 13px;
 }
 
-.empty-dashboard-message {
-  color: #78827a;
+/* =====================================================
+   LOADING STATE
+===================================================== */
+
+.seller-dashboard > p {
+  color: #758078;
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN - TABLETS
+===================================================== */
+
+@media (max-width: 1200px) {
+  .seller-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top-products-panel {
+    grid-column: span 2;
+    min-height: 190px;
+  }
+
+  .seller-bottom-grid {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .seller-dashboard {
+    padding: 22px;
+  }
+
+  .seller-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seller-analytics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sales-panel {
+    grid-column: span 2;
+  }
+
+  .top-products-panel {
+    grid-column: span 2;
+  }
+
+  .seller-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN - MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .seller-dashboard {
+    padding: 16px;
+  }
+
+  .seller-page-header h1 {
+    font-size: 21px;
+  }
+
+  .seller-page-header p {
+    font-size: 11px;
+  }
+
+  .seller-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .seller-stat-card {
+    padding: 14px;
+  }
+
+  .seller-stat-card h2 {
+    font-size: 23px;
+  }
+
+  .seller-analytics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sales-panel,
+  .top-products-panel {
+    grid-column: auto;
+  }
+
+  .seller-panel {
+    padding: 16px;
+  }
+
+  .category-content {
+    gap: 10px;
+  }
+
+  .category-chart {
+    width: 45%;
+    height: 165px;
+    min-width: 100px;
+  }
+
+  .category-legend {
+    gap: 10px;
+  }
+
+  .legend-item {
+    font-size: 10px;
+  }
+
+  .seller-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .transactions-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .seller-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-content {
+    flex-direction: column;
+  }
+
+  .category-chart {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .category-legend {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   DEMO ANALYTICS
+========================================= */
+
+.demo-label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #eaf4ed;
+  color: #26734e;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* Sales chart */
+
+.sales-panel .sales-chart {
+  display: block;
+  width: 100%;
+  height: 230px;
+  min-height: 230px;
+  padding: 4px 0;
+  background: #ffffff;
+}
+
+/* Top performing products */
+
+.top-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.top-product-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top-product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-product-info span {
+  color: #46534a;
   font-size: 12px;
-  text-align: center;
-  padding: 20px 10px;
+  font-weight: 500;
 }
 
-.impact-data-note {
-  font-size: 10px;
-  color: #68736a;
-  margin-top: 10px;
+.top-product-info strong {
+  color: #246c48;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.top-product-bar {
+  height: 8px;
+  width: 100%;
+  background: #e9f0e9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.top-product-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #80bd98, #176b48);
+  border-radius: 20px;
+  transition: width 0.4s ease;
 }
