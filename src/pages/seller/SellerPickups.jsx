@@ -3,19 +3,20 @@ import { Plus, RefreshCw } from "lucide-react";
 
 import {
     getMyDeliveries,
+    getDeliveryById,
     createDelivery,
     cancelDelivery
 } from "../../services/deliveryService";
 
 import { getProductsByUser } from "../../services/productService";
 import { useAuth } from "../../context/AuthContext";
-
-import PickupStats from "../../components/seller/Pickup/PickupStats";
-import PickupToolbar from "../../components/seller/Pickup/PickupToolbar";
-import PickupList from "../../components/seller/Pickup/PickupList";
-import CreatePickupModal from "../../components/seller/Pickup/CreatePickupModal";
-import PickupDetailsModal from "../../components/seller/Pickup/PickupDetailsModal";
-import CancelPickupModal from "../../components/seller/Pickup/CancelPickupModal";
+import { getAllCollectors } from "../../services/userServices";
+import PickupStats from "../../components/seller/pickup/PickupStats";
+import PickupToolbar from "../../components/seller/pickup/PickupToolbar";
+import PickupList from "../../components/seller/pickup/PickupList";
+import CreatePickupModal from "../../components/seller/pickup/CreatePickupModal";
+import PickupDetailsModal from "../../components/seller/pickup/PickupDetailsModal";
+import CancelPickupModal from "../../components/seller/pickup/CancelPickupModal";
 
 import "../../Styles/seller/sellerPickups.css";
 
@@ -29,13 +30,16 @@ function SellerPickups() {
 
     const [deliveries, setDeliveries] = useState([]);
     const [products, setProducts] = useState([]);
+    const [collectors, setCollectors] = useState([]);
 
     const [loading, setLoading] = useState(true);
     const [productsLoading, setProductsLoading] = useState(false);
+    const [collectorsLoading, setCollectorsLoading] = useState(false);
     const [submitting, setSubmitting] = useState(false);
 
     const [error, setError] = useState("");
     const [productsError, setProductsError] = useState("");
+    const [collectorsError, setCollectorsError] = useState("");
 
     const [search, setSearch] = useState("");
     const [activeFilter, setActiveFilter] = useState("All");
@@ -104,6 +108,29 @@ function SellerPickups() {
         }
     }, [user?.userId]);
 
+    // Fetch all collectors
+    useEffect(() => {
+        const fetchCollectors = async () => {
+            try {
+                setCollectorsLoading(true);
+                setCollectorsError("");
+
+                const result = await getAllCollectors();
+
+                setCollectors(Array.isArray(result) ? result : []);
+            } catch (err) {
+                setCollectorsError(
+                    err.response?.data?.message ||
+                    "Unable to load collectors."
+                );
+            } finally {
+                setCollectorsLoading(false);
+            }
+        };
+
+        fetchCollectors();
+    }, []);
+
     // Dashboard statistics
     const stats = useMemo(() => ({
         total: deliveries.length,
@@ -121,13 +148,51 @@ function SellerPickups() {
         ).length
     }), [deliveries]);
 
-    // Search and filter
+    const enrichedDeliveries = useMemo(() => {
+
+        const productsMap = new Map(
+            products.map(product => [
+                product.id,
+                product
+            ])
+        );
+
+        const collectorsMap = new Map(
+            collectors.map(collector => [
+                Number(collector.id),
+                collector
+            ])
+        );
+
+        return deliveries.map(delivery => {
+
+            const productId = delivery.productId ?? delivery.ProductId;
+            const collectorId = delivery.collectorId ?? delivery.CollectorId;
+
+            return {
+                ...delivery,
+
+                product: productsMap.get(productId) ?? null,
+
+                collector: collectorsMap.get(
+                    Number(collectorId)
+                ) ?? null
+            };
+        });
+
+    }, [deliveries, products, collectors]);
+
     const filteredDeliveries = useMemo(() => {
-        return deliveries.filter(delivery => {
+
+        return enrichedDeliveries.filter(delivery => {
+
             const id = String(delivery.id ?? delivery.Id ?? "");
+
             const productId = String(
                 delivery.productId ?? delivery.ProductId ?? ""
             );
+
+            const productName = delivery.product?.name ?? "";
 
             const status = delivery.status ?? delivery.Status;
 
@@ -135,14 +200,17 @@ function SellerPickups() {
 
             const matchesSearch =
                 id.toLowerCase().includes(query) ||
-                productId.toLowerCase().includes(query);
+                productId.toLowerCase().includes(query) ||
+                productName.toLowerCase().includes(query);
 
             const matchesFilter =
                 activeFilter === "All" || status === activeFilter;
 
             return matchesSearch && matchesFilter;
+
         });
-    }, [deliveries, search, activeFilter]);
+
+    }, [enrichedDeliveries, search, activeFilter]);
 
     // Form updates
     const updateForm = (field, value) => {
@@ -245,6 +313,38 @@ function SellerPickups() {
         }
     };
 
+    const handleViewDetails = async (delivery) => {
+        try {
+            const id = delivery.id ?? delivery.Id;
+
+            // Fetch complete delivery information
+            const details = await getDeliveryById(id);
+
+            // Find the already-enriched delivery from your existing list
+            const enrichedDelivery = enrichedDeliveries.find(
+                d => Number(d.id ?? d.Id) === Number(id)
+            );
+
+            // Preserve the collector information from the enriched list
+            setSelectedDelivery({
+                ...details,
+                collector:
+                    details.collector ??
+                    details.Collector ??
+                    enrichedDelivery?.collector ??
+                    null
+            });
+
+        } catch (err) {
+            console.error("Unable to fetch delivery details:", err);
+
+            alert(
+                err.response?.data?.message ||
+                "Unable to load pickup details."
+            );
+        }
+    };
+
     // Cancel pickup
     const handleCancelPickup = async () => {
         if (!cancelReason.trim()) {
@@ -326,10 +426,10 @@ function SellerPickups() {
                 <PickupList
                     loading={loading}
                     error={error}
-                    deliveries={deliveries}
+                    deliveries={enrichedDeliveries}
                     filteredDeliveries={filteredDeliveries}
                     onRetry={fetchDeliveries}
-                    onViewDetails={setSelectedDelivery}
+                    onViewDetails={handleViewDetails}
                     onCancel={setCancelTarget}
                 />
             </div>
@@ -341,6 +441,9 @@ function SellerPickups() {
                     products={products}
                     productsLoading={productsLoading}
                     productsError={productsError}
+                    collectors={collectors}
+                    collectorsLoading={collectorsLoading}
+                    collectorsError={collectorsError}
                     submitting={submitting}
                     onClose={closeCreateModal}
                     onSubmit={handleCreatePickup}

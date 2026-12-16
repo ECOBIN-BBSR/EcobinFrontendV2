@@ -4,60 +4,13 @@
 ========================================= */
 
 .my-account {
-    position: relative;
-    isolation: isolate;
-
     width: 100%;
     min-height: calc(100vh - 65px);
 
-    padding: 35px 40px;
-    overflow: hidden;
-
-    background: linear-gradient(
-        135deg,
-        #effaf2 0%,
-        #e5f6e9 45%,
-        #f2faf4 100%
-    );
+    padding: 0;
 
     color: #263b30;
     font-family: Arial, Helvetica, sans-serif;
-}
-
-
-/* =========================================
-   DECORATIVE BACKGROUND
-========================================= */
-
-.account-background {
-    position: absolute;
-    inset: 0;
-
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.account-globe {
-    position: absolute;
-    top: 0;
-    right: 0;
-
-    width: 390px;
-    height: auto;
-
-    opacity: 0.55;
-}
-
-.account-leaves {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-
-    width: 340px;
-    height: auto;
-
-    opacity: 0.65;
 }
 
 
@@ -66,13 +19,11 @@
 ========================================= */
 
 .account-container {
-    position: relative;
-    z-index: 1;
-
     width: 100%;
     max-width: 1250px;
-
+    
     margin: 0 auto;
+    padding: 25px 35px;
 }
 
 
@@ -83,14 +34,14 @@
 .account-header {
     position: relative;
     margin-bottom: 32px;
-    padding-bottom: 18px;
+    padding-bottom: 13px;
 }
 
 .account-header h1 {
     margin: 0 0 9px;
 
     color: #153d2b;
-    font-size: 32px;
+    font-size: 27px;
     font-weight: 750;
     letter-spacing: -0.8px;
 }
@@ -99,7 +50,7 @@
     margin: 0;
 
     color: #74847a;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
 }
 
@@ -307,18 +258,6 @@
 
 @media (max-width: 900px) {
 
-    .my-account {
-        padding: 32px 26px;
-    }
-
-    .account-globe {
-        width: 280px;
-    }
-
-    .account-leaves {
-        width: 260px;
-    }
-
     .account-details {
         gap: 13px;
     }
@@ -331,18 +270,8 @@
 
 @media (max-width: 640px) {
 
-    .my-account {
-        padding: 25px 16px;
-    }
-
-    .account-globe {
-        width: 200px;
-        opacity: 0.4;
-    }
-
-    .account-leaves {
-        width: 200px;
-        opacity: 0.4;
+    .account-container {
+        padding: 20px 15px;
     }
 
     .account-header h1 {

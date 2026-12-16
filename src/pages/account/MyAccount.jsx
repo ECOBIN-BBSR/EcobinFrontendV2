@@ -5,7 +5,6 @@ import { getMyProfile } from "../../services/userServices";
 import AccountHeader from "../../components/account/AccountHeader";
 import AccountProfile from "../../components/account/AccountProfile";
 import AccountDetails from "../../components/account/AccountDetails";
-import AccountBackground from "../../components/account/AccountBackground";
 
 import "../../Styles/myAccount.css";
 
@@ -40,8 +39,6 @@ function MyAccount() {
 
     return (
         <div className="my-account">
-
-            <AccountBackground />
 
             <main className="account-container">
                 <AccountHeader />

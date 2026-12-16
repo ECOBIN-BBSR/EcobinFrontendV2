@@ -77,13 +77,15 @@ function ProductDetails({ product, onViewBids }) {
                     <p>{product.description || "No description has been added for this product yet."}</p>
                 </section>
 
-                <button
-                    className="product-details-button"
-                    onClick={() => onViewBids?.(product)}
-                    type="button"
-                >
-                    View Bids
-                </button>
+                {onViewBids && (
+                    <button
+                        className="product-details-button"
+                        onClick={() => onViewBids(product)}
+                        type="button"
+                    >
+                        View Bids
+                    </button>
+                )}
             </div>
 
         </div>

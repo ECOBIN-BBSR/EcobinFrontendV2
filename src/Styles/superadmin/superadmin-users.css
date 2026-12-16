@@ -1,0 +1,386 @@
+
+/* ================================
+   SUPERADMIN USERS PAGE
+================================ */
+
+.users-page {
+    width: 100%;
+    min-height: calc(100vh - 95px);
+    background: #f5f6fa;
+    color: #1f2937;
+    box-sizing: border-box;
+}
+
+.users-page-header,
+.users-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.users-page-header {
+    margin-bottom: 26px;
+}
+
+.users-page-header h1 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #172b22;
+    margin: 0 0 7px;
+}
+
+.users-page-header p,
+.users-list-header p {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Refresh */
+
+.users-refresh-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.users-refresh-btn:hover {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.users-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Statistics */
+
+.users-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.users-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border: 1px solid #e9ebef;
+    border-radius: 11px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.025);
+}
+
+.users-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.users-stat-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.users-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.users-stat-icon.orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.users-stat-card span {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.users-stat-card h2 {
+    font-size: 24px;
+    margin: 5px 0 0;
+    color: #111827;
+}
+
+/* Main content */
+
+.users-content {
+    background: white;
+    border: 1px solid #e9ebef;
+    border-radius: 11px;
+    padding: 23px;
+}
+
+.users-list-header {
+    margin-bottom: 22px;
+}
+
+.users-list-header h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: #1f2937;
+}
+
+/* Toolbar */
+
+.users-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.users-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 420px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    color: #9ca3af;
+}
+
+.users-search:focus-within {
+    border-color: #16a34a;
+}
+
+.users-search input {
+    flex: 1;
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #374151;
+}
+
+.users-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.users-filters button {
+    padding: 8px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    background: white;
+    color: #6b7280;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.users-filters button:hover {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.users-filters button.active {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: white;
+}
+
+/* Table */
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.users-table th {
+    padding: 13px 15px;
+    background: #f9fafb;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.users-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.users-table tbody tr:hover {
+    background: #fafffb;
+}
+
+.users-user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.users-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.users-user-info > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.users-user-info strong {
+    color: #1f2937;
+    font-size: 13px;
+}
+
+.users-user-info span {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.users-type {
+    display: inline-flex;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.users-type.seller {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.users-type.collector {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.users-type.super-admin {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.users-type.unknown {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.users-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6b7280;
+    min-width: 0;
+}
+
+.users-detail svg {
+    flex-shrink: 0;
+    color: #16a34a;
+}
+
+/* Loading and empty states */
+
+.users-message {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #9ca3af;
+    text-align: center;
+}
+
+.users-message h3 {
+    color: #374151;
+    margin: 0;
+}
+
+.users-message p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.users-message.error {
+    color: #dc2626;
+}
+
+.users-message button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #16a34a;
+    color: white;
+    cursor: pointer;
+}
+
+.users-spin {
+    animation: users-spin 1s linear infinite;
+}
+
+@keyframes users-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .users-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .users-page-header h1 {
+        font-size: 22px;
+    }
+
+    .users-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .users-stat-card {
+        padding: 13px;
+    }
+
+    .users-content {
+        padding: 15px;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 12px;
+    }
+}

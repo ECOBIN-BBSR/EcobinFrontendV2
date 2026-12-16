@@ -5,6 +5,9 @@ function CreatePickupModal({
     products,
     productsLoading,
     productsError,
+    collectors,
+    collectorsLoading,
+    collectorsError,
     submitting,
     onClose,
     onSubmit,
@@ -29,6 +32,8 @@ function CreatePickupModal({
 
                 <form onSubmit={onSubmit}>
                     <div className="pickup-form-grid">
+
+                        {/* Product Dropdown */}
                         <div className="pickup-form-group">
                             <label>Product *</label>
 
@@ -62,23 +67,48 @@ function CreatePickupModal({
                             )}
                         </div>
 
+                        {/* Collector Dropdown */}
                         <div className="pickup-form-group">
-                            <label>Collector ID *</label>
-                            <input
+                            <label>Collector *</label>
+
+                            <select
                                 required
-                                type="number"
-                                min="1"
                                 value={form.collectorId}
                                 onChange={e =>
                                     onUpdateForm("collectorId", e.target.value)
                                 }
-                                placeholder="Enter collector ID"
-                            />
+                                disabled={collectorsLoading || collectors.length === 0}
+                            >
+                                <option value="">
+                                    {collectorsLoading
+                                        ? "Loading collectors..."
+                                        : collectors.length === 0
+                                            ? "No collectors available"
+                                            : "Select a collector"}
+                                </option>
+
+                                {collectors.map(collector => (
+                                    <option
+                                        key={collector.id}
+                                        value={collector.id}
+                                    >
+                                        {collector.name}
+                                    </option>
+                                ))}
+                            </select>
+
+                            {collectorsError && (
+                                <small className="pickup-error-text">
+                                    {collectorsError}
+                                </small>
+                            )}
                         </div>
                     </div>
 
+                    {/* Pickup Address */}
                     <div className="pickup-form-group">
                         <label>Pickup Address *</label>
+
                         <textarea
                             required
                             rows="3"
@@ -90,8 +120,10 @@ function CreatePickupModal({
                         />
                     </div>
 
+                    {/* Notes */}
                     <div className="pickup-form-group">
                         <label>Notes (Optional)</label>
+
                         <textarea
                             rows="2"
                             value={form.notes}
@@ -102,6 +134,7 @@ function CreatePickupModal({
                         />
                     </div>
 
+                    {/* Proposed Schedules */}
                     <div className="pickup-schedule-section">
                         <div className="pickup-schedule-heading">
                             <div>
@@ -109,16 +142,24 @@ function CreatePickupModal({
                                 <p>Add one or more preferred pickup slots.</p>
                             </div>
 
-                            <button type="button" onClick={onAddSchedule}>
+                            <button
+                                type="button"
+                                onClick={onAddSchedule}
+                            >
                                 <Plus size={16} />
                                 Add Slot
                             </button>
                         </div>
 
                         {form.proposedSchedules.map((schedule, index) => (
-                            <div className="pickup-schedule-card" key={index}>
+                            <div
+                                className="pickup-schedule-card"
+                                key={index}
+                            >
                                 <div className="pickup-schedule-card-header">
-                                    <strong>Schedule {index + 1}</strong>
+                                    <strong>
+                                        Schedule {index + 1}
+                                    </strong>
 
                                     {form.proposedSchedules.length > 1 && (
                                         <button
@@ -133,6 +174,7 @@ function CreatePickupModal({
                                 <div className="pickup-form-grid">
                                     <div className="pickup-form-group">
                                         <label>Start At *</label>
+
                                         <input
                                             type="datetime-local"
                                             required
@@ -149,6 +191,7 @@ function CreatePickupModal({
 
                                     <div className="pickup-form-group">
                                         <label>End At *</label>
+
                                         <input
                                             type="datetime-local"
                                             required
@@ -168,6 +211,7 @@ function CreatePickupModal({
                         ))}
                     </div>
 
+                    {/* Modal Actions */}
                     <div className="pickup-modal-actions">
                         <button
                             type="button"

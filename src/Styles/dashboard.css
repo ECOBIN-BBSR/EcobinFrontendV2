@@ -293,8 +293,7 @@ body,
 
     min-height: 100%;
 
-    /* No padding: pages control their own spacing */
-    padding: 0;
+    padding: 28px 30px;
 
     transition: margin-left 0.25s ease;
 }
@@ -318,7 +317,7 @@ body,
     .dashboard-main,
     .dashboard-main.sidebar-collapsed {
         margin-left: 0;
-        padding: 0;
+        padding: 20px 14px;
     }
 
     .profile-button span {
