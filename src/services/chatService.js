@@ -1,15 +1,8 @@
-import axios from "axios";
-
-const chatApi = axios.create({
-    baseURL: "http://localhost:8083",
-    headers: {
-        "Content-Type": "application/json",
-    },
-});
+import api from "./api";
 
 // Fetch all chats for a user
 export const getMyChats = async (userId) => {
-    const response = await chatApi.get("/api/chats", {
+    const response = await api.get("/chats", {
         params: { userId },
     });
 
@@ -18,8 +11,8 @@ export const getMyChats = async (userId) => {
 
 // Fetch messages for a specific chat
 export const getChatMessages = async (chatId, userId) => {
-    const response = await chatApi.get(
-        `/api/chats/${chatId}/messages`,
+    const response = await api.get(
+        `/chats/${chatId}/messages`,
         {
             params: { userId },
         }
@@ -27,5 +20,3 @@ export const getChatMessages = async (chatId, userId) => {
 
     return response.data;
 };
-
-export default chatApi;
