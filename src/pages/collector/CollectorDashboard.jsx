@@ -17,6 +17,9 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { getAllProducts } from "../../services/productService";
 
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+
 import "../../Styles/collector/collector-dashboard.css";
 
 const categoryColors = [
@@ -179,8 +182,122 @@ function CollectorDashboard() {
     },
   ];
 
+  // DOWNLOAD FULL DASHBOARD AS PDF
+
+  const downloadPDF = async () => {
+    const dashboard = document.getElementById("collector-dashboard");
+
+    if (!dashboard) return;
+
+    try {
+      const canvas = await html2canvas(dashboard, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        logging: false,
+      });
+
+      const image = canvas.toDataURL("image/png");
+
+      const pdf = new jsPDF("p", "mm", "a4");
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      const imageHeight = (canvas.height * pageWidth) / canvas.width;
+
+      let heightLeft = imageHeight;
+      let position = 0;
+
+      pdf.addImage(image, "PNG", 0, position, pageWidth, imageHeight);
+
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imageHeight;
+
+        pdf.addPage();
+
+        pdf.addImage(image, "PNG", 0, position, pageWidth, imageHeight);
+
+        heightLeft -= pageHeight;
+      }
+
+      pdf.save("EcoBin-Collector-Dashboard.pdf");
+    } catch (err) {
+      console.error("PDF download failed:", err);
+      alert("Unable to download PDF. Please try again.");
+    }
+  };
+
+  // EXPORT DATA AS CSV
+
+  const downloadCSV = (data, filename) => {
+    if (!data || data.length === 0) {
+      alert("No data available to export.");
+      return;
+    }
+
+    const headers = Object.keys(data[0]);
+
+    const csvRows = [
+      headers.join(","),
+      ...data.map((row) =>
+        headers
+          .map(
+            (header) =>
+              `"${String(row[header] ?? "").replace(/"/g, '""')}"`
+          )
+          .join(",")
+      ),
+    ];
+
+    const blob = new Blob(["\uFEFF" + csvRows.join("\n")], {
+      type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+  };
+
+  // DOWNLOAD INDIVIDUAL CHART AS PNG
+
+  const downloadChartPNG = async (chartId, filename) => {
+    const chart = document.getElementById(chartId);
+
+    if (!chart) return;
+
+    try {
+      const canvas = await html2canvas(chart, {
+        scale: 3,
+        backgroundColor: "#ffffff",
+        logging: false,
+      });
+
+      const link = document.createElement("a");
+
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+
+      link.click();
+    } catch (err) {
+      console.error("Chart download failed:", err);
+      alert("Unable to download chart. Please try again.");
+    }
+  };
+
   return (
-    <div className="collector-dashboard">
+    <div className="collector-dashboard" id="collector-dashboard">
 
       {/* PAGE HEADER */}
 
@@ -190,6 +307,26 @@ function CollectorDashboard() {
           <p>
             Manage your bids, pickups and collection activities.
           </p>
+        </div>
+
+        {/* DOWNLOAD BUTTONS */}
+
+        <div className="dashboard-download-actions">
+          <button
+            onClick={downloadPDF}
+            className="download-btn"
+          >
+            ↓ Download PDF
+          </button>
+
+          <button
+            onClick={() =>
+              downloadCSV(demoBids, "EcoBin-Recent-Bids.csv")
+            }
+            className="download-btn"
+          >
+            ↓ Export CSV
+          </button>
         </div>
       </div>
 
@@ -210,10 +347,13 @@ function CollectorDashboard() {
 
           <div className="collector-stats-grid">
             {stats.map((stat) => (
-              <div className="collector-stat-card" key={stat.title}>
-
+              <div
+                className="collector-stat-card"
+                key={stat.title}
+              >
                 <div className="collector-stat-top">
                   <span>{stat.title}</span>
+
                   <div className="collector-stat-icon">
                     {stat.icon}
                   </div>
@@ -221,11 +361,9 @@ function CollectorDashboard() {
 
                 <h2>{stat.value}</h2>
                 <p>{stat.note}</p>
-
               </div>
             ))}
           </div>
-
 
           {/* MAIN ANALYTICS */}
 
@@ -246,14 +384,20 @@ function CollectorDashboard() {
                 </span>
               </div>
 
-              <div className="collector-line-chart">
-
+              <div
+                className="collector-line-chart"
+                id="collection-activity-chart"
+              >
                 <ResponsiveContainer width="100%" height={220}>
                   <LineChart
                     data={demoCollectionData}
-                    margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
+                    margin={{
+                      top: 10,
+                      right: 12,
+                      left: 0,
+                      bottom: 0,
+                    }}
                   >
-
                     <CartesianGrid
                       strokeDasharray="3 3"
                       vertical={false}
@@ -264,13 +408,19 @@ function CollectorDashboard() {
                       dataKey="month"
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: "#849087", fontSize: 11 }}
+                      tick={{
+                        fill: "#849087",
+                        fontSize: 11,
+                      }}
                     />
 
                     <YAxis
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: "#849087", fontSize: 10 }}
+                      tick={{
+                        fill: "#849087",
+                        fontSize: 10,
+                      }}
                     />
 
                     <Tooltip />
@@ -289,13 +439,23 @@ function CollectorDashboard() {
                       }}
                       activeDot={{ r: 6 }}
                     />
-
                   </LineChart>
                 </ResponsiveContainer>
-
               </div>
-            </div>
 
+              <button
+                className="chart-download-btn"
+                onClick={() =>
+                  downloadChartPNG(
+                    "collection-activity-chart",
+                    "EcoBin-Collection-Activity.png"
+                  )
+                }
+              >
+                ↓ Download Chart
+              </button>
+
+            </div>
 
             {/* PRODUCT CATEGORY DISTRIBUTION */}
 
@@ -314,11 +474,12 @@ function CollectorDashboard() {
 
                 <div className="collector-category-content">
 
-                  <div className="collector-category-chart">
-
+                  <div
+                    className="collector-category-chart"
+                    id="category-distribution-chart"
+                  >
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
-
                         <Pie
                           data={categoryData}
                           dataKey="value"
@@ -328,7 +489,6 @@ function CollectorDashboard() {
                           paddingAngle={2}
                           stroke="none"
                         >
-
                           {categoryData.map((category, index) => (
                             <Cell
                               key={category.name}
@@ -339,11 +499,9 @@ function CollectorDashboard() {
                               }
                             />
                           ))}
-
                         </Pie>
 
                         <Tooltip />
-
                       </PieChart>
                     </ResponsiveContainer>
 
@@ -351,17 +509,14 @@ function CollectorDashboard() {
                       <strong>{availableProducts.length}</strong>
                       <span>Listings</span>
                     </div>
-
                   </div>
 
                   <div className="collector-category-legend">
-
                     {categoryData.map((category, index) => (
                       <div
                         className="collector-legend-item"
                         key={category.name}
                       >
-
                         <span
                           className="collector-legend-dot"
                           style={{
@@ -377,10 +532,8 @@ function CollectorDashboard() {
                         </span>
 
                         <strong>{category.value}</strong>
-
                       </div>
                     ))}
-
                   </div>
 
                 </div>
@@ -393,8 +546,20 @@ function CollectorDashboard() {
 
               )}
 
-            </div>
+              <button
+                className="chart-download-btn"
+                onClick={() =>
+                  downloadChartPNG(
+                    "category-distribution-chart",
+                    "EcoBin-Category-Distribution.png"
+                  )
+                }
+                disabled={categoryData.length === 0}
+              >
+                ↓ Download Chart
+              </button>
 
+            </div>
 
             {/* MY BIDS */}
 
@@ -412,11 +577,11 @@ function CollectorDashboard() {
               </div>
 
               <div className="collector-bids-list">
-
                 {demoBids.map((bid) => (
-
-                  <div className="collector-bid-item" key={bid.name}>
-
+                  <div
+                    className="collector-bid-item"
+                    key={bid.name}
+                  >
                     <div>
                       <strong>{bid.name}</strong>
                       <span>{bid.amount}</span>
@@ -427,17 +592,13 @@ function CollectorDashboard() {
                     >
                       {bid.status}
                     </span>
-
                   </div>
-
                 ))}
-
               </div>
 
             </div>
 
           </div>
-
 
           {/* BOTTOM SECTION */}
 
@@ -459,11 +620,11 @@ function CollectorDashboard() {
               </div>
 
               <div className="collector-pickups-list">
-
                 {demoPickups.map((pickup) => (
-
-                  <div className="collector-pickup-item" key={pickup.name}>
-
+                  <div
+                    className="collector-pickup-item"
+                    key={pickup.name}
+                  >
                     <div className="collector-pickup-icon">
                       🚚
                     </div>
@@ -477,15 +638,11 @@ function CollectorDashboard() {
                     <span className="collector-pickup-status">
                       {pickup.status}
                     </span>
-
                   </div>
-
                 ))}
-
               </div>
 
             </div>
-
 
             {/* ENVIRONMENTAL IMPACT */}
 
@@ -493,6 +650,7 @@ function CollectorDashboard() {
 
               <div className="collector-impact-heading">
                 <h3>Your Environmental Impact</h3>
+
                 <p>
                   Your contribution towards a greener future.
                 </p>

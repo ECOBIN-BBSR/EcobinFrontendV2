@@ -17,6 +17,9 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { getProductsByUser } from "../../services/productService";
 
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+
 import "../../Styles/seller/seller-dashboard.css";
 
 // CATEGORY COLORS
@@ -39,10 +42,7 @@ const getProductList = (response) => {
   return [];
 };
 
-// ==========================================
 // DEMO DATA FOR PRESENTATION ONLY
-// Replace with actual APIs when available.
-// ==========================================
 
 const demoSalesData = [
   { month: "Jul", revenue: 12000 },
@@ -61,9 +61,7 @@ const demoTopProducts = [
   { name: "Battery Packs", units: 5 },
 ];
 
-// ==========================================
 // SELLER DASHBOARD COMPONENT
-// ==========================================
 
 function SellerDashboard() {
   const { user } = useAuth();
@@ -73,6 +71,7 @@ function SellerDashboard() {
   const [error, setError] = useState("");
 
   // FETCH SELLER PRODUCTS FROM BACKEND
+
   useEffect(() => {
     let isMounted = true;
 
@@ -122,6 +121,7 @@ function SellerDashboard() {
   }, [user?.userId]);
 
   // FILTER ACTIVE PRODUCTS
+
   const activeProducts = useMemo(() => {
     return products.filter((product) => {
       const status = String(product.status || "").toUpperCase();
@@ -131,6 +131,7 @@ function SellerDashboard() {
   }, [products]);
 
   // CALCULATE CATEGORY DISTRIBUTION FROM LIVE API DATA
+
   const categoryData = useMemo(() => {
     const counts = {};
 
@@ -152,6 +153,7 @@ function SellerDashboard() {
   }, [products]);
 
   // DASHBOARD STATISTICS
+
   const stats = [
     {
       title: "Total Products Listed",
@@ -179,12 +181,129 @@ function SellerDashboard() {
     },
   ];
 
-  return (
-    <div className="seller-dashboard">
+  // DOWNLOAD FULL DASHBOARD AS PDF
 
-      {/* =====================================
-          PAGE HEADER
-      ====================================== */}
+  const downloadPDF = async () => {
+    const dashboard = document.getElementById("seller-dashboard");
+
+    if (!dashboard) return;
+
+    try {
+      const canvas = await html2canvas(dashboard, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        logging: false,
+      });
+
+      const image = canvas.toDataURL("image/png");
+      const pdf = new jsPDF("p", "mm", "a4");
+
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      const imageHeight = (canvas.height * pageWidth) / canvas.width;
+
+      let heightLeft = imageHeight;
+      let position = 0;
+
+      pdf.addImage(image, "PNG", 0, position, pageWidth, imageHeight);
+
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imageHeight;
+
+        pdf.addPage();
+        pdf.addImage(image, "PNG", 0, position, pageWidth, imageHeight);
+
+        heightLeft -= pageHeight;
+      }
+
+      pdf.save("EcoBin-Seller-Dashboard.pdf");
+    } catch (err) {
+      console.error("PDF download failed:", err);
+      alert("Unable to download PDF. Please try again.");
+    }
+  };
+
+  // EXPORT SELLER PRODUCTS AS CSV
+
+  const downloadCSV = (data, filename) => {
+    if (!data || data.length === 0) {
+      alert("No product data available to export.");
+      return;
+    }
+
+    // Convert product values into CSV-friendly strings
+    const headers = Object.keys(data[0]);
+
+    const csvRows = [
+      headers.map((header) => `"${header}"`).join(","),
+
+      ...data.map((row) =>
+        headers
+          .map((header) => {
+            const value = row[header];
+
+            const formattedValue =
+              value !== null && typeof value === "object"
+                ? JSON.stringify(value)
+                : String(value ?? "");
+
+            return `"${formattedValue.replace(/"/g, '""')}"`;
+          })
+          .join(",")
+      ),
+    ];
+
+    const blob = new Blob(["\uFEFF" + csvRows.join("\n")], {
+      type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+  };
+
+  // DOWNLOAD INDIVIDUAL CHART AS PNG
+
+  const downloadChartPNG = async (chartId, filename) => {
+    const chart = document.getElementById(chartId);
+
+    if (!chart) return;
+
+    try {
+      const canvas = await html2canvas(chart, {
+        scale: 3,
+        backgroundColor: "#ffffff",
+        logging: false,
+      });
+
+      const link = document.createElement("a");
+
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+
+      link.click();
+    } catch (err) {
+      console.error("Chart download failed:", err);
+      alert("Unable to download chart. Please try again.");
+    }
+  };
+
+  return (
+    <div className="seller-dashboard" id="seller-dashboard">
+
+      {/* PAGE HEADER */}
 
       <div className="seller-page-header">
         <div>
@@ -192,6 +311,26 @@ function SellerDashboard() {
           <p>
             Track your sales, listings and environmental contribution.
           </p>
+        </div>
+
+        {/* DOWNLOAD BUTTONS */}
+
+        <div className="dashboard-download-actions">
+          <button
+            onClick={downloadPDF}
+            className="download-btn"
+          >
+            ↓ Download PDF
+          </button>
+
+          <button
+            onClick={() =>
+              downloadCSV(products, "EcoBin-Seller-Products.csv")
+            }
+            className="download-btn"
+          >
+            ↓ Export CSV
+          </button>
         </div>
       </div>
 
@@ -212,9 +351,7 @@ function SellerDashboard() {
       {!loading && !error && (
         <>
 
-          {/* =====================================
-              STAT CARDS
-          ====================================== */}
+          {/* STAT CARDS */}
 
           <div className="seller-stats-grid">
             {stats.map((stat) => (
@@ -233,10 +370,7 @@ function SellerDashboard() {
             ))}
           </div>
 
-
-          {/* =====================================
-              ANALYTICS SECTION
-          ====================================== */}
+          {/* ANALYTICS SECTION */}
 
           <div className="seller-analytics-grid">
 
@@ -255,8 +389,10 @@ function SellerDashboard() {
                 </span>
               </div>
 
-              <div className="sales-chart">
-
+              <div
+                className="sales-chart"
+                id="sales-overview-chart"
+              >
                 <ResponsiveContainer width="100%" height={220}>
                   <LineChart
                     data={demoSalesData}
@@ -267,7 +403,6 @@ function SellerDashboard() {
                       bottom: 0,
                     }}
                   >
-
                     <CartesianGrid
                       strokeDasharray="3 3"
                       vertical={false}
@@ -325,10 +460,21 @@ function SellerDashboard() {
 
                   </LineChart>
                 </ResponsiveContainer>
-
               </div>
-            </div>
 
+              <button
+                className="chart-download-btn"
+                onClick={() =>
+                  downloadChartPNG(
+                    "sales-overview-chart",
+                    "EcoBin-Sales-Overview.png"
+                  )
+                }
+              >
+                ↓ Download Chart
+              </button>
+
+            </div>
 
             {/* PRODUCT CATEGORY DISTRIBUTION */}
 
@@ -348,11 +494,12 @@ function SellerDashboard() {
 
                 <div className="category-content">
 
-                  <div className="category-chart">
-
+                  <div
+                    className="category-chart"
+                    id="seller-category-chart"
+                  >
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
-
                         <Pie
                           data={categoryData}
                           dataKey="value"
@@ -362,7 +509,6 @@ function SellerDashboard() {
                           paddingAngle={2}
                           stroke="none"
                         >
-
                           {categoryData.map((category, index) => (
                             <Cell
                               key={category.name}
@@ -373,11 +519,9 @@ function SellerDashboard() {
                               }
                             />
                           ))}
-
                         </Pie>
 
                         <Tooltip />
-
                       </PieChart>
                     </ResponsiveContainer>
 
@@ -385,9 +529,7 @@ function SellerDashboard() {
                       <strong>{products.length}</strong>
                       <span>Products</span>
                     </div>
-
                   </div>
-
 
                   {/* CATEGORY LEGEND */}
 
@@ -398,7 +540,6 @@ function SellerDashboard() {
                         className="legend-item"
                         key={category.name}
                       >
-
                         <span
                           className="legend-dot"
                           style={{
@@ -414,7 +555,6 @@ function SellerDashboard() {
                         </span>
 
                         <strong>{category.value}</strong>
-
                       </div>
                     ))}
 
@@ -430,8 +570,20 @@ function SellerDashboard() {
 
               )}
 
-            </div>
+              <button
+                className="chart-download-btn"
+                onClick={() =>
+                  downloadChartPNG(
+                    "seller-category-chart",
+                    "EcoBin-Product-Categories.png"
+                  )
+                }
+                disabled={categoryData.length === 0}
+              >
+                ↓ Download Chart
+              </button>
 
+            </div>
 
             {/* TOP PERFORMING PRODUCTS */}
 
@@ -447,7 +599,6 @@ function SellerDashboard() {
                   Demo data
                 </span>
               </div>
-
 
               <div className="top-products-list">
 
@@ -489,10 +640,7 @@ function SellerDashboard() {
 
           </div>
 
-
-          {/* =====================================
-              BOTTOM SECTION
-          ====================================== */}
+          {/* BOTTOM SECTION */}
 
           <div className="seller-bottom-grid">
 
@@ -507,7 +655,6 @@ function SellerDashboard() {
                   Your contribution towards a more sustainable future.
                 </p>
               </div>
-
 
               <div className="impact-list">
 
@@ -531,14 +678,12 @@ function SellerDashboard() {
 
               </div>
 
-
               <p className="impact-data-note">
                 Environmental impact data is not yet available through
                 the current APIs.
               </p>
 
             </div>
-
 
             {/* RECENT TRANSACTIONS */}
 

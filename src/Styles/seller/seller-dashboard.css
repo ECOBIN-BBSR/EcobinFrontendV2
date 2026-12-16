@@ -645,3 +645,63 @@
   border-radius: 20px;
   transition: width 0.4s ease;
 }
+
+/* DASHBOARD DOWNLOAD BUTTONS */
+
+.dashboard-download-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.download-btn {
+  background: #176b45;
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.download-btn:hover {
+  background: #105536;
+}
+
+.chart-download-btn {
+  background: #e8f2ec;
+  color: #176b45;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s ease;
+}
+
+.chart-download-btn:hover {
+  background: #d6e9dc;
+  color: #105536;
+}
+
+.chart-download-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .dashboard-download-actions {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+
+  .download-btn {
+    flex: 1;
+  }
+}
