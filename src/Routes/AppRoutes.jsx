@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import LandingPage from "../pages/landing/LandingPage";
 import Login from "../pages/Login";
@@ -13,6 +14,9 @@ import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/sellerPickups";
 
+// NEW IMPORT
+import ChatPage from "../pages/chat/ChatPage";
+
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
 }
@@ -25,9 +29,9 @@ function AppRoutes() {
             <Route path="/login" element={<Login />} />
 
             <Route
-    path="/unauthorized"
-    element={<h1>Unauthorized Access</h1>}
-/>
+                path="/unauthorized"
+                element={<h1>Unauthorized Access</h1>}
+            />
 
             {/* Collector Routes */}
             <Route element={<DashboardAccess role="Collector" />}>
@@ -36,23 +40,32 @@ function AppRoutes() {
                     element={<DashboardLayout role="Collector" />}
                 >
                     <Route index element={<BuyerDashboard />} />
+
                     <Route
                         path="browse"
                         element={<RoutePlaceholder title="Browse Products" />}
                     />
+
                     <Route
                         path="my-bids"
                         element={<RoutePlaceholder title="My Bids" />}
                     />
+
                     <Route
                         path="my-pickups"
                         element={<RoutePlaceholder title="My Pickups" />}
                     />
+
+                    {/* Collector Chat */}
                     <Route
                         path="my-chats"
-                        element={<RoutePlaceholder title="My Chats" />}/>
-                    <Route path="my-account" element={<MyAccount />}
-                />
+                        element={<ChatPage />}
+                    />
+
+                    <Route
+                        path="my-account"
+                        element={<MyAccount />}
+                    />
                 </Route>
             </Route>
 
@@ -63,40 +76,50 @@ function AppRoutes() {
                     element={<DashboardLayout role="Seller" />}
                 >
                     <Route index element={<SellerDashboard />} />
+
                     <Route
                         path="my-products"
                         element={<MyProducts />}
                     />
+
                     <Route
                         path="add-product"
                         element={<AddProductPage />}
                     />
+
                     <Route
                         path="my-products/:productId"
                         element={<ProductDetailsPage />}
                     />
-                    <Route
-                        path="bids"
-                        element={<RoutePlaceholder title="Bids" />}
-                    />
+
                     <Route
                         path="bids"
                         element={<RoutePlaceholder title="Bids" />}
                     />
 
+                    {/* Seller Chat */}
                     <Route
                         path="chats"
-                        element={<RoutePlaceholder title="Chats" />}
+                        element={<ChatPage />}
                     />
-                    <Route path="my-account" element={<MyAccount />}/>
 
-                    <Route path="pickups" element={<SellerPickups />} />
+                    <Route
+                        path="my-account"
+                        element={<MyAccount />}
+                    />
+
+                    <Route
+                        path="pickups"
+                        element={<SellerPickups />}
+                    />
                 </Route>
             </Route>
 
-            {/* Invalid routes */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-
+            {/* Invalid Routes */}
+            <Route
+                path="*"
+                element={<Navigate to="/" replace />}
+            />
         </Routes>
     );
 }
