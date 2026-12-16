@@ -25,14 +25,22 @@ function UserTable({
     };
 
     const getStatus = (value) => {
-        const status = String(value ?? "").toLowerCase();
+        const statusMap = {
+            pending: "Pending",
+            accept: "Accept",
+            reject: "Reject",
+            suspend: "Suspend"
+        };
 
-        if (status === "pending" || status === "1") return "Pending";
-        if (status === "active" || status === "2") return "Active";
-        if (status === "rejected" || status === "3") return "Rejected";
-        if (status === "suspended" || status === "4") return "Suspended";
+        const normalized = String(value ?? "").toLowerCase();
 
-        return "Unknown";
+        return statusMap[normalized] ??
+            ({
+                1: "Pending",
+                2: "Accept",
+                3: "Reject",
+                4: "Suspend"
+            }[normalized] || "Unknown");
     };
 
     if (loading) {
@@ -80,10 +88,11 @@ function UserTable({
                                 {/* USER */}
                                 <td>
                                     <div className="users-user-info">
-                                        <div className="users-avatar">
-                                            {user.name?.charAt(0)?.toUpperCase() || "U"}
+                                        <div className={`users-avatar ${type.toLowerCase()}`}>
+                                            {type === "Seller" ? "S" :
+                                            type === "Collector" ? "C" :
+                                            type === "Super-Admin" ? "A" : "U"}
                                         </div>
-
                                         <div>
                                             <strong>{user.name || "Unknown"}</strong>
                                             <span>{user.email || "No email"}</span>

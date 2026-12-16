@@ -241,13 +241,26 @@
     width: 39px;
     height: 39px;
     border-radius: 50%;
-    background: #dcfce7;
-    color: #15803d;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 15px;
+}
+
+.users-avatar.seller {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.users-avatar.collector {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.users-avatar.super-admin {
+    background: #fee2e2;
+    color: #dc2626;
 }
 
 .users-user-info > div:last-child {
@@ -447,17 +460,17 @@
     color: #b7791f;
 }
 
-.users-status.active {
+.users-status.accept {
     background: #e7f5ec;
     color: #23834a;
 }
 
-.users-status.rejected {
+.users-status.reject {
     background: #feecec;
     color: #c53030;
 }
 
-.users-status.suspended {
+.users-status.suspend {
     background: #eeeef2;
     color: #626270;
 }
