@@ -15,11 +15,11 @@ export const clearAccessToken = () => {
 
 // Axios instance
 const api = axios.create({
-    baseURL: "http://localhost:8083",
+    baseURL: import.meta.env.VITE_API_BASE_URL,
     withCredentials: true,
-    headers: {
-        "Content-Type": "application/json",
-    },
+    // headers: {
+    //     "Content-Type": "application/json",
+    // },
 });
 
 // Single shared refresh function

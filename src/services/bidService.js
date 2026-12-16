@@ -1,7 +1,7 @@
 
 import api from "./api";
 
-const BASE_URL = "http://localhost:8082/api/v1/bids";
+const BASE_URL = "/v1/bids";
 
 const bidService = {
 

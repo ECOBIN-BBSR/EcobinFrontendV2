@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/main
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import LandingPage from "../pages/landing/LandingPage";
@@ -82,15 +78,6 @@ function AppRoutes() {
                     {/* Collector Chat */}
                     <Route
                         path="my-chats"
-<<<<<<< HEAD
-                        element={<ChatPage />}
-                    />
-
-                    <Route
-                        path="my-account"
-                        element={<MyAccount />}
-                    />
-=======
                         element={<RoutePlaceholder title="My Chats" />}/>
                     <Route path="my-account" element={<MyAccount />}
                 />
@@ -98,7 +85,6 @@ function AppRoutes() {
                     path="pickups"
                     element={<CollectorPickups />}
                 />
->>>>>>> origin/main
                 </Route>
             </Route>
 
@@ -124,16 +110,9 @@ function AppRoutes() {
                         path="my-products/:productId"
                         element={<ProductDetailsPage sellerActions />}
                     />
-<<<<<<< HEAD
-
-                    <Route
-                        path="bids"
-                        element={<RoutePlaceholder title="Bids" />}
-=======
                     <Route
                         path="bids"
                         element={<SellerBidsPage />}
->>>>>>> origin/main
                     />
 
                     {/* Seller Chat */}
@@ -154,13 +133,6 @@ function AppRoutes() {
                 </Route>
             </Route>
 
-<<<<<<< HEAD
-            {/* Invalid Routes */}
-            <Route
-                path="*"
-                element={<Navigate to="/" replace />}
-            />
-=======
             {/* SuperAdmin Routes */}
             <Route element={<DashboardAccess role="SuperAdmin" />}>
                 <Route
@@ -195,7 +167,6 @@ function AppRoutes() {
             {/* Invalid routes */}
             <Route path="*" element={<Navigate to="/" replace />} />
 
->>>>>>> origin/main
         </Routes>
     );
 }
