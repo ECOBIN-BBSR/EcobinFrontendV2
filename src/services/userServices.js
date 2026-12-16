@@ -22,3 +22,11 @@ export const getUsersByIds = async (userIds) => {
     });
     return response.data;
 };
+
+export const updateUserStatus = async (userId, userStatus) => {
+    const response = await api.patch(
+        `/users/${userId}/status`,
+        { userStatus }
+    );
+    return response.data;
+};
