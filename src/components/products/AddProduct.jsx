@@ -11,14 +11,21 @@ import {
 import "../../Styles/products/addProduct.css";
 
 const categories = [
+    "MOBILE_PHONES",
     "LAPTOPS",
-    "COMPUTERS",
-    "MOBILES",
+    "DESKTOPS",
     "TABLETS",
+    "TELEVISIONS",
     "MONITORS",
     "PRINTERS",
-    "NETWORKING",
-    "ACCESSORIES",
+    "KEYBOARDS_AND_MICE",
+    "COMPUTER_ACCESSORIES",
+    "AUDIO_EQUIPMENT",
+    "CAMERAS",
+    "HOME_APPLIANCES",
+    "KITCHEN_APPLIANCES",
+    "BATTERIES",
+    "CABLES_AND_CHARGERS",
     "OTHER"
 ];
 
@@ -152,7 +159,17 @@ function AddProduct({ onSubmit }) {
             brand: formData.brand.trim(),
             model: formData.model.trim(),
             quantity: Number(formData.quantity),
-            bidDeadline: selectedDate.toISOString(),
+            bidDeadline: `${selectedDate.getFullYear()}-${String(
+                selectedDate.getMonth() + 1
+            ).padStart(2, "0")}-${String(
+                selectedDate.getDate()
+            ).padStart(2, "0")}T${String(
+                selectedDate.getHours()
+            ).padStart(2, "0")}:${String(
+                selectedDate.getMinutes()
+            ).padStart(2, "0")}:${String(
+                selectedDate.getSeconds()
+            ).padStart(2, "0")}`,
             images
         };
 
