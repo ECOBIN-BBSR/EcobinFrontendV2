@@ -1,12 +1,12 @@
 import { useEffect, useState, useRef } from "react";
 import { useAuth } from "../../context/AuthContext";
-
+import { useLocation } from "react-router-dom";
 import { createChatWebSocket } from "../../services/chatWebSocket";
 import {
     getMyChats,
     getChatMessages,
 } from "../../services/chatService";
-
+import { getAccessToken } from "../../services/api";
 import ChatSidebar from "../../components/chat/ChatSidebar";
 import ChatWindow from "../../components/chat/ChatWindow";
 
@@ -14,7 +14,8 @@ import "../../Styles/chat/chat.css";
 
 function ChatPage() {
     const { user } = useAuth();
-
+    const location = useLocation();
+    const incomingChatId = location.state?.chatId;
     const userId = user?.userId;
 
     const [chats, setChats] = useState([]);
@@ -47,16 +48,35 @@ function ChatPage() {
                 setLoading(true);
                 setError("");
 
-                const data = await getMyChats(userId);
+                const data = await getMyChats();
 
                 console.log("Chats received:", data);
+                console.log(
+                    "Chat IDs returned by API:",
+                    data.map(chat => ({
+                        id: chat.id,
+                        buyerId: chat.buyerId,
+                        sellerId: chat.sellerId,
+                        status: chat.status
+                    }))
+                );
 
                 if (!active) return;
 
                 setChats(data);
 
                 if (data.length > 0) {
-                    setSelectedChatId(data[0].id);
+                    const targetChat = data.find(
+                        (chat) => String(chat.id) === String(incomingChatId)
+                    );
+
+                    setSelectedChatId(
+                        targetChat ? targetChat.id : data[0].id
+                    );
+                    console.log(
+                        "Final selected chat ID:",
+                        targetChat ? targetChat.id : data[0].id
+                    );
                 } else {
                     setSelectedChatId(null);
                 }
@@ -79,7 +99,7 @@ function ChatPage() {
             active = false;
         };
 
-    }, [userId]);
+    }, [userId, incomingChatId]);
 
     // 2. Fetch messages whenever a conversation is selected
     useEffect(() => {
@@ -96,8 +116,7 @@ function ChatPage() {
                 setMessages([]);
 
                 const data = await getChatMessages(
-                    selectedChatId,
-                    userId
+                    selectedChatId
                 );
 
                 if (active) {
@@ -127,13 +146,23 @@ function ChatPage() {
     useEffect(() => {
         if (!selectedChatId || !userId) return;
 
+        const accessToken = getAccessToken();
+
+        if (!accessToken) {
+            console.error("Access token is not available.");
+            setError("Authentication token missing. Please log in again.");
+            return;
+        }
+        console.log("Selected Chat ID:", selectedChatId);
+        console.log("Authenticated User ID:", userId);
+
         const connection = createChatWebSocket({
             chatId: selectedChatId,
             userId,
+            accessToken,
 
             onMessage: (receivedMessage) => {
                 setMessages((previousMessages) => {
-                    // Prevent duplicate messages
                     const alreadyExists = previousMessages.some(
                         (message) => message.id === receivedMessage.id
                     );
