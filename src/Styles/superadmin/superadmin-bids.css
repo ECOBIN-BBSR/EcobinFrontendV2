@@ -1,0 +1,324 @@
+.admin-bids-page {
+    width: 100%;
+    min-height: calc(100vh - 65px);
+    padding: 10px 0 30px;
+    color: #263b30;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-bids-header,
+.admin-bids-list-header,
+.admin-bids-product-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.admin-bids-header {
+    margin-bottom: 22px;
+}
+
+.admin-bids-header h1 {
+    margin: 0 0 7px;
+    font-size: 27px;
+}
+
+.admin-bids-header p,
+.admin-bids-list-header p {
+    margin: 0;
+    color: #78847c;
+    font-size: 14px;
+}
+
+.admin-bids-refresh-btn {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    color: #159447;
+    background: #f0fbf5;
+    border: 1px solid #ccebd9;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.admin-bids-refresh-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.admin-bids-spin {
+    animation: adminBidsSpin 1s linear infinite;
+}
+
+@keyframes adminBidsSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.admin-bids-summary {
+    display: flex;
+    gap: 36px;
+    margin-bottom: 24px;
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid #d7eee1;
+    border-radius: 12px;
+}
+
+.admin-bids-summary div {
+    display: grid;
+    gap: 5px;
+}
+
+.admin-bids-summary span {
+    color: #78847c;
+    font-size: 13px;
+}
+
+.admin-bids-summary strong {
+    font-size: 23px;
+}
+
+.admin-bids-content {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e2eee7;
+    border-radius: 13px;
+}
+
+.admin-bids-list-header {
+    margin-bottom: 20px;
+}
+
+.admin-bids-list-header h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+}
+
+.admin-bids-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: min(100%, 340px);
+    min-height: 40px;
+    padding: 0 11px;
+    color: #78847c;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+}
+
+.admin-bids-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 0;
+    color: #263b30;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+.admin-bids-product {
+    overflow: hidden;
+    margin-top: 16px;
+    border: 1px solid #e2eee7;
+    border-radius: 10px;
+}
+
+.admin-bids-product-header {
+    padding: 0;
+    background: #f7fbf8;
+    border-bottom: 1px solid #e2eee7;
+}
+
+.admin-bids-product-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    padding: 15px 17px;
+    color: inherit;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.admin-bids-product-toggle:hover {
+    background: #f0f8f2;
+}
+
+.admin-bids-product-toggle:focus-visible {
+    outline: 2px solid #188548;
+    outline-offset: -3px;
+}
+
+.admin-bids-product-label {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.admin-bids-product-label > span {
+    color: #78847c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-bids-product-label > strong {
+    overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.admin-bids-product-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.admin-bids-chevron {
+    color: #526157;
+    transition: transform 160ms ease;
+}
+
+.admin-bids-chevron--expanded {
+    transform: rotate(180deg);
+}
+
+.admin-bids-panel[hidden] {
+    display: none;
+}
+
+.admin-bids-count {
+    flex-shrink: 0;
+    padding: 5px 9px;
+    color: #287341;
+    background: #e9f8ef;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.admin-bids-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-bids-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-bids-table th,
+.admin-bids-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #edf2ee;
+    vertical-align: top;
+    font-size: 13px;
+}
+
+.admin-bids-table th {
+    color: #78847c;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.admin-bids-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-bids-table td:first-child strong,
+.admin-bids-table td:nth-child(2) > span {
+    display: block;
+}
+
+.admin-bids-secondary {
+    display: block;
+    margin-top: 4px;
+    color: #78847c;
+    font-size: 12px;
+}
+
+.admin-bids-status {
+    display: inline-block;
+    padding: 4px 8px;
+    color: #72500d;
+    background: #fff8e6;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-bids-status--accepted {
+    color: #17653a;
+    background: #e9f8ef;
+}
+
+.admin-bids-status--rejected {
+    color: #a52c2c;
+    background: #fff0f0;
+}
+
+.admin-bids-message {
+    margin: 0;
+    padding: 18px;
+    color: #78847c;
+    text-align: center;
+}
+
+.admin-bids-error {
+    color: #a52c2c;
+}
+
+.admin-bids-error p {
+    margin: 0 0 12px;
+}
+
+.admin-bids-error button {
+    padding: 8px 12px;
+    color: #fff;
+    background: #188548;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.admin-bids-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 720px) {
+    .admin-bids-content {
+        padding: 16px 12px;
+    }
+
+    .admin-bids-list-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-bids-search {
+        width: auto;
+    }
+
+    .admin-bids-table {
+        min-width: 700px;
+    }
+}

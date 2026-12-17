@@ -19,6 +19,7 @@ import CollectorPickups from "../pages/collector/CollectorPickups";
 import Register from "../pages/Register";
 import UsersPage from "../pages/superadmin/Users";
 import SuperAdminProductsPage from "../pages/superadmin/SuperAdminProductsPage";
+import SuperAdminBidsPage from "../pages/superadmin/SuperAdminBidsPage";
 
 // NEW IMPORT
 import ChatPage from "../pages/chat/ChatPage";
@@ -145,7 +146,7 @@ function AppRoutes() {
 
                     <Route
                         path="bids"
-                        element={<RoutePlaceholder title="Manage Bids" />}
+                        element={<SuperAdminBidsPage />}
                     />
                     <Route
                         path="products"
