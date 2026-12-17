@@ -4,6 +4,7 @@ import { Gavel, Pencil, X } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 import bidService from "../../services/bidService";
+import { getUsersByIds } from "../../services/userServices";
 
 function formatCountdown(milliseconds) {
     const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
@@ -271,6 +272,12 @@ function ProductBidPanel({ product }) {
             return;
         }
 
+        const productOwnerId = product?.ownerId ?? product?.OwnerId;
+        if (!isEditingBid && productOwnerId == null) {
+            setFormError("The product owner could not be identified.");
+            return;
+        }
+
         try {
             setIsSubmitting(true);
             if (isEditingBid) {
@@ -285,10 +292,30 @@ function ProductBidPanel({ product }) {
                     amount
                 );
             } else {
+                const owners = await getUsersByIds([productOwnerId]);
+                const owner = Array.isArray(owners)
+                    ? owners.find(
+                        candidate =>
+                            String(candidate.id ?? candidate.Id) ===
+                            String(productOwnerId)
+                    )
+                    : null;
+                const recipientEmail =
+                    owner?.email ?? owner?.Email;
+
+                if (
+                    typeof recipientEmail !== "string" ||
+                    !recipientEmail.trim()
+                ) {
+                    setFormError("The product owner's email could not be loaded.");
+                    return;
+                }
+
                 await bidService.placeBid({
                     productId: product.id,
                     collectorId: user.userId,
-                    bidPrice: amount
+                    bidPrice: amount,
+                    recipientEmail: recipientEmail.trim()
                 });
             }
 

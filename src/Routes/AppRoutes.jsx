@@ -137,11 +137,6 @@ function AppRoutes() {
                         path="my-deliveries"
                         element={<MyDeliveries />}
                     />
-
-                    <Route
-                        path="my-account"
-                        element={<MyAccount />}
-                    />
                 </Route>
             </Route>
 
