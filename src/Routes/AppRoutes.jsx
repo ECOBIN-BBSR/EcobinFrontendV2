@@ -16,7 +16,7 @@ import SellerPickups from "../pages/seller/SellerPickups"
 import CollectorPickups from "../pages/collector/CollectorPickups";
 import Register from "../pages/Register";
 import UsersPage from "../pages/superadmin/Users";
-
+import SuperAdminDashboard from "../pages/superadmin/SuperAdminDashboard";
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
 }
@@ -121,7 +121,7 @@ function AppRoutes() {
                     path="/superadmin"
                     element={<DashboardLayout role="SuperAdmin" />}
                 >
-                    <Route index element={<RoutePlaceholder title="SuperAdmin Dashboard" />} />
+                    <Route index element={<SuperAdminDashboard />} />
 
                     <Route path="users" element={<UsersPage title ="Manage Users" />} />
 
