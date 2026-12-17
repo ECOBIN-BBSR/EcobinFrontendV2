@@ -70,6 +70,30 @@ const navigation = {
             icon: ClipboardList
         }
     ],
+
+    DeliveryBoy: [
+        {
+            name: "Dashboard",
+            path: "/delivery-boy",
+            icon: LayoutDashboard
+        },
+        {
+            name: "Available Deliveries",
+            path: "/delivery-boy/available",
+            icon: Search
+        },
+        {
+            name: "My Deliveries",
+            path: "/delivery-boy/my-deliveries",
+            icon: Truck
+        },
+        {
+            name: "My Account",
+            path: "/delivery-boy/my-account",
+            icon: User
+        }
+    ],
+    
     SuperAdmin: [
         { 
             name: "Dashboard", 

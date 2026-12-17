@@ -6,7 +6,10 @@ import {
     User,
     Mail,
     Phone,
-    Store
+    Store,
+    Truck,
+    PackageCheck,
+    Navigation
 } from "lucide-react";
 
 function Detail({ label, value }) {
@@ -33,6 +36,16 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
         delivery.statusHistories ??
         delivery.StatusHistories ??
         [];
+
+    const selectedScheduleId =
+        delivery.selectedScheduleId ??
+        delivery.SelectedScheduleId;
+
+    const selectedSchedule = schedules.find(
+        schedule =>
+            String(schedule.id ?? schedule.Id) ===
+            String(selectedScheduleId)
+    );
 
     const formatDateTime = value => {
         if (!value) return "Not available";
@@ -97,7 +110,9 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                                             marginRight: 6
                                         }}
                                     />
-                                    {seller.name ?? seller.Name ?? "Not available"}
+                                    {seller.name ??
+                                        seller.Name ??
+                                        "Not available"}
                                 </strong>
                             </div>
 
@@ -111,7 +126,9 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                                             marginRight: 6
                                         }}
                                     />
-                                    {seller.email ?? seller.Email ?? "Not available"}
+                                    {seller.email ??
+                                        seller.Email ??
+                                        "Not available"}
                                 </strong>
                             </div>
 
@@ -125,7 +142,9 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                                             marginRight: 6
                                         }}
                                     />
-                                    {seller.phone ?? seller.Phone ?? "Not available"}
+                                    {seller.phone ??
+                                        seller.Phone ??
+                                        "Not available"}
                                 </strong>
                             </div>
 
@@ -139,7 +158,9 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                                             marginRight: 6
                                         }}
                                     />
-                                    {seller.address ?? seller.Address ?? "Not available"}
+                                    {seller.address ??
+                                        seller.Address ??
+                                        "Not available"}
                                 </strong>
                             </div>
                         </>
@@ -166,13 +187,33 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                     />
 
                     <Detail
+                        label="Delivery Boy ID"
+                        value={
+                            delivery.deliveryBoyId ??
+                            delivery.DeliveryBoyId ??
+                            "Not assigned"
+                        }
+                    />
+
+                    <Detail
                         label="Status"
                         value={status}
                     />
 
                     <Detail
                         label="Pickup Address"
-                        value={delivery.pickupAddress ?? delivery.PickupAddress}
+                        value={
+                            delivery.pickupAddress ??
+                            delivery.PickupAddress
+                        }
+                    />
+
+                    <Detail
+                        label="Destination Address"
+                        value={
+                            delivery.destinationAddress ??
+                            delivery.DestinationAddress
+                        }
                     />
 
                     <Detail
@@ -181,17 +222,66 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                     />
 
                     <Detail
-                        label="Selected Schedule ID"
+                        label="Accepted Bid Amount"
                         value={
-                            delivery.selectedScheduleId ??
-                            delivery.SelectedScheduleId
+                            delivery.acceptedBidAmount ??
+                            delivery.AcceptedBidAmount
                         }
                     />
+
+                    <Detail
+                        label="Selected Schedule ID"
+                        value={selectedScheduleId}
+                    />
+
+                    {/* Delivery Timeline */}
+                    <h3>
+                        <Truck
+                            size={17}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
+                        />
+                        Delivery Timeline
+                    </h3>
 
                     <Detail
                         label="Created At"
                         value={formatDateTime(
                             delivery.createdAt ?? delivery.CreatedAt
+                        )}
+                    />
+
+                    <Detail
+                        label="Delivery Boy Accepted At"
+                        value={formatDateTime(
+                            delivery.deliveryBoyAcceptedAt ??
+                            delivery.DeliveryBoyAcceptedAt
+                        )}
+                    />
+
+                    <Detail
+                        label="Picked Up At"
+                        value={formatDateTime(
+                            delivery.pickedUpAt ??
+                            delivery.PickedUpAt
+                        )}
+                    />
+
+                    <Detail
+                        label="In Transit At"
+                        value={formatDateTime(
+                            delivery.inTransitAt ??
+                            delivery.InTransitAt
+                        )}
+                    />
+
+                    <Detail
+                        label="Delivered At"
+                        value={formatDateTime(
+                            delivery.deliveredAt ??
+                            delivery.DeliveredAt
                         )}
                     />
 
@@ -202,7 +292,7 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                         )}
                     />
 
-                    {/* Schedule Options */}
+                    {/* Selected Schedule */}
                     <h3>
                         <CalendarDays
                             size={17}
@@ -211,8 +301,44 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                                 marginRight: 7
                             }}
                         />
-                        Schedule Options
+                        Selected Schedule
                     </h3>
+
+                    {selectedSchedule ? (
+                        <div className="pickup-detail-schedule">
+
+                            <strong>
+                                Schedule #{selectedScheduleId}
+                            </strong>
+
+                            <p>
+                                <Clock
+                                    size={13}
+                                    style={{
+                                        display: "inline",
+                                        marginRight: 5
+                                    }}
+                                />
+                                Start: {formatDateTime(
+                                    selectedSchedule.startAt ??
+                                    selectedSchedule.StartAt
+                                )}
+                            </p>
+
+                            <p>
+                                End: {formatDateTime(
+                                    selectedSchedule.endAt ??
+                                    selectedSchedule.EndAt
+                                )}
+                            </p>
+
+                        </div>
+                    ) : (
+                        <p>No schedule has been selected yet.</p>
+                    )}
+
+                    {/* All Schedule Options */}
+                    <h3>All Proposed Schedules</h3>
 
                     {schedules.length === 0 && (
                         <p>No schedule options available.</p>
@@ -227,12 +353,19 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                         const endAt =
                             schedule.endAt ?? schedule.EndAt;
 
+                        const isSelected =
+                            String(scheduleId) ===
+                            String(selectedScheduleId);
+
                         return (
                             <div
                                 className="pickup-detail-schedule"
                                 key={scheduleId}
                             >
-                                <strong>Schedule #{scheduleId}</strong>
+                                <strong>
+                                    Schedule #{scheduleId}
+                                    {isSelected && " (Selected)"}
+                                </strong>
 
                                 <p>
                                     <Clock
@@ -261,7 +394,16 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                     })}
 
                     {/* Status History */}
-                    <h3>Status History</h3>
+                    <h3>
+                        <PackageCheck
+                            size={17}
+                            style={{
+                                display: "inline",
+                                marginRight: 7
+                            }}
+                        />
+                        Status History
+                    </h3>
 
                     {histories.length === 0 && (
                         <p>No status history available.</p>
@@ -270,14 +412,18 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
                     {histories.map((history, index) => (
                         <div
                             className="pickup-detail-schedule"
-                            key={`${history.changedAt ?? history.ChangedAt}-${index}`}
+                            key={`${
+                                history.changedAt ??
+                                history.ChangedAt
+                            }-${index}`}
                         >
                             <strong>
                                 {history.previousStatus ??
                                     history.PreviousStatus ??
                                     "Initial"}
                                 {" → "}
-                                {history.newStatus ?? history.NewStatus}
+                                {history.newStatus ??
+                                    history.NewStatus}
                             </strong>
 
                             <p>
@@ -290,14 +436,16 @@ function CollectorPickupDetailsModal({ delivery, onClose }) {
 
                             <p>
                                 {formatDateTime(
-                                    history.changedAt ?? history.ChangedAt
+                                    history.changedAt ??
+                                    history.ChangedAt
                                 )}
                             </p>
 
                             {(history.remarks ?? history.Remarks) && (
                                 <p>
                                     Remarks: {
-                                        history.remarks ?? history.Remarks
+                                        history.remarks ??
+                                        history.Remarks
                                     }
                                 </p>
                             )}

@@ -5,29 +5,29 @@ import {
     CheckCircle
 } from "lucide-react";
 
-function CollectorPickupStats({ stats }) {
+function CollectorPickupStats({ stats = {} }) {
     const items = [
         {
             label: "Total Deliveries",
-            value: stats.total,
+            value: stats.total ?? 0,
             icon: Package,
             color: "green"
         },
         {
             label: "Pending Requests",
-            value: stats.pending,
+            value: stats.pending ?? 0,
             icon: Clock,
             color: "orange"
         },
         {
-            label: "Active Pickups",
-            value: stats.active,
+            label: "Active Deliveries",
+            value: stats.active ?? 0,
             icon: Truck,
             color: "blue"
         },
         {
             label: "Completed",
-            value: stats.completed,
+            value: stats.completed ?? 0,
             icon: CheckCircle,
             color: "green"
         }
