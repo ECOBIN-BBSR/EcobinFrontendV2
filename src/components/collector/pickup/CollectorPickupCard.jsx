@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import {
@@ -7,7 +6,6 @@ import {
     Eye,
     CheckCircle,
     XCircle,
-    Truck,
     ClipboardCheck,
     UserRound,
     Mail,
@@ -21,10 +19,8 @@ import {
 function CollectorPickupCard({
     delivery,
     onAccept,
-    onStartPickup,
     onComplete,
     onCancel,
-    onFail,
     onViewDetails
 }) {
     const [showActions, setShowActions] = useState(false);
@@ -51,7 +47,13 @@ function CollectorPickupCard({
     const formatDate = value => {
         if (!value) return "Not available";
 
-        return new Date(value).toLocaleString([], {
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-IN", {
             day: "2-digit",
             month: "short",
             year: "numeric",
@@ -64,7 +66,10 @@ function CollectorPickupCard({
 
     const handleAction = callback => {
         closeActions();
-        callback(delivery);
+
+        if (callback) {
+            callback(delivery);
+        }
     };
 
     const actions = [
@@ -76,18 +81,11 @@ function CollectorPickupCard({
             enabled: status === "Requested"
         },
         {
-            label: "Start Pickup",
-            icon: Truck,
-            className: "action-accept",
-            callback: onStartPickup,
-            enabled: status === "Accepted"
-        },
-        {
-            label: "Complete Delivery",
+            label: "Confirm Receipt",
             icon: ClipboardCheck,
             className: "action-accept",
             callback: onComplete,
-            enabled: status === "Pickup"
+            enabled: status === "InTransit"
         },
         {
             label: "Cancel Delivery",
@@ -95,13 +93,6 @@ function CollectorPickupCard({
             className: "action-danger",
             callback: onCancel,
             enabled: ["Requested", "Accepted"].includes(status)
-        },
-        {
-            label: "Mark as Failed",
-            icon: XCircle,
-            className: "action-danger",
-            callback: onFail,
-            enabled: true
         }
     ];
 
@@ -157,7 +148,7 @@ function CollectorPickupCard({
                 <button
                     type="button"
                     className="pickup-view-btn"
-                    onClick={() => onViewDetails(delivery)}
+                    onClick={() => onViewDetails?.(delivery)}
                 >
                     <Eye size={15} />
                     Details
@@ -208,6 +199,7 @@ function CollectorPickupCard({
                         <div className="pickup-actions-list">
                             {actions.map(action => {
                                 const Icon = action.icon;
+
                                 const StatusIcon = action.enabled
                                     ? LockOpen
                                     : Lock;
@@ -219,7 +211,11 @@ function CollectorPickupCard({
                                         disabled={!action.enabled}
                                         className={`pickup-action-item ${
                                             action.className
-                                        } ${!action.enabled ? "action-locked" : ""}`}
+                                        } ${
+                                            !action.enabled
+                                                ? "action-locked"
+                                                : ""
+                                        }`}
                                         onClick={() => {
                                             if (action.enabled) {
                                                 handleAction(action.callback);

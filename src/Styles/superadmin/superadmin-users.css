@@ -866,3 +866,37 @@
         padding: 9px 13px;
     }
 }
+/* Four statistic cards */
+.users-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Delivery Boy statistic */
+.users-stat-icon.purple {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+/* Delivery Boy avatar */
+.users-avatar.delivery-boy {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+/* Delivery Boy account type */
+.users-type.delivery-boy {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+@media (max-width: 900px) {
+    .users-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .users-stats {
+        grid-template-columns: 1fr;
+    }
+}

@@ -33,7 +33,9 @@ function Login() {
         navigate("/collector", { replace: true });
       }else if(result.accountType === "SuperAdmin"){
         navigate("/superadmin", {replace: true})
-      } else {
+      }else if(result.accountType === "DeliveryBoy"){
+        navigate("/delivery-boy", {replace: true})
+      }else {
         setError("Unknown account type.");
       }
     } catch (err) {

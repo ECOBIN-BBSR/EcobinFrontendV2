@@ -8,10 +8,8 @@ function CollectorPickupList({
     error,
     onRetry,
     onAccept,
-    onStartPickup,
     onComplete,
     onCancel,
-    onFail,
     onViewDetails
 }) {
     if (loading) {
@@ -38,7 +36,7 @@ function CollectorPickupList({
         );
     }
 
-    if (deliveries.length === 0) {
+    if (!deliveries || deliveries.length === 0) {
         return (
             <div className="pickup-message">
                 <PackageX size={35} />
@@ -54,7 +52,6 @@ function CollectorPickupList({
 
     return (
         <div className="pickup-grid">
-
             {deliveries.map(delivery => {
                 const id = delivery.id ?? delivery.Id;
 
@@ -63,15 +60,12 @@ function CollectorPickupList({
                         key={id}
                         delivery={delivery}
                         onAccept={onAccept}
-                        onStartPickup={onStartPickup}
                         onComplete={onComplete}
                         onCancel={onCancel}
-                        onFail={onFail}
                         onViewDetails={onViewDetails}
                     />
                 );
             })}
-
         </div>
     );
 }
