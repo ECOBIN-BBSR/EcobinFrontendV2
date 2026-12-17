@@ -27,6 +27,7 @@ import ProtectedRoutes from "./ProtectedRoutes";
 import UsersPage from "../pages/superadmin/Users";
 import SuperAdminProductsPage from "../pages/superadmin/SuperAdminProductsPage";
 import SuperAdminBidsPage from "../pages/superadmin/SuperAdminBidsPage";
+import SuperAdminDeliveriesPage from "../pages/superadmin/SuperAdminDeliveriesPage";
 
 import AvailableDeliveries from "../pages/delivery-boy/AvailableDeliveries";
 import DeliveryBoyDashboard from "../pages/delivery-boy/DeliveryBoyDashboard";
@@ -169,7 +170,7 @@ function AppRoutes() {
 
                     <Route
                         path="deliveries"
-                        element={<RoutePlaceholder title="Manage Pickups / Deliveries" />}
+                        element={<SuperAdminDeliveriesPage />}
                     />
 
                     <Route path="my-account" element={<MyAccount />} />

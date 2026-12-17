@@ -29,3 +29,8 @@ export const cancelDelivery = async (id, data) => {
     const response = await api.post(`/deliveries/${id}/cancel`, data);
     return response.data;
 };
+
+export const getAllDeliveries = async ()=>{
+    const response = await api.get(`/deliveries/all`)
+    return response.data;
+}
