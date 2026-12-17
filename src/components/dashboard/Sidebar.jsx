@@ -82,11 +82,6 @@ const navigation = {
             name: "My Deliveries",
             path: "/delivery-boy/my-deliveries",
             icon: Truck
-        },
-        {
-            name: "My Account",
-            path: "/delivery-boy/my-account",
-            icon: User
         }
     ],
 
