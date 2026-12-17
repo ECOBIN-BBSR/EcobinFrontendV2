@@ -168,6 +168,10 @@ function ProductBidPanel({ product }) {
         deadlineTime !== null &&
         now !== null &&
         deadlineTime <= now;
+    const highestBidStatus = highestBid?.status ?? highestBid?.Status;
+    const highestBidAccepted =
+        typeof highestBidStatus === "string" &&
+        highestBidStatus.trim().toUpperCase() === "ACCEPTED";
 
     const highestBidId =
         highestBid?.bidId ?? highestBid?.id ??
@@ -244,7 +248,7 @@ function ProductBidPanel({ product }) {
             return;
         }
 
-        if (bidExpired) {
+        if (bidExpired || highestBidAccepted) {
             setFormError("Bidding has ended for this product.");
             return;
         }
@@ -314,7 +318,11 @@ function ProductBidPanel({ product }) {
     };
 
     const actionDisabled =
-        loading || Boolean(error) || bidExpired || !user?.userId;
+        loading ||
+        Boolean(error) ||
+        bidExpired ||
+        highestBidAccepted ||
+        !user?.userId;
 
 
     return (
@@ -349,7 +357,7 @@ function ProductBidPanel({ product }) {
                         You could be the first bidder!
                     </p>
                 )}
-                {!loading && !error && isOwnHighestBid && (
+                {!loading && !error && isOwnHighestBid && !highestBidAccepted && (
                     <>
                         <p className="product-bid-owner-message" role="status">
                             Your bid is currently the highest.
@@ -365,7 +373,11 @@ function ProductBidPanel({ product }) {
 
                 {/* Bid Countdown */}
 
-                {deadlineTime === null ? (
+                {highestBidAccepted ? (
+                    <p className="product-bid-countdown" role="status">
+                        Bid is over
+                    </p>
+                ) : deadlineTime === null ? (
                     <p className="product-bid-countdown">
                         Bid deadline unavailable
                     </p>
@@ -427,7 +439,7 @@ function ProductBidPanel({ product }) {
                 >
                     Place bid
                 </button>
-                {isOwnHighestBid && (
+                {isOwnHighestBid && !highestBidAccepted && (
                     <button
                         ref={editBidButtonRef}
                         className="product-bid-edit-button"
@@ -445,7 +457,7 @@ function ProductBidPanel({ product }) {
                     </button>
                 )}
 
-                {bidExpired && <span>Bidding has ended.</span>}
+                {bidExpired && !highestBidAccepted && <span>Bidding has ended.</span>}
                 {isOwnHighestBid && Number.isFinite(highestBidCreatedTime) && !bidEditWindowOpen && (
                     <span>The 30-minute edit window has ended.</span>
                 )}

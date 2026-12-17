@@ -44,6 +44,10 @@ function getBidId(bid) {
     return bid.id ?? bid.Id ?? bid.bidId ?? bid.BidId;
 }
 
+function getCollectorId(bid) {
+    return bid.collectorId ?? bid.CollectorId;
+}
+
 function getBidStatus(bid) {
     const status = bid.status ?? bid.Status;
     return typeof status === "string" && status.trim()
@@ -234,12 +238,19 @@ function SellerBidsPage() {
         const otherBids = bids.filter(
             bid => String(getBidId(bid)) !== String(highestBidId)
         );
+        const collectorId = getCollectorId(highestBidRecord);
 
         if (!highestBidExists || (
             status === "ACCEPTED" &&
-            otherBids.some(bid => getBidId(bid) == null)
+            (
+                otherBids.some(bid => getBidId(bid) == null) ||
+                user?.userId == null ||
+                collectorId == null
+            )
         )) {
-            setBidActionError("Unable to update this bid because one or more bid IDs are unavailable.");
+            setBidActionError(status === "ACCEPTED"
+                ? "Unable to accept this bid because required bid or user information is unavailable."
+                : "Unable to update this bid because one or more bid IDs are unavailable.");
             return;
         }
 
@@ -248,7 +259,12 @@ function SellerBidsPage() {
 
         try {
             await Promise.all([
-                bidService.updateBidStatus(highestBidId, status),
+                bidService.updateBidStatus(
+                    highestBidId,
+                    status,
+                    status === "ACCEPTED" ? user.userId : null,
+                    status === "ACCEPTED" ? collectorId : null
+                ),
                 ...(status === "ACCEPTED"
                     ? otherBids.map(bid =>
                         bidService.updateBidStatus(getBidId(bid), "REJECTED")
