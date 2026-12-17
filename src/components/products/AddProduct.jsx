@@ -33,9 +33,11 @@ function AddProduct({ onSubmit }) {
     const deadlineInputRef = useRef(null);
 
     const [formData, setFormData] = useState({
+        categoryId: "",
         name: "",
         description: "",
-        categoryId: "",
+        askingPrice: "",
+        weight: "",
         condition: "",
         brand: "",
         model: "",
@@ -179,6 +181,8 @@ function AddProduct({ onSubmit }) {
 
         const payload = {
             ...formData,
+            askingPrice: Number(formData.askingPrice),
+            weight: Number(formData.weight),
             name: formData.name.trim(),
             description: formData.description.trim(),
             brand: formData.brand.trim(),
@@ -206,9 +210,11 @@ function AddProduct({ onSubmit }) {
             }
 
             setFormData({
+                categoryId: "",
                 name: "",
                 description: "",
-                categoryId: "",
+                askingPrice: "",
+                weight: "",
                 condition: "",
                 brand: "",
                 model: "",
@@ -243,40 +249,6 @@ function AddProduct({ onSubmit }) {
                 onSubmit={handleSubmit}
             >
                 <h3>Basic Information</h3>
-
-                {/* Product title */}
-                <div className="form-field">
-                    <label htmlFor="product-title">
-                        Product Title *
-                    </label>
-
-                    <input
-                        id="product-title"
-                        type="text"
-                        name="name"
-                        placeholder="e.g. Dell Inspiron 15 Laptop"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-
-                {/* Description */}
-                <div className="form-field">
-                    <label htmlFor="product-description">
-                        Description *
-                    </label>
-
-                    <textarea
-                        id="product-description"
-                        name="description"
-                        placeholder="Describe your product, its features and condition..."
-                        rows="3"
-                        value={formData.description}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
 
                 {/* Category and condition */}
                 <div className="form-row">
@@ -330,6 +302,79 @@ function AddProduct({ onSubmit }) {
                                 </option>
                             ))}
                         </select>
+                    </div>
+                </div>
+
+                {/* Product title */}
+                <div className="form-field">
+                    <label htmlFor="product-title">
+                        Product Title *
+                    </label>
+
+                    <input
+                        id="product-title"
+                        type="text"
+                        name="name"
+                        placeholder="e.g. Dell Inspiron 15 Laptop"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+
+                {/* Description */}
+                <div className="form-field">
+                    <label htmlFor="product-description">
+                        Description *
+                    </label>
+
+                    <textarea
+                        id="product-description"
+                        name="description"
+                        placeholder="Describe your product, its features and condition..."
+                        rows="3"
+                        value={formData.description}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+
+                {/* Asking price and weight */}
+                <div className="form-row">
+                    <div className="form-field">
+                        <label htmlFor="product-asking-price">
+                            Asking Price *
+                        </label>
+
+                        <input
+                            id="product-asking-price"
+                            type="number"
+                            name="askingPrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 99.99"
+                            value={formData.askingPrice}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="form-field">
+                        <label htmlFor="product-weight">
+                            Weight (kg) *
+                        </label>
+
+                        <input
+                            id="product-weight"
+                            type="number"
+                            name="weight"
+                            min="0"
+                            step="0.001"
+                            placeholder="e.g. 1.250"
+                            value={formData.weight}
+                            onChange={handleChange}
+                            required
+                        />
                     </div>
                 </div>
 

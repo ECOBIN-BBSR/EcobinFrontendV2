@@ -1,4 +1,3 @@
-
 import {
     Users,
     User,
@@ -20,27 +19,45 @@ function UserTable({
         if (type === "seller" || type === "1") return "Seller";
         if (type === "collector" || type === "2") return "Collector";
         if (type === "superadmin" || type === "3") return "Super-Admin";
+        if (type === "deliveryboy" || type === "4") return "Delivery Boy";
 
         return "Unknown";
     };
 
     const getStatus = (value) => {
+        const normalized = String(value ?? "").toLowerCase();
+
         const statusMap = {
             pending: "Pending",
             accept: "Accept",
             reject: "Reject",
-            suspend: "Suspend"
+            suspend: "Suspend",
+            "1": "Pending",
+            "2": "Accept",
+            "3": "Reject",
+            "4": "Suspend"
         };
 
-        const normalized = String(value ?? "").toLowerCase();
+        return statusMap[normalized] || "Unknown";
+    };
 
-        return statusMap[normalized] ??
-            ({
-                1: "Pending",
-                2: "Accept",
-                3: "Reject",
-                4: "Suspend"
-            }[normalized] || "Unknown");
+    const getAvatarInitial = (type) => {
+        switch (type) {
+            case "Seller":
+                return "S";
+            case "Collector":
+                return "C";
+            case "Super-Admin":
+                return "A";
+            case "Delivery Boy":
+                return "D";
+            default:
+                return "U";
+        }
+    };
+
+    const getTypeClass = (type) => {
+        return type.toLowerCase().replace(/\s+/g, "-");
     };
 
     if (loading) {
@@ -82,17 +99,17 @@ function UserTable({
                     {users.map((user) => {
                         const type = getAccountType(user.accountType);
                         const status = getStatus(user.userStatus);
+                        const typeClass = getTypeClass(type);
 
                         return (
                             <tr key={user.id}>
                                 {/* USER */}
                                 <td>
                                     <div className="users-user-info">
-                                        <div className={`users-avatar ${type.toLowerCase()}`}>
-                                            {type === "Seller" ? "S" :
-                                            type === "Collector" ? "C" :
-                                            type === "Super-Admin" ? "A" : "U"}
+                                        <div className={`users-avatar ${typeClass}`}>
+                                            {getAvatarInitial(type)}
                                         </div>
+
                                         <div>
                                             <strong>{user.name || "Unknown"}</strong>
                                             <span>{user.email || "No email"}</span>
@@ -102,7 +119,7 @@ function UserTable({
 
                                 {/* ACCOUNT TYPE */}
                                 <td>
-                                    <span className={`users-type ${type.toLowerCase()}`}>
+                                    <span className={`users-type ${typeClass}`}>
                                         {type}
                                     </span>
                                 </td>
@@ -133,7 +150,6 @@ function UserTable({
                                 {/* ACTIONS */}
                                 <td>
                                     <div className="users-actions">
-
                                         <button
                                             className="users-view-btn"
                                             onClick={() => onViewDetails(user)}
@@ -151,7 +167,6 @@ function UserTable({
                                             <Settings2 size={16} />
                                             Actions
                                         </button>
-
                                     </div>
                                 </td>
                             </tr>

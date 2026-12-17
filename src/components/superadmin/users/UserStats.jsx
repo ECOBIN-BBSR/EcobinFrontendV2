@@ -1,7 +1,6 @@
+import { Users, Store, Truck, Bike } from "lucide-react";
 
-import { Users, Store, Truck } from "lucide-react";
-
-function UserStats({ total, sellers, collectors }) {
+function UserStats({ total, sellers, collectors, deliveryBoys }) {
     const stats = [
         {
             label: "Total Users",
@@ -20,6 +19,12 @@ function UserStats({ total, sellers, collectors }) {
             value: collectors,
             icon: Truck,
             color: "orange"
+        },
+        {
+            label: "Delivery Boys",
+            value: deliveryBoys,
+            icon: Bike,
+            color: "purple"
         }
     ];
 

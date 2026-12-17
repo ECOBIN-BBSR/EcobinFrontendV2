@@ -251,3 +251,25 @@
         font-size: 13px;
     }
 }
+
+.account-type-dropdown {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #374151;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.account-type-dropdown:focus {
+    border-color: #16a34a;
+}
+
+.account-type-dropdown:disabled {
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+}

@@ -19,6 +19,19 @@ function ProductDetails({ product, onViewBids }) {
             year: "numeric"
         })
         : "Date unavailable";
+    const askingPrice = product.askingPrice != null &&
+        product.askingPrice !== "" &&
+        Number.isFinite(Number(product.askingPrice))
+        ? new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR"
+        }).format(Number(product.askingPrice))
+        : "Not specified";
+    const weight = product.weight != null &&
+        product.weight !== "" &&
+        Number.isFinite(Number(product.weight))
+        ? `${Number(product.weight)} kg`
+        : "Not specified";
 
     return (
         <div className="product-details-card">
@@ -65,6 +78,20 @@ function ProductDetails({ product, onViewBids }) {
                         <span className="product-details-fact-copy">
                             <span>Quantity</span>
                             <strong>{product.quantity ?? "Not specified"}</strong>
+                        </span>
+                    </div>
+                    <div className="product-details-fact">
+                        <span className="product-details-fact-icon"><Package size={17} aria-hidden="true" /></span>
+                        <span className="product-details-fact-copy">
+                            <span>Asking price</span>
+                            <strong>{askingPrice}</strong>
+                        </span>
+                    </div>
+                    <div className="product-details-fact">
+                        <span className="product-details-fact-icon"><Scale size={17} aria-hidden="true" /></span>
+                        <span className="product-details-fact-copy">
+                            <span>Weight</span>
+                            <strong>{weight}</strong>
                         </span>
                     </div>
                     <div className="product-details-fact">

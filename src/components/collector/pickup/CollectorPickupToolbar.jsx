@@ -4,7 +4,9 @@ const FILTERS = [
     "All",
     "Requested",
     "Accepted",
+    "DeliveryAssigned",
     "Pickup",
+    "InTransit",
     "Delivered",
     "Cancelled",
     "Failed"
@@ -38,7 +40,9 @@ function CollectorPickupToolbar({
                         className={activeFilter === filter ? "active" : ""}
                         onClick={() => onFilterChange(filter)}
                     >
-                        {filter}
+                        {filter === "DeliveryAssigned"
+                            ? "Delivery Assigned"
+                            : filter}
                     </button>
                 ))}
             </div>

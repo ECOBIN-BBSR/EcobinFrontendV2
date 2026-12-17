@@ -1,4 +1,3 @@
-
 import api, {
     setAccessToken,
     clearAccessToken,
@@ -15,6 +14,11 @@ export const registerCollector = async (data) => {
     return response.data;
 };
 
+export const registerDeliveryBoy = async (data) => {
+    const response = await api.post("/auth/register/delivery-boy", data);
+    return response.data;
+};
+
 export const registerUser = async (accountType, data) => {
     if (accountType === "Seller") {
         return await registerSeller(data);
@@ -22,6 +26,10 @@ export const registerUser = async (accountType, data) => {
 
     if (accountType === "Collector") {
         return await registerCollector(data);
+    }
+
+    if (accountType === "DeliveryBoy") {
+        return await registerDeliveryBoy(data);
     }
 
     throw new Error("Invalid account type");
@@ -37,7 +45,6 @@ export const login = async (data) => {
 
 export const refreshToken = async () => {
     const result = await refreshAccessToken();
-
     return result;
 };
 

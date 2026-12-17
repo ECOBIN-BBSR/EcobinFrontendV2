@@ -68,7 +68,6 @@ function RegisterForm() {
         <section className="login-content">
             <div className="login-form-container">
 
-                {/* Header */}
                 <div className="login-header">
                     <h2>Create Account</h2>
                     <p>Join Ecobin and build a greener tomorrow.</p>
@@ -80,35 +79,23 @@ function RegisterForm() {
                 >
 
                     {/* Account Type */}
-                    <div className="account-type-selector">
+                    <div className="form-group">
+                        <label htmlFor="accountType">
+                            Register as
+                        </label>
 
-                        <label>Register as</label>
-
-                        <div className="account-type-options">
-
-                            <button
-                                type="button"
-                                className={
-                                    accountType === "Seller" ? "active" : ""
-                                }
-                                onClick={() => setAccountType("Seller")}
-                                disabled={loading}
-                            >
-                                Seller
-                            </button>
-
-                            <button
-                                type="button"
-                                className={
-                                    accountType === "Collector" ? "active" : ""
-                                }
-                                onClick={() => setAccountType("Collector")}
-                                disabled={loading}
-                            >
-                                Collector
-                            </button>
-
-                        </div>
+                        <select
+                            id="accountType"
+                            name="accountType"
+                            className="account-type-dropdown"
+                            value={accountType}
+                            onChange={(e) => setAccountType(e.target.value)}
+                            disabled={loading}
+                        >
+                            <option value="Seller">Seller</option>
+                            <option value="Collector">Collector</option>
+                            <option value="DeliveryBoy">Delivery Boy</option>
+                        </select>
                     </div>
 
                     {/* Full Name */}
@@ -232,13 +219,10 @@ function RegisterForm() {
 
                 </form>
 
-                {/* Login Link */}
                 <div className="auth-switch">
                     <p>
                         Already have an account?{" "}
-                        <Link to="/login">
-                            Login
-                        </Link>
+                        <Link to="/login">Login</Link>
                     </p>
                 </div>
 

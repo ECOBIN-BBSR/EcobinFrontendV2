@@ -11,24 +11,40 @@ function AcceptPickupModal({
     const [selectedScheduleId, setSelectedScheduleId] = useState("");
 
     const schedules =
-        delivery.scheduleOptions ??
-        delivery.ScheduleOptions ??
+        delivery?.scheduleOptions ??
+        delivery?.ScheduleOptions ??
         [];
+
+    const deliveryId = delivery?.id ?? delivery?.Id;
+
+    const pickupAddress =
+        delivery?.pickupAddress ??
+        delivery?.PickupAddress ??
+        "Not available";
 
     const handleSubmit = e => {
         e.preventDefault();
 
-        if (!selectedScheduleId) {
+        if (!selectedScheduleId || loading) {
             return;
         }
 
-        onSubmit(selectedScheduleId);
+        onSubmit(Number(selectedScheduleId));
     };
 
     const formatDateTime = value => {
         if (!value) return "Not available";
 
-        return new Date(value).toLocaleString();
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
     };
 
     return (
@@ -42,7 +58,11 @@ function AcceptPickupModal({
                         <p>Select a suitable pickup schedule.</p>
                     </div>
 
-                    <button type="button" onClick={onClose}>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        disabled={loading}
+                    >
                         <X size={21} />
                     </button>
                 </div>
@@ -53,17 +73,12 @@ function AcceptPickupModal({
 
                         <div className="pickup-detail-row">
                             <span>Delivery ID</span>
-                            <strong>
-                                #{delivery.id ?? delivery.Id}
-                            </strong>
+                            <strong>#{deliveryId}</strong>
                         </div>
 
                         <div className="pickup-detail-row">
                             <span>Pickup Address</span>
-                            <strong>
-                                {delivery.pickupAddress ??
-                                    delivery.PickupAddress}
-                            </strong>
+                            <strong>{pickupAddress}</strong>
                         </div>
 
                         <h3>Available Schedules</h3>
@@ -89,7 +104,9 @@ function AcceptPickupModal({
                                     style={{
                                         display: "flex",
                                         gap: "10px",
-                                        cursor: "pointer",
+                                        cursor: loading
+                                            ? "not-allowed"
+                                            : "pointer",
                                         marginBottom: "10px"
                                     }}
                                 >
@@ -102,8 +119,11 @@ function AcceptPickupModal({
                                             String(scheduleId)
                                         }
                                         onChange={e =>
-                                            setSelectedScheduleId(e.target.value)
+                                            setSelectedScheduleId(
+                                                e.target.value
+                                            )
                                         }
+                                        disabled={loading}
                                     />
 
                                     <div>
@@ -133,7 +153,9 @@ function AcceptPickupModal({
                     </div>
 
                     {error && (
-                        <p className="pickup-error-text">{error}</p>
+                        <p className="pickup-error-text">
+                            {error}
+                        </p>
                     )}
 
                     <div className="pickup-modal-actions">
@@ -156,7 +178,9 @@ function AcceptPickupModal({
                                 schedules.length === 0
                             }
                         >
-                            {loading ? "Accepting..." : "Confirm Acceptance"}
+                            {loading
+                                ? "Accepting..."
+                                : "Confirm Acceptance"}
                         </button>
 
                     </div>

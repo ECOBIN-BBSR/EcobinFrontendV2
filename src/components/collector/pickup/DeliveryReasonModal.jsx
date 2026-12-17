@@ -1,86 +1,54 @@
-import { X } from "lucide-react";
+import { Search } from "lucide-react";
 
-function DeliveryReasonModal({
-    title,
-    description,
-    reason,
-    onReasonChange,
-    onClose,
-    onSubmit,
-    loading,
-    error
+const FILTERS = [
+    "All",
+    "Requested",
+    "Accepted",
+    "DeliveryAssigned",
+    "Pickup",
+    "InTransit",
+    "Delivered",
+    "Cancelled",
+    "Failed"
+];
+
+function CollectorPickupToolbar({
+    search,
+    onSearchChange,
+    activeFilter,
+    onFilterChange
 }) {
-    const handleSubmit = e => {
-        e.preventDefault();
-
-        if (!reason.trim()) {
-            return;
-        }
-
-        onSubmit();
-    };
-
     return (
-        <div className="pickup-modal-overlay">
+        <div className="pickup-toolbar">
 
-            <div className="pickup-modal pickup-small-modal">
+            <div className="pickup-search">
+                <Search size={17} />
 
-                <div className="pickup-modal-header">
-                    <div>
-                        <h2>{title}</h2>
-                        <p>{description}</p>
-                    </div>
+                <input
+                    type="text"
+                    placeholder="Search by product name, seller name or address..."
+                    value={search}
+                    onChange={e => onSearchChange(e.target.value)}
+                />
+            </div>
 
-                    <button type="button" onClick={onClose}>
-                        <X size={21} />
+            <div className="pickup-filters">
+                {FILTERS.map(filter => (
+                    <button
+                        key={filter}
+                        type="button"
+                        className={activeFilter === filter ? "active" : ""}
+                        onClick={() => onFilterChange(filter)}
+                    >
+                        {filter === "DeliveryAssigned"
+                            ? "Delivery Assigned"
+                            : filter}
                     </button>
-                </div>
-
-                <form onSubmit={handleSubmit}>
-
-                    <div className="pickup-form-group">
-                        <label>Reason *</label>
-
-                        <textarea
-                            rows={4}
-                            value={reason}
-                            onChange={e => onReasonChange(e.target.value)}
-                            placeholder="Enter the reason..."
-                            required
-                        />
-                    </div>
-
-                    {error && (
-                        <p className="pickup-error-text">{error}</p>
-                    )}
-
-                    <div className="pickup-modal-actions">
-
-                        <button
-                            type="button"
-                            className="pickup-secondary-btn"
-                            onClick={onClose}
-                            disabled={loading}
-                        >
-                            Cancel
-                        </button>
-
-                        <button
-                            type="submit"
-                            className="pickup-cancel-btn"
-                            disabled={loading || !reason.trim()}
-                        >
-                            {loading ? "Submitting..." : "Confirm"}
-                        </button>
-
-                    </div>
-
-                </form>
-
+                ))}
             </div>
 
         </div>
     );
 }
 
-export default DeliveryReasonModal;
+export default CollectorPickupToolbar;
