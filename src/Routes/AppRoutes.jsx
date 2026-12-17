@@ -34,6 +34,7 @@ import MyDeliveries from "../pages/delivery-boy/MyDeliveries";
 
 import ChatPage from "../pages/chat/ChatPage";
 
+import SuperAdminDashboard from "../pages/superadmin/SuperAdminDashboard";
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
 }
@@ -149,10 +150,7 @@ function AppRoutes() {
                     path="/superadmin"
                     element={<DashboardLayout role="SuperAdmin" />}
                 >
-                    <Route
-                        index
-                        element={<RoutePlaceholder title="SuperAdmin Dashboard" />}
-                    />
+                    <Route index element={<SuperAdminDashboard />} />
 
                     <Route
                         path="users"
