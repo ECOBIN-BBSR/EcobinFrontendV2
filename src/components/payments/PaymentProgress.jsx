@@ -11,7 +11,7 @@ const stages = [
   {
     name: 'Pending',
     icon: CalendarCheck,
-    description: 'Delivery confirmed'
+    description: 'Bid accepted'
   },
   {
     name: 'Active',
@@ -26,7 +26,7 @@ const stages = [
 ];
 
 const statusMessages = {
-  Pending: 'Delivery confirmed. Awaiting payment activation.',
+  Pending: 'Bid accepted. Awaiting payment activation.',
   Active: 'Payment is active. Awaiting cash collection.',
   Completed: 'Cash collected successfully. Payment completed.'
 };
@@ -57,7 +57,7 @@ function PaymentProgress({ payment }) {
           <h2>Payment Status</h2>
           <p>
             Payment #{String(payment.id).padStart(3, '0')}
-            {' · '}Cash on delivery
+            {' \u00B7 '}Cash on delivery
           </p>
         </div>
 
@@ -67,6 +67,42 @@ function PaymentProgress({ payment }) {
           <span className="status-dot" />
           {payment.status}
         </div>
+      </div>
+
+      {/* Payment details */}
+
+      <div className="payment-details-grid">
+
+        <div className="payment-detail-item bid-detail">
+          <span className="payment-detail-label">
+            Bid ID
+          </span>
+
+          <span className="payment-detail-value">
+            {payment.bidId || 'Unavailable'}
+          </span>
+        </div>
+
+        <div className="payment-detail-item">
+          <span className="payment-detail-label">
+            Seller ID
+          </span>
+
+          <span className="payment-detail-value">
+            {payment.sellerId ?? 'Unavailable'}
+          </span>
+        </div>
+
+        <div className="payment-detail-item">
+          <span className="payment-detail-label">
+            Collector ID
+          </span>
+
+          <span className="payment-detail-value">
+            {payment.buyerId ?? 'Unavailable'}
+          </span>
+        </div>
+
       </div>
 
       {/* Payment progress tracker */}
@@ -134,7 +170,7 @@ function PaymentProgress({ payment }) {
               </span>
 
               <p className="step-timestamp">
-                {timestamps[index] || '—'}
+                {timestamps[index] || '\u2014'}
               </p>
             </div>
           );

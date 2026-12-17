@@ -37,9 +37,7 @@
 
     --border-radius: 10px;
 }
-/* ==============================
-   Payment Progress Card
-   ============================== */
+/* Payment Progress Card */
 
 .payments-page .payment-progress-card {
   background-color: var(--white);
@@ -107,9 +105,7 @@
   border-radius: 50%;
 }
 
-/* ==============================
-   Horizontal Stepper
-   ============================== */
+/* Horizontal Stepper */
 
 .payments-page .payment-stepper {
   position: relative;
@@ -259,9 +255,7 @@
   overflow-wrap: anywhere;
 }
 
-/* ==============================
-   Payment status message
-   ============================== */
+/* Payment status message */
 
 .payments-page .progress-message {
   display: flex;
@@ -286,9 +280,7 @@
   color: var(--dark-green);
 }
 
-/* ==============================
-   Responsive payment tracker
-   ============================== */
+/* Responsive payment tracker */
 
 @media (max-width: 768px) {
   .payments-page .payment-progress-card {
@@ -340,9 +332,7 @@
   }
 }
 
-/* ==============================
-   Payments Page
-   ============================== */
+/* Payments Page */
 
 .payments-page {
   display: flex;
@@ -367,9 +357,7 @@
   letter-spacing: -0.3px;
 }
 
-/* ==============================
-   Payment Timeline
-   ============================== */
+/* Payment Timeline */
 
 .payments-page .timeline-card {
   background-color: var(--white);
@@ -441,9 +429,7 @@
   color: #94A3B8;
 }
 
-/* ==============================
-   Payment History
-   ============================== */
+/* Payment History */
 
 .payments-page .history-card {
   background-color: var(--white);
@@ -556,9 +542,7 @@
   padding: 32px !important;
 }
 
-/* ==============================
-   Responsive Layout
-   ============================== */
+/* Responsive Layout */
 
 @media (max-width: 768px) {
   .payments-page {
@@ -589,9 +573,7 @@
   }
 }
 
-/* ==============================
-   Payments Heading
-   ============================== */
+/* Payments Heading */
 
 .payments-page .payments-heading {
   display: flex;
@@ -639,9 +621,7 @@
   outline-offset: 2px;
 }
 
-/* ==============================
-   Loading, Error and Empty States
-   ============================== */
+/* Loading, Error and Empty States */
 
 .payments-page .payment-feedback-card {
   min-height: 280px;
@@ -730,9 +710,7 @@
   }
 }
 
-/* ==============================
-   Delivery Payment Management
-   ============================== */
+/* Delivery Payment Management */
 
 .payments-page .delivery-card {
   padding: 24px 30px;
@@ -962,9 +940,7 @@
   }
 }
 
-/* ==============================
-   Payment Page Layout
-   ============================== */
+/* Payment Page Layout */
 
 .payments-page {
     display: flex;
@@ -1011,5 +987,70 @@
 
 .payments-page button:disabled {
     cursor: not-allowed;
+}
+
+/* PAYMENT DETAILS - BID INFORMATION */
+
+.payments-page .payment-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin: 24px 0;
+    background: #F7FCF8;
+    border: 1px solid #D7E5DB;
+    border-radius: 12px;
+}
+
+.payments-page .payment-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.payments-page .bid-detail {
+    grid-column: 1 / -1;
+}
+
+.payments-page .payment-detail-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+.payments-page .payment-detail-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #123D20;
+    overflow-wrap: anywhere;
+}
+
+/* Bid ID in payment history */
+
+.payments-page .payment-bid-id {
+    font-size: 13px;
+    font-weight: 500;
+    color: #123D20;
+    white-space: nowrap;
+}
+
+.payments-page .payment-bid-id span {
+    font-family: monospace;
+}
+
+.payments-page .table-wrapper {
+    overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+    .payments-page .payment-details-grid {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .payments-page .payment-detail-value {
+        font-size: 13px;
+    }
 }
 

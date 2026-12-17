@@ -23,6 +23,7 @@ function PaymentHistory({
           <thead>
             <tr>
               <th>Payment ID</th>
+              <th>Bid ID</th>
               <th>Created At</th>
               <th>Status</th>
               <th>Action</th>
@@ -41,6 +42,14 @@ function PaymentHistory({
               >
                 <td className="payment-id">
                   #{String(payment.id).padStart(3, '0')}
+                </td>
+
+                <td className="payment-bid-id">
+                  <span title={payment.bidId || ''}>
+                    {payment.bidId
+                      ? `${payment.bidId.slice(0, 8)}...`
+                      : 'Unavailable'}
+                  </span>
                 </td>
 
                 <td>{payment.createdAt}</td>
@@ -77,7 +86,7 @@ function PaymentHistory({
 
             {payments.length === 0 && (
               <tr>
-                <td colSpan={4} className="empty-table">
+                <td colSpan={5} className="empty-table">
                   No payments found.
                 </td>
               </tr>

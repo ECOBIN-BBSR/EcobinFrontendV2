@@ -9,7 +9,7 @@ function PaymentTimeline({ payment }) {
   const events = [
     {
       title: 'Payment Created',
-      description: 'Payment initiated',
+      description: 'Payment initiated after bid acceptance',
       timestamp: payment.createdAt,
       icon: CalendarCheck
     },
