@@ -122,6 +122,143 @@
     border-color: #146c3b;
 }
 
+.seller-product-actions {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e3ebe5;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(24, 55, 33, 0.05);
+}
+
+.seller-product-action-status,
+.seller-product-action-warning,
+.seller-product-action-error,
+.seller-product-action-success {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.seller-product-action-status {
+    color: #68766d;
+}
+
+.seller-product-action-warning,
+.seller-product-action-error {
+    color: #a3261c;
+}
+
+.seller-product-action-success {
+    color: #188548;
+}
+
+.seller-product-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.seller-product-action-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 15px;
+    color: #fff;
+    background: #188548;
+    border: 1px solid #188548;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.seller-product-action-button:hover:not(:disabled) {
+    background: #146c3b;
+    border-color: #146c3b;
+}
+
+.seller-product-action-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.seller-product-action-button-secondary {
+    color: #526157;
+    background: #fff;
+    border-color: #dce5de;
+}
+
+.seller-product-action-button-secondary:hover:not(:disabled) {
+    color: #34493a;
+    background: #f5f8f5;
+    border-color: #c6d5ca;
+}
+
+.seller-product-action-button-danger {
+    background: #b42318;
+    border-color: #b42318;
+}
+
+.seller-product-action-button-danger:hover:not(:disabled) {
+    background: #8f1d14;
+    border-color: #8f1d14;
+}
+
+.seller-product-edit-form {
+    display: grid;
+    gap: 14px;
+}
+
+.seller-product-edit-form h2 {
+    margin: 0;
+    color: #1c2a21;
+    font-size: 18px;
+}
+
+.seller-product-edit-form label {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    color: #34493a;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.seller-product-edit-form input,
+.seller-product-edit-form textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    color: #1c2a21;
+    background: #fff;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.seller-product-edit-form textarea {
+    resize: vertical;
+}
+
+.seller-product-edit-form input:focus,
+.seller-product-edit-form textarea:focus {
+    border-color: #49a566;
+    outline: 3px solid rgba(22, 163, 74, 0.1);
+}
+
+.seller-product-edit-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
 .product-bid-panel {
     display: flex;
     align-items: center;
@@ -155,6 +292,21 @@
     color: #438354;
     font-size: 12px;
     font-weight: 600;
+}
+
+.product-bid-owner-message {
+    margin: 8px 0 0;
+    color: #188548;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.product-bid-edit-warning {
+    max-width: 430px;
+    margin: 5px 0 0;
+    color: #8a5a12;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .product-bid-countdown {
@@ -198,6 +350,41 @@
     box-shadow: none;
     cursor: not-allowed;
     transform: none;
+}
+
+.product-bid-edit-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 15px;
+    color: #28643c;
+    background: #fff;
+    border: 1px solid #b9d8c1;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.product-bid-edit-button:hover:not(:disabled) {
+    background: #f1f8f2;
+    border-color: #78b58a;
+}
+
+.product-bid-edit-button:focus-visible {
+    outline: 3px solid rgba(22, 163, 74, 0.24);
+    outline-offset: 3px;
+}
+
+.product-bid-edit-button:disabled {
+    color: #77847a;
+    background: #f5f8f5;
+    border-color: #e2eae4;
+    cursor: not-allowed;
 }
 
 .product-bid-panel-action > span {
@@ -496,6 +683,22 @@
 }
 
 @media (max-width: 480px) {
+    .seller-product-actions {
+        padding: 18px;
+    }
+
+    .seller-product-edit-row {
+        grid-template-columns: 1fr;
+    }
+
+    .seller-product-action-buttons {
+        flex-direction: column;
+    }
+
+    .seller-product-action-button {
+        width: 100%;
+    }
+
     .product-bid-modal {
         padding: 22px 20px;
         border-radius: 18px;

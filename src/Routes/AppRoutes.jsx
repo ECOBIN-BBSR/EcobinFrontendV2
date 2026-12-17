@@ -6,16 +6,24 @@ import MyAccount from "../pages/account/MyAccount";
 import DashboardLayout from "../components/dashboard/DashboardLayout";
 import BuyerDashboard from "../pages/collector/CollectorDashboard";
 import SellerDashboard from "../pages/seller/SellerDashboard";
+import SellerBidsPage from "../pages/seller/SellerBidsPage";
 import MyProducts from "../pages/seller/MyProducts";
 import AddProductPage from "../pages/seller/AddProductPage";
 import ProductDetailsPage from "../pages/seller/ProductDetailsPage";
 import BrowseProductsPage from "../pages/collector/BrowseProductsPage";
+import MyBids from "../pages/collector/MyBids";
 import RoutePlaceholder from "../pages/dashboard/RoutePlaceholder";
 import ProtectedRoutes from "./ProtectedRoutes";
 import SellerPickups from "../pages/seller/SellerPickups"
 import CollectorPickups from "../pages/collector/CollectorPickups";
 import Register from "../pages/Register";
 import UsersPage from "../pages/superadmin/Users";
+import SuperAdminProductsPage from "../pages/superadmin/SuperAdminProductsPage";
+import SuperAdminBidsPage from "../pages/superadmin/SuperAdminBidsPage";
+
+// NEW IMPORT
+import ChatPage from "../pages/chat/ChatPage";
+
 import SuperAdminDashboard from "../pages/superadmin/SuperAdminDashboard";
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
@@ -30,9 +38,9 @@ function AppRoutes() {
         <Route path="/register" element={<Register />} />
 
             <Route
-    path="/unauthorized"
-    element={<h1>Unauthorized Access</h1>}
-/>
+                path="/unauthorized"
+                element={<h1>Unauthorized Access</h1>}
+            />
 
             {/* Collector Routes */}
             <Route element={<DashboardAccess role="Collector" />}>
@@ -41,6 +49,7 @@ function AppRoutes() {
                     element={<DashboardLayout role="Collector" />}
                 >
                     <Route index element={<BuyerDashboard />} />
+
                     <Route
                         path="browse"
                         element={<BrowseProductsPage />}
@@ -57,17 +66,23 @@ function AppRoutes() {
                             />
                         }
                     />
+
                     <Route
                         path="my-bids"
-                        element={<RoutePlaceholder title="My Bids" />}
+                        element={<MyBids />}
                     />
+
                     <Route
                         path="my-pickups"
                         element={<RoutePlaceholder title="My Pickups" />}
                     />
+
+                    {/* Collector Chat */}
+                    
                     <Route
                         path="my-chats"
-                        element={<RoutePlaceholder title="My Chats" />}/>
+                        element={<ChatPage />}
+                    />
                     <Route path="my-account" element={<MyAccount />}
                 />
                 <Route
@@ -84,34 +99,41 @@ function AppRoutes() {
                     element={<DashboardLayout role="Seller" />}
                 >
                     <Route index element={<SellerDashboard />} />
+
                     <Route
                         path="my-products"
                         element={<MyProducts />}
                     />
+
                     <Route
                         path="add-product"
                         element={<AddProductPage />}
                     />
+
                     <Route
                         path="my-products/:productId"
-                        element={<ProductDetailsPage />}
+                        element={<ProductDetailsPage sellerActions />}
                     />
                     <Route
                         path="bids"
-                        element={<RoutePlaceholder title="Bids" />}
-                    />
-                    <Route
-                        path="bids"
-                        element={<RoutePlaceholder title="Bids" />}
+                        element={<SellerBidsPage />}
                     />
 
+                    {/* Seller Chat */}
                     <Route
                         path="chats"
-                        element={<RoutePlaceholder title="Chats" />}
+                        element={<ChatPage />}
                     />
-                    <Route path="my-account" element={<MyAccount />}/>
 
-                    <Route path="pickups" element={<SellerPickups />} />
+                    <Route
+                        path="my-account"
+                        element={<MyAccount />}
+                    />
+
+                    <Route
+                        path="pickups"
+                        element={<SellerPickups />}
+                    />
                 </Route>
             </Route>
 
@@ -127,7 +149,11 @@ function AppRoutes() {
 
                     <Route
                         path="bids"
-                        element={<RoutePlaceholder title="Manage Bids" />}
+                        element={<SuperAdminBidsPage />}
+                    />
+                    <Route
+                        path="products"
+                        element={<SuperAdminProductsPage />}
                     />
 
                     <Route

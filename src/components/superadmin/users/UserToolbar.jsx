@@ -5,12 +5,24 @@ function UserToolbar({
     search,
     setSearch,
     filter,
-    setFilter
+    setFilter,
+    statusFilter,
+    setStatusFilter
 }) {
-    const filters = ["All", "Seller", "Collector"];
+    const accountFilters = ["All", "Seller", "Collector"];
+
+    const statusFilters = [
+        "All",
+        "Pending",
+        "Active",
+        "Rejected",
+        "Suspended"
+    ];
 
     return (
-        <div className="users-toolbar">
+        <div className="users-toolbar-container">
+
+            {/* Search */}
             <div className="users-search">
                 <Search size={17} />
 
@@ -22,17 +34,44 @@ function UserToolbar({
                 />
             </div>
 
-            <div className="users-filters">
-                {filters.map((item) => (
-                    <button
-                        key={item}
-                        className={filter === item ? "active" : ""}
-                        onClick={() => setFilter(item)}
-                    >
-                        {item}
-                    </button>
-                ))}
+            {/* Combined Filters */}
+            <div className="users-filter-section">
+
+                <span className="users-filter-title">
+                    Filter
+                </span>
+
+                <div className="users-filter-options">
+
+                    {/* Account Type */}
+                    {accountFilters.map((item) => (
+                        <button
+                            key={`type-${item}`}
+                            className={filter === item ? "active" : ""}
+                            onClick={() => setFilter(item)}
+                        >
+                            {item}
+                        </button>
+                    ))}
+
+                    <span className="users-filter-divider" />
+
+                    {/* Account Status */}
+                    {statusFilters.map((item) => (
+                        <button
+                            key={`status-${item}`}
+                            className={
+                                statusFilter === item ? "active" : ""
+                            }
+                            onClick={() => setStatusFilter(item)}
+                        >
+                            {item}
+                        </button>
+                    ))}
+
+                </div>
             </div>
+
         </div>
     );
 }

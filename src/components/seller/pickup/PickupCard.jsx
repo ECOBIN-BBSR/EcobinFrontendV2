@@ -1,10 +1,13 @@
+
 import {
     Package,
     Truck,
     MapPin,
     CalendarDays,
     Eye,
-    X
+    X,
+    Mail,
+    Phone
 } from "lucide-react";
 
 const getValue = (obj, ...keys) => {
@@ -26,42 +29,78 @@ const formatDate = date => {
     });
 };
 
-function PickupCard({
-    delivery,
-    onViewDetails,
-    onCancel
-}) {
-    const id = getValue(delivery, "id", "Id");
-    const status = getValue(delivery, "status", "Status");
+function PickupCard({ delivery, onViewDetails, onCancel }) {
 
-    const productId = getValue(delivery, "productId", "ProductId");
-    const collectorId = getValue(delivery, "collectorId", "CollectorId");
-    const address = getValue(delivery, "pickupAddress", "PickupAddress");
-    const createdAt = getValue(delivery, "createdAt", "CreatedAt");
+    const id = getValue(delivery, "id", "Id");
+
+    const rawStatus = getValue(delivery, "status", "Status");
+
+    // Numeric backend enums need to be mapped using your actual C# enum values.
+    const status = typeof rawStatus === "string"
+        ? rawStatus
+        : rawStatus != null
+            ? `Status ${rawStatus}`
+            : "Unknown";
+
+    const statusClass = status.toLowerCase().replace(/\s+/g, "-");
+
+    const product = delivery.product;
+    const collector = delivery.collector;
+
+    const address = getValue(
+        delivery,
+        "pickupAddress",
+        "PickupAddress"
+    );
+
+    const createdAt = getValue(
+        delivery,
+        "createdAt",
+        "CreatedAt"
+    );
+
+    const isRequested = rawStatus === "Requested";
 
     return (
         <div className="pickup-card">
+
+            {/* Header with Product Information */}
             <div className="pickup-card-top">
                 <div className="pickup-card-id">
-                    <span>Pickup Request</span>
-                    <h3>#{id}</h3>
+                    <span>Pickup Request #{id}</span>
+                    <h3>
+                        {product?.name || "Product information unavailable"}
+                    </h3>
                 </div>
 
-                <span className={`pickup-status ${(status || "Requested").toLowerCase()}`}>
-                    {status || "Unknown"}
+                <span className={`pickup-status ${statusClass}`}>
+                    {status}
                 </span>
             </div>
-
+            
+            {/* Pickup Details */}
             <div className="pickup-card-details">
-                <div>
-                    <Package size={17} />
-                    <span>Product: {productId}</span>
-                </div>
 
                 <div>
                     <Truck size={17} />
-                    <span>Collector: {collectorId ?? "Not assigned"}</span>
+                    <span>
+                        {collector?.name || "Collector not available"}
+                    </span>
                 </div>
+
+                {collector?.email && (
+                    <div>
+                        <Mail size={17} />
+                        <span>{collector.email}</span>
+                    </div>
+                )}
+
+                {collector?.phone && (
+                    <div>
+                        <Phone size={17} />
+                        <span>{collector.phone}</span>
+                    </div>
+                )}
 
                 <div>
                     <MapPin size={17} />
@@ -72,27 +111,34 @@ function PickupCard({
                     <CalendarDays size={17} />
                     <span>{formatDate(createdAt)}</span>
                 </div>
+
             </div>
 
+            {/* Footer */}
             <div className="pickup-card-footer">
+
                 <button
                     className="pickup-view-btn"
                     onClick={() => onViewDetails(delivery)}
+                    type="button"
                 >
                     <Eye size={16} />
                     Details
                 </button>
 
-                {status === "Requested" && (
+                {isRequested && (
                     <button
                         className="pickup-cancel-btn"
                         onClick={() => onCancel({ id, delivery })}
+                        type="button"
                     >
                         <X size={16} />
                         Cancel
                     </button>
                 )}
+
             </div>
+
         </div>
     );
 }

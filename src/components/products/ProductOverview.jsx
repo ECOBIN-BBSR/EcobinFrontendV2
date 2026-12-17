@@ -34,7 +34,9 @@ function ProductOverview({ product, onViewDetails }) {
             </div>
 
             <div className="product-overview-info">
-                <span className="product-category">{product.category}</span>
+                <span className="product-category">
+                    {product.categoryName ?? product.category?.name ?? product.category}
+                </span>
                 <h3>{product.name}</h3>
                 <p className="product-created-date">
                     Listed <time>{formattedDate}</time>

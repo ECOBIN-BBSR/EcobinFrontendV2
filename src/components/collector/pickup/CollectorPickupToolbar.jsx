@@ -24,7 +24,7 @@ function CollectorPickupToolbar({
 
                 <input
                     type="text"
-                    placeholder="Search by delivery ID or product ID..."
+                    placeholder="Search by product name, seller name or address..."
                     value={search}
                     onChange={e => onSearchChange(e.target.value)}
                 />

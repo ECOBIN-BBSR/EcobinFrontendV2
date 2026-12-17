@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     CalendarDays,
     CloudUpload,
@@ -9,18 +9,7 @@ import {
 } from "lucide-react";
 
 import "../../Styles/products/addProduct.css";
-
-const categories = [
-    "LAPTOPS",
-    "COMPUTERS",
-    "MOBILES",
-    "TABLETS",
-    "MONITORS",
-    "PRINTERS",
-    "NETWORKING",
-    "ACCESSORIES",
-    "OTHER"
-];
+import { getAllProductCategories } from "../../services/productService";
 
 const conditions = [
     "NEW",
@@ -46,7 +35,7 @@ function AddProduct({ onSubmit }) {
     const [formData, setFormData] = useState({
         name: "",
         description: "",
-        category: "",
+        categoryId: "",
         condition: "",
         brand: "",
         model: "",
@@ -57,6 +46,44 @@ function AddProduct({ onSubmit }) {
     const [images, setImages] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [categories, setCategories] = useState([]);
+    const [categoriesLoading, setCategoriesLoading] = useState(true);
+    const [categoryError, setCategoryError] = useState("");
+
+    useEffect(() => {
+        let isCurrent = true;
+
+        const fetchCategories = async () => {
+            try {
+                const result = await getAllProductCategories();
+                if (!Array.isArray(result)) {
+                    throw new Error("The category service returned an invalid category list.");
+                }
+
+                if (isCurrent) {
+                    setCategories(result);
+                }
+            } catch (fetchError) {
+                if (isCurrent) {
+                    setCategoryError(
+                        fetchError.response?.data?.message ||
+                        fetchError.message ||
+                        "Unable to load product categories."
+                    );
+                }
+            } finally {
+                if (isCurrent) {
+                    setCategoriesLoading(false);
+                }
+            }
+        };
+
+        fetchCategories();
+
+        return () => {
+            isCurrent = false;
+        };
+    }, []);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -119,6 +146,11 @@ function AddProduct({ onSubmit }) {
             return;
         }
 
+        if (!formData.categoryId) {
+            setError("Please select a product category.");
+            return;
+        }
+
         if (!formData.bidDeadline) {
             setError("Please select a bid deadline.");
             return;
@@ -152,7 +184,17 @@ function AddProduct({ onSubmit }) {
             brand: formData.brand.trim(),
             model: formData.model.trim(),
             quantity: Number(formData.quantity),
-            bidDeadline: selectedDate.toISOString(),
+            bidDeadline: `${selectedDate.getFullYear()}-${String(
+                selectedDate.getMonth() + 1
+            ).padStart(2, "0")}-${String(
+                selectedDate.getDate()
+            ).padStart(2, "0")}T${String(
+                selectedDate.getHours()
+            ).padStart(2, "0")}:${String(
+                selectedDate.getMinutes()
+            ).padStart(2, "0")}:${String(
+                selectedDate.getSeconds()
+            ).padStart(2, "0")}`,
             images
         };
 
@@ -166,7 +208,7 @@ function AddProduct({ onSubmit }) {
             setFormData({
                 name: "",
                 description: "",
-                category: "",
+                categoryId: "",
                 condition: "",
                 brand: "",
                 model: "",
@@ -245,19 +287,27 @@ function AddProduct({ onSubmit }) {
 
                         <select
                             id="product-category"
-                            name="category"
-                            value={formData.category}
+                            name="categoryId"
+                            value={formData.categoryId}
                             onChange={handleChange}
                             required
+                            disabled={categoriesLoading || Boolean(categoryError)}
                         >
-                            <option value="">Select category</option>
+                            <option value="">
+                                {categoriesLoading ? "Loading categories..." : "Select category"}
+                            </option>
 
                             {categories.map((category) => (
-                                <option key={category} value={category}>
-                                    {category.replaceAll("_", " ")}
+                                <option key={category.id} value={category.id}>
+                                    {category.name}
                                 </option>
                             ))}
                         </select>
+                        {categoryError && (
+                            <small className="form-error" role="alert">
+                                {categoryError}
+                            </small>
+                        )}
                     </div>
 
                     <div className="form-field">

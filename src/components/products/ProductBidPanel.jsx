@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
-import { Gavel, X } from "lucide-react";
+import { Gavel, Pencil, X } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 import bidService from "../../services/bidService";
@@ -18,6 +18,8 @@ function formatCountdown(milliseconds) {
         .join(":");
 }
 
+const BID_EDIT_WINDOW_MS = 30 * 60 * 1000;
+
 function ProductBidPanel({ product }) {
     const { user } = useAuth();
     const [highestBid, setHighestBid] = useState(null);
@@ -26,12 +28,14 @@ function ProductBidPanel({ product }) {
     const [reloadCount, setReloadCount] = useState(0);
     const [now, setNow] = useState(null);
     const [isBidModalOpen, setIsBidModalOpen] = useState(false);
+    const [isEditingBid, setIsEditingBid] = useState(false);
     const [bidAmount, setBidAmount] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formError, setFormError] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
     const bidInputRef = useRef(null);
     const bidButtonRef = useRef(null);
+    const editBidButtonRef = useRef(null);
 
     // Fetch highest bid for the product
     useEffect(() => {
@@ -126,10 +130,18 @@ function ProductBidPanel({ product }) {
 
         const handleKeyDown = event => {
             if (event.key === "Escape" && !isSubmitting) {
+                const wasEditingBid = isEditingBid;
                 setIsBidModalOpen(false);
+                setIsEditingBid(false);
                 setBidAmount("");
                 setFormError("");
-                window.setTimeout(() => bidButtonRef.current?.focus(), 0);
+                window.setTimeout(
+                    () => (wasEditingBid
+                        ? editBidButtonRef.current
+                        : bidButtonRef.current
+                    )?.focus(),
+                    0
+                );
             }
         };
 
@@ -139,7 +151,7 @@ function ProductBidPanel({ product }) {
             document.body.style.overflow = previousOverflow;
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, [isBidModalOpen, isSubmitting]);
+    }, [isBidModalOpen, isSubmitting, isEditingBid]);
 
 
     // Calculate bid deadline
@@ -157,6 +169,26 @@ function ProductBidPanel({ product }) {
         now !== null &&
         deadlineTime <= now;
 
+    const highestBidId =
+        highestBid?.bidId ?? highestBid?.id ??
+        highestBid?.BidId ?? highestBid?.Id;
+    const highestBidCollectorId =
+        highestBid?.collectorId ?? highestBid?.CollectorId;
+    const isOwnHighestBid =
+        user?.userId != null &&
+        highestBidCollectorId != null &&
+        String(highestBidCollectorId) === String(user.userId);
+    const highestBidCreatedAt =
+        highestBid?.createdAt ?? highestBid?.CreatedAt;
+    const highestBidCreatedTime = highestBidCreatedAt
+        ? new Date(highestBidCreatedAt).getTime()
+        : NaN;
+    const bidEditWindowOpen =
+        now !== null &&
+        Number.isFinite(highestBidCreatedTime) &&
+        now >= highestBidCreatedTime &&
+        now <= highestBidCreatedTime + BID_EDIT_WINDOW_MS;
+
 
     // Format highest bid amount
     const bidPrice = Number(highestBid?.bidPrice);
@@ -173,14 +205,31 @@ function ProductBidPanel({ product }) {
             return;
         }
 
+        const wasEditingBid = isEditingBid;
         setIsBidModalOpen(false);
+        setIsEditingBid(false);
         setBidAmount("");
         setFormError("");
-        window.setTimeout(() => bidButtonRef.current?.focus(), 0);
+        window.setTimeout(
+            () => (wasEditingBid
+                ? editBidButtonRef.current
+                : bidButtonRef.current
+            )?.focus(),
+            0
+        );
     };
 
     const openBidModal = () => {
+        setIsEditingBid(false);
         setBidAmount("");
+        setFormError("");
+        setSuccessMessage("");
+        setIsBidModalOpen(true);
+    };
+
+    const openEditBidModal = () => {
+        setIsEditingBid(true);
+        setBidAmount(String(highestBid.bidPrice));
         setFormError("");
         setSuccessMessage("");
         setIsBidModalOpen(true);
@@ -189,6 +238,11 @@ function ProductBidPanel({ product }) {
     const handleBidSubmit = async event => {
         event.preventDefault();
         setFormError("");
+
+        if (isEditingBid && !bidEditWindowOpen) {
+            setFormError("Bids can only be edited within 30 minutes of their creation.");
+            return;
+        }
 
         if (bidExpired) {
             setFormError("Bidding has ended for this product.");
@@ -201,7 +255,7 @@ function ProductBidPanel({ product }) {
             return;
         }
 
-        if (Number.isFinite(bidPrice) && amount < bidPrice) {
+        if (!isEditingBid && Number.isFinite(bidPrice) && amount < bidPrice) {
             setFormError(
                 `Your bid must be at least Rs. ${formattedAmount}.`
             );
@@ -215,21 +269,44 @@ function ProductBidPanel({ product }) {
 
         try {
             setIsSubmitting(true);
-            await bidService.placeBid({
-                productId: product.id,
-                collectorId: user.userId,
-                bidPrice: amount
-            });
+            if (isEditingBid) {
+                if (highestBidId == null) {
+                    setFormError("This bid cannot be edited because its ID is unavailable.");
+                    return;
+                }
+
+                await bidService.updateBidPrice(
+                    highestBidId,
+                    user.userId,
+                    amount
+                );
+            } else {
+                await bidService.placeBid({
+                    productId: product.id,
+                    collectorId: user.userId,
+                    bidPrice: amount
+                });
+            }
 
             setIsBidModalOpen(false);
+            setIsEditingBid(false);
             setBidAmount("");
-            setSuccessMessage("Your bid was submitted successfully.");
+            setSuccessMessage(
+                isEditingBid
+                    ? "Your bid was updated successfully."
+                    : "Your bid was submitted successfully."
+            );
             setReloadCount(count => count + 1);
         } catch (err) {
-            console.error("Failed to place bid:", err);
+            console.error(
+                isEditingBid ? "Failed to update bid:" : "Failed to place bid:",
+                err
+            );
             setFormError(
                 err.response?.data?.message ||
-                "Unable to submit your bid. Please try again."
+                (isEditingBid
+                    ? "Unable to update your bid. Please try again."
+                    : "Unable to submit your bid. Please try again.")
             );
         } finally {
             setIsSubmitting(false);
@@ -258,7 +335,12 @@ function ProductBidPanel({ product }) {
                         : error
                             ? "Unavailable"
                             : formattedAmount !== null
-                                ? `Rs. ${formattedAmount}`
+                                ? (
+                                    <>
+                                        Rs. {formattedAmount}
+                                        {isOwnHighestBid && " (Me)"}
+                                    </>
+                                )
                                 : "No bids yet"}
                 </p>
 
@@ -266,6 +348,18 @@ function ProductBidPanel({ product }) {
                     <p className="product-bid-empty-message" role="status">
                         You could be the first bidder!
                     </p>
+                )}
+                {!loading && !error && isOwnHighestBid && (
+                    <>
+                        <p className="product-bid-owner-message" role="status">
+                            Your bid is currently the highest.
+                        </p>
+                        <p className="product-bid-edit-warning">
+                            Bids are only editable within 30 minutes of their creation.
+                            {!Number.isFinite(highestBidCreatedTime) &&
+                                " The bid creation time is unavailable, so editing is disabled."}
+                        </p>
+                    </>
                 )}
 
 
@@ -333,8 +427,28 @@ function ProductBidPanel({ product }) {
                 >
                     Place bid
                 </button>
+                {isOwnHighestBid && (
+                    <button
+                        ref={editBidButtonRef}
+                        className="product-bid-edit-button"
+                        disabled={
+                            actionDisabled ||
+                            highestBidId == null ||
+                            !bidEditWindowOpen ||
+                            isSubmitting
+                        }
+                        onClick={openEditBidModal}
+                        type="button"
+                    >
+                        <Pencil size={15} aria-hidden="true" />
+                        Edit your bid
+                    </button>
+                )}
 
                 {bidExpired && <span>Bidding has ended.</span>}
+                {isOwnHighestBid && Number.isFinite(highestBidCreatedTime) && !bidEditWindowOpen && (
+                    <span>The 30-minute edit window has ended.</span>
+                )}
                 {!user?.userId && <span>Collector account unavailable.</span>}
 
             </div>
@@ -370,12 +484,16 @@ function ProductBidPanel({ product }) {
                             </button>
                         </header>
 
-                        <h2 id="product-bid-modal-title">Place your bid</h2>
+                        <h2 id="product-bid-modal-title">
+                            {isEditingBid ? "Edit your bid" : "Place your bid"}
+                        </h2>
                         <p
                             className="product-bid-modal-description"
                             id="product-bid-modal-description"
                         >
-                            Enter the amount you would like to offer for{" "}
+                            {isEditingBid
+                                ? "Update your bid amount for "
+                                : "Enter the amount you would like to offer for "}
                             <strong>{product.name || "this product"}</strong>.
                         </p>
 
@@ -383,7 +501,12 @@ function ProductBidPanel({ product }) {
                             <span>Current highest bid</span>
                             <strong>
                                 {formattedAmount !== null
-                                    ? `Rs. ${formattedAmount}`
+                                    ? (
+                                        <>
+                                            Rs. {formattedAmount}
+                                            {isOwnHighestBid && " (Me)"}
+                                        </>
+                                    )
                                     : "No bids yet"}
                             </strong>
                         </div>
@@ -398,7 +521,7 @@ function ProductBidPanel({ product }) {
                             onSubmit={handleBidSubmit}
                         >
                             <label htmlFor="product-bid-amount">
-                                Your bid amount
+                                {isEditingBid ? "Updated bid amount" : "Your bid amount"}
                             </label>
                             <div className="product-bid-input-wrap">
                                 <span aria-hidden="true">Rs.</span>
@@ -420,7 +543,7 @@ function ProductBidPanel({ product }) {
                             </div>
                             <p className="product-bid-input-hint">
                                 {formattedAmount !== null
-                                    ? "Your bid must be at least the current highest bid."
+                                ? "Your bid must be at least the current highest bid."
                                     : "Set the opening bid and be first to bid."}
                             </p>
 
@@ -444,7 +567,9 @@ function ProductBidPanel({ product }) {
                                     disabled={isSubmitting}
                                     type="submit"
                                 >
-                                    {isSubmitting ? "Submitting..." : "Submit bid"}
+                                    {isSubmitting
+                                        ? (isEditingBid ? "Saving..." : "Submitting...")
+                                        : (isEditingBid ? "Save bid" : "Submit bid")}
                                 </button>
                             </div>
                         </form>

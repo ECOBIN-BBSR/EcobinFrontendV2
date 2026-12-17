@@ -57,23 +57,26 @@ function BrowseProductsPage() {
     }, [reloadCount]);
 
     const categories = useMemo(() => (
-        [...new Set(
+        [...new Map(
             products
-                .map(product => product.category)
-                .filter(category => typeof category === "string" && category.trim())
-        )].sort((a, b) => a.localeCompare(b))
+                .filter(product => product.categoryId != null)
+                .map(product => [
+                    String(product.categoryId),
+                    {
+                        id: product.categoryId,
+                        name: product.categoryName ?? product.category?.name ?? "Unnamed category"
+                    }
+                ])
+        ).values()].sort((first, second) => first.name.localeCompare(second.name))
     ), [products]);
 
     const filteredProducts = useMemo(() => (
         selectedCategory === "All"
             ? products
-            : products.filter(product => product.category === selectedCategory)
+            : products.filter(product =>
+                String(product.categoryId) === String(selectedCategory)
+            )
     ), [products, selectedCategory]);
-
-    const formatCategory = category => category
-        .split("_")
-        .map(word => word.charAt(0) + word.slice(1).toLowerCase())
-        .join(" ");
 
     const viewProductDetails = product => {
         navigate(`/collector/browse/${product.id}`, {
@@ -104,8 +107,8 @@ function BrowseProductsPage() {
                     >
                         <option value="All">All categories</option>
                         {categories.map(category => (
-                            <option key={category} value={category}>
-                                {formatCategory(category)}
+                            <option key={category.id} value={category.id}>
+                                {category.name}
                             </option>
                         ))}
                     </select>

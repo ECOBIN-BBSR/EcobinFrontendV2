@@ -11,6 +11,9 @@ import {
     failDelivery
 } from "../../services/deliveryService";
 
+import { getUsersByIds } from "../../services/userServices";
+import { getProductsByIds } from "../../services/productService";
+
 import CollectorPickupStats from "../../components/collector/pickup/CollectorPickupStats";
 import CollectorPickupToolbar from "../../components/collector/pickup/CollectorPickupToolbar";
 import CollectorPickupList from "../../components/collector/pickup/CollectorPickupList";
@@ -30,6 +33,10 @@ function getStatus(delivery) {
 
 function getProductId(delivery) {
     return delivery.productId ?? delivery.ProductId;
+}
+
+function getSellerId(delivery) {
+    return Number(delivery.sellerId ?? delivery.SellerId);
 }
 
 function getAddress(delivery) {
@@ -62,15 +69,109 @@ function CollectorPickups() {
 
     const [reason, setReason] = useState("");
 
-    // Fetch collector deliveries
+    // Fetch deliveries, sellers and products
     const fetchDeliveries = useCallback(async () => {
         try {
             setLoading(true);
             setError("");
 
+            // 1. Fetch deliveries
             const result = await getMyDeliveries();
 
-            setDeliveries(Array.isArray(result) ? result : []);
+            const deliveryList = Array.isArray(result)
+                ? result
+                : [];
+
+            // 2. Extract unique seller IDs
+            const sellerIds = [
+                ...new Set(
+                    deliveryList
+                        .map(getSellerId)
+                        .filter(id => Number.isInteger(id) && id > 0)
+                )
+            ];
+
+            // 3. Extract unique product IDs
+            const productIds = [
+                ...new Set(
+                    deliveryList
+                        .map(getProductId)
+                        .filter(id => typeof id === "string" && id.trim())
+                        .map(id => id.trim())
+                )
+            ];
+
+            // 4. Fetch sellers and products independently
+            let sellers = [];
+            let products = [];
+
+            const [sellerResponse, productResponse] = await Promise.allSettled([
+                sellerIds.length > 0
+                    ? getUsersByIds(sellerIds)
+                    : Promise.resolve([]),
+
+                productIds.length > 0
+                    ? getProductsByIds(productIds)
+                    : Promise.resolve([])
+            ]);
+
+            if (sellerResponse.status === "fulfilled") {
+                sellers = Array.isArray(sellerResponse.value)
+                    ? sellerResponse.value
+                    : [];
+            } else {
+                console.error(
+                    "Unable to load seller information:",
+                    sellerResponse.reason
+                );
+            }
+
+            if (productResponse.status === "fulfilled") {
+                products = Array.isArray(productResponse.value)
+                    ? productResponse.value
+                    : [];
+            } else {
+                console.error(
+                    "Unable to load product information:",
+                    productResponse.reason
+                );
+            }
+
+            // 5. Create seller lookup map
+            const sellerMap = new Map(
+                sellers.map(seller => [
+                    Number(seller.id ?? seller.Id),
+                    seller
+                ])
+            );
+
+            // 6. Create product lookup map
+            const productMap = new Map(
+                products.map(product => [
+                    String(product.id ?? product.Id).toLowerCase(),
+                    product
+                ])
+            );
+
+            // 7. Attach seller and product information to deliveries
+            const enrichedDeliveries = deliveryList.map(delivery => {
+                const productId = getProductId(delivery);
+
+                return {
+                    ...delivery,
+
+                    seller:
+                        sellerMap.get(getSellerId(delivery)) ?? null,
+
+                    product:
+                        productMap.get(
+                            String(productId ?? "").toLowerCase()
+                        ) ?? null
+                };
+            });
+
+            setDeliveries(enrichedDeliveries);
+
         } catch (err) {
             setError(
                 getErrorMessage(
@@ -110,36 +211,72 @@ function CollectorPickups() {
         const query = search.trim().toLowerCase();
 
         return deliveries.filter(delivery => {
-            const id = String(getId(delivery) ?? "");
-            const productId = String(getProductId(delivery) ?? "");
-            const address = getAddress(delivery).toLowerCase();
+            const searchableFields = [
+                getId(delivery),
+                getProductId(delivery),
+                getAddress(delivery),
+                delivery.seller?.name ?? delivery.seller?.Name,
+                delivery.product?.name ?? delivery.product?.Name,
+                delivery.product?.brand ?? delivery.product?.Brand,
+                delivery.product?.categoryName ??
+                    delivery.product?.category?.name ??
+                    delivery.product?.category ??
+                    delivery.product?.Category
+            ];
 
-            const status = getStatus(delivery);
-
-            const matchesSearch =
-                id.toLowerCase().includes(query) ||
-                productId.toLowerCase().includes(query) ||
-                address.includes(query);
+            const matchesSearch = searchableFields.some(value =>
+                String(value ?? "").toLowerCase().includes(query)
+            );
 
             const matchesFilter =
                 activeFilter === "All" ||
-                status === activeFilter;
+                getStatus(delivery) === activeFilter;
 
             return matchesSearch && matchesFilter;
         });
     }, [deliveries, search, activeFilter]);
 
+
+    // Attach previously fetched seller and product information
+    // to delivery details
+    const enrichDeliveryDetails = (details, originalDelivery) => {
+        const existingDelivery = deliveries.find(
+            delivery => getId(delivery) === getId(details)
+        );
+
+        return {
+            ...details,
+
+            seller:
+                existingDelivery?.seller ??
+                originalDelivery?.seller ??
+                null,
+
+            product:
+                existingDelivery?.product ??
+                originalDelivery?.product ??
+                null
+        };
+    };
+
     // Load full delivery details
-    const fetchDeliveryDetails = async id => {
+    const fetchDeliveryDetails = async (id, originalDelivery) => {
         try {
             setActionError("");
 
             const result = await getDeliveryById(id);
 
-            return result;
+            return enrichDeliveryDetails(
+                result,
+                originalDelivery
+            );
+
         } catch (err) {
             setActionError(
-                getErrorMessage(err, "Unable to load delivery details.")
+                getErrorMessage(
+                    err,
+                    "Unable to load delivery details."
+                )
             );
 
             return null;
@@ -148,18 +285,24 @@ function CollectorPickups() {
 
     // View details
     const handleViewDetails = async delivery => {
-        const details = await fetchDeliveryDetails(getId(delivery));
+        const details = await fetchDeliveryDetails(
+            getId(delivery),
+            delivery
+        );
 
         if (details) {
             setSelectedDelivery(details);
         } else {
-            alert(actionError || "Unable to load delivery details.");
+            alert("Unable to load delivery details.");
         }
     };
 
     // Open accept modal
     const handleOpenAccept = async delivery => {
-        const details = await fetchDeliveryDetails(getId(delivery));
+        const details = await fetchDeliveryDetails(
+            getId(delivery),
+            delivery
+        );
 
         if (details) {
             setAcceptTarget(details);
@@ -185,9 +328,13 @@ function CollectorPickups() {
             setAcceptTarget(null);
 
             await fetchDeliveries();
+
         } catch (err) {
             setActionError(
-                getErrorMessage(err, "Unable to accept delivery.")
+                getErrorMessage(
+                    err,
+                    "Unable to accept delivery."
+                )
             );
         } finally {
             setSubmitting(false);
@@ -208,6 +355,7 @@ function CollectorPickups() {
             await startPickup(getId(delivery));
 
             await fetchDeliveries();
+
         } catch (err) {
             alert(
                 getErrorMessage(err, "Unable to start pickup.")
@@ -231,6 +379,7 @@ function CollectorPickups() {
             await completeDelivery(getId(delivery));
 
             await fetchDeliveries();
+
         } catch (err) {
             alert(
                 getErrorMessage(err, "Unable to complete delivery.")
@@ -278,6 +427,7 @@ function CollectorPickups() {
             setReason("");
 
             await fetchDeliveries();
+
         } catch (err) {
             setActionError(
                 getErrorMessage(

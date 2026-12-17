@@ -1,0 +1,203 @@
+.my-bids-page {
+    width: 100%;
+}
+
+.my-bids-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.my-bids-header h1 {
+    margin: 0;
+    color: #17231b;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.my-bids-header p {
+    margin: 8px 0 0;
+    color: #647067;
+    font-size: 14px;
+}
+
+.my-bids-count {
+    flex-shrink: 0;
+}
+
+.my-bids-message {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    padding: 48px 20px;
+    color: #68766d;
+    background: #fff;
+    border: 1px dashed #cbd8ce;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.my-bids-message h2,
+.my-bids-message p {
+    margin: 0;
+}
+
+.my-bids-message h2 {
+    color: #263c32;
+    font-size: 17px;
+}
+
+.my-bids-error p {
+    color: #a92c2c;
+}
+
+.my-bids-error button {
+    min-height: 38px;
+    padding: 0 14px;
+    color: #fff;
+    background: #16a34a;
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.my-bids-groups {
+    display: grid;
+    gap: 12px;
+}
+
+.my-bids-product {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e9e3;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(20, 40, 26, 0.045);
+}
+
+.my-bids-product summary {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 19px;
+    color: #263c32;
+    cursor: pointer;
+    list-style: none;
+}
+
+.my-bids-product summary::-webkit-details-marker {
+    display: none;
+}
+
+.my-bids-product summary:focus-visible {
+    outline: 3px solid rgba(22, 163, 74, 0.2);
+    outline-offset: -3px;
+}
+
+.my-bids-product[open] summary {
+    border-bottom: 1px solid #edf2ee;
+}
+
+.my-bids-product summary > svg {
+    flex-shrink: 0;
+    color: #438354;
+    transition: transform 0.18s ease;
+}
+
+.my-bids-product[open] summary > svg {
+    transform: rotate(180deg);
+}
+
+.my-bids-product-summary {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.my-bids-product-summary strong {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.my-bids-product-summary span {
+    color: #77847a;
+    font-size: 12px;
+}
+
+.my-bids-product-content {
+    display: grid;
+    gap: 12px;
+    padding: 15px 19px 19px;
+}
+
+.my-bids-product-content > a {
+    justify-self: start;
+    color: #287341;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.my-bids-product-content > a:hover {
+    text-decoration: underline;
+}
+
+.my-bids-product-content ul {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.my-bids-item {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+    padding: 13px;
+    background: #f7faf7;
+    border: 1px solid #edf2ee;
+    border-radius: 10px;
+}
+
+.my-bids-item > div {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.my-bids-item span {
+    color: #77847a;
+    font-size: 11px;
+}
+
+.my-bids-item strong {
+    color: #25352a;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .my-bids-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .my-bids-count {
+        margin-top: 0 !important;
+    }
+
+    .my-bids-product summary,
+    .my-bids-product-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+}

@@ -17,17 +17,8 @@ const mapUser = (result) => ({
 
 export const AuthProvider = ({ children }) => {
 
-    const [user, setUser] = useState(
-          import.meta.env.DEV
-        ? {
-            userId: 1,
-            name: "Test Seller",
-            email: "seller@test.com",
-            accountType: "SuperAdmin", // Or COLLECTOR
-        }
-        : null
-    );
-    const [loading, setLoading] = useState(!import.meta.env.DEV);
+    const [user, setUser] = useState( null );
+    const [loading, setLoading] = useState(true);
 
     // Restore authentication when application loads
     useEffect(() => {
@@ -35,7 +26,6 @@ export const AuthProvider = ({ children }) => {
         let isMounted = true;
 
         const initializeAuth = async () => {
-            if (import.meta.env.DEV) return;
             try {
 
                 const result = await refreshToken();

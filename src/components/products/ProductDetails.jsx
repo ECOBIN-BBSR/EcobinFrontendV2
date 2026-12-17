@@ -6,6 +6,10 @@ import "../../Styles/products/productCards.css";
 
 function ProductDetails({ product, onViewBids }) {
     const [imageFailed, setImageFailed] = useState(false);
+    const categoryName = product.categoryName ??
+        product.category?.name ??
+        product.category ??
+        "";
     const imageUrl = product.imageUrls?.[0];
     const createdDate = product.createdAt ? new Date(product.createdAt) : null;
     const formattedDate = createdDate && !Number.isNaN(createdDate.getTime())
@@ -33,7 +37,7 @@ function ProductDetails({ product, onViewBids }) {
                     </div>
                 )}
                 <span className="product-details-image-caption">
-                    {product.category || "Product listing"}
+                    {categoryName || "Product listing"}
                 </span>
             </div>
 
@@ -44,7 +48,7 @@ function ProductDetails({ product, onViewBids }) {
                         <h2>{product.name || "Untitled product"}</h2>
                     </div>
                     <span className="product-details-category">
-                        {product.category || "Uncategorized"}
+                        {categoryName || "Uncategorized"}
                     </span>
                 </div>
 
