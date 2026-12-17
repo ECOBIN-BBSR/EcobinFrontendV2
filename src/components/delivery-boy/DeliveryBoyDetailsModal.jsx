@@ -24,15 +24,6 @@ const DeliveryBoyDetailsModal = ({
     const destinationAddress =
         delivery.destinationAddress ?? delivery.DestinationAddress;
 
-    const productId =
-        delivery.productId ?? delivery.ProductId;
-
-    const sellerId =
-        delivery.sellerId ?? delivery.SellerId;
-
-    const collectorId =
-        delivery.collectorId ?? delivery.CollectorId;
-
     const notes = delivery.notes ?? delivery.Notes;
 
     const schedule =
@@ -40,6 +31,41 @@ const DeliveryBoyDetailsModal = ({
 
     const startAt = schedule?.startAt ?? schedule?.StartAt;
     const endAt = schedule?.endAt ?? schedule?.EndAt;
+
+    // Enriched product, seller and collector details
+    const product = delivery.product;
+    const seller = delivery.seller;
+    const collector = delivery.collector;
+
+    const productName =
+        product?.name ?? product?.Name ?? "Product not available";
+
+    const productBrand = product?.brand ?? product?.Brand;
+    const productModel = product?.model ?? product?.Model;
+
+    const productCategory =
+        product?.categoryName ?? product?.CategoryName;
+
+    const productCondition =
+        product?.condition ?? product?.Condition;
+
+    const sellerName =
+        seller?.name ?? seller?.Name ?? "Seller not available";
+
+    const sellerEmail =
+        seller?.email ?? seller?.Email;
+
+    const sellerPhone =
+        seller?.phone ?? seller?.Phone;
+
+    const collectorName =
+        collector?.name ?? collector?.Name ?? "Not assigned";
+
+    const collectorEmail =
+        collector?.email ?? collector?.Email;
+
+    const collectorPhone =
+        collector?.phone ?? collector?.Phone;
 
     const formatDateTime = (value) => {
         if (!value) return "Not specified";
@@ -72,14 +98,33 @@ const DeliveryBoyDetailsModal = ({
                 </div>
 
                 <div className="pickup-details-body">
+
+                    {/* Product Details */}
                     <div className="pickup-detail-row">
                         <Package size={18} />
                         <div>
-                            <strong>Product ID</strong>
-                            <p>{productId || "Not available"}</p>
+                            <strong>Product</strong>
+                            <p>{productName}</p>
+
+                            {productBrand && (
+                                <p>Brand: {productBrand}</p>
+                            )}
+
+                            {productModel && (
+                                <p>Model: {productModel}</p>
+                            )}
+
+                            {productCategory && (
+                                <p>Category: {productCategory}</p>
+                            )}
+
+                            {productCondition && (
+                                <p>Condition: {productCondition}</p>
+                            )}
                         </div>
                     </div>
 
+                    {/* Pickup Address */}
                     <div className="pickup-detail-row">
                         <MapPin size={18} />
                         <div>
@@ -88,6 +133,7 @@ const DeliveryBoyDetailsModal = ({
                         </div>
                     </div>
 
+                    {/* Destination Address */}
                     <div className="pickup-detail-row">
                         <MapPin size={18} />
                         <div>
@@ -96,6 +142,7 @@ const DeliveryBoyDetailsModal = ({
                         </div>
                     </div>
 
+                    {/* Collection Schedule */}
                     <div className="pickup-detail-row">
                         <CalendarDays size={18} />
                         <div>
@@ -105,22 +152,41 @@ const DeliveryBoyDetailsModal = ({
                         </div>
                     </div>
 
+                    {/* Seller Details */}
                     <div className="pickup-detail-row">
                         <User size={18} />
                         <div>
-                            <strong>Seller ID</strong>
-                            <p>{sellerId || "Not available"}</p>
+                            <strong>Seller Details</strong>
+                            <p>{sellerName}</p>
+
+                            {sellerEmail && (
+                                <p>Email: {sellerEmail}</p>
+                            )}
+
+                            {sellerPhone && (
+                                <p>Phone: {sellerPhone}</p>
+                            )}
                         </div>
                     </div>
 
+                    {/* Collector Details */}
                     <div className="pickup-detail-row">
                         <User size={18} />
                         <div>
-                            <strong>Collector ID</strong>
-                            <p>{collectorId || "Not available"}</p>
+                            <strong>Collector Details</strong>
+                            <p>{collectorName}</p>
+
+                            {collectorEmail && (
+                                <p>Email: {collectorEmail}</p>
+                            )}
+
+                            {collectorPhone && (
+                                <p>Phone: {collectorPhone}</p>
+                            )}
                         </div>
                     </div>
 
+                    {/* Additional Notes */}
                     {notes && (
                         <div className="pickup-detail-row">
                             <Truck size={18} />

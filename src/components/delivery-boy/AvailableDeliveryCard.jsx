@@ -1,4 +1,3 @@
-
 import {
     MapPin,
     CalendarDays,
@@ -21,8 +20,17 @@ const AvailableDeliveryCard = ({
     const destinationAddress =
         delivery.destinationAddress ?? delivery.DestinationAddress;
 
-    const productId =
-        delivery.productId ?? delivery.ProductId;
+    // Enriched product details
+    const product = delivery.product;
+
+    const productName =
+        product?.name ?? product?.Name ?? "Product not available";
+
+    const productBrand =
+        product?.brand ?? product?.Brand;
+
+    const productModel =
+        product?.model ?? product?.Model;
 
     const schedule =
         delivery.selectedSchedule ?? delivery.SelectedSchedule;
@@ -44,6 +52,7 @@ const AvailableDeliveryCard = ({
             <div className="pickup-card-top">
                 <div>
                     <h3>Delivery #{id}</h3>
+
                     <span className="pickup-status accepted">
                         Accepted
                     </span>
@@ -70,7 +79,7 @@ const AvailableDeliveryCard = ({
                 <div className="pickup-detail-row">
                     <CalendarDays size={17} />
                     <div>
-                        <strong>Collection Schedule</strong>
+                        <strong>Confirmed Collection Schedule</strong>
                         <p>{formatDateTime(startAt)}</p>
                         <p>to {formatDateTime(endAt)}</p>
                     </div>
@@ -79,8 +88,16 @@ const AvailableDeliveryCard = ({
                 <div className="pickup-detail-row">
                     <Package size={17} />
                     <div>
-                        <strong>Product ID</strong>
-                        <p>{productId || "Not available"}</p>
+                        <strong>Product</strong>
+                        <p>{productName}</p>
+
+                        {productBrand && (
+                            <p>Brand: {productBrand}</p>
+                        )}
+
+                        {productModel && (
+                            <p>Model: {productModel}</p>
+                        )}
                     </div>
                 </div>
             </div>

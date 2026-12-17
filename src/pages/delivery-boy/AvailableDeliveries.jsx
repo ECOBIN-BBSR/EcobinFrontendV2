@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 
@@ -9,8 +8,8 @@ import {
 
 import AvailableDeliveryList from "../../components/delivery-boy/AvailableDeliveryList";
 import DeliveryBoyDetailsModal from "../../components/delivery-boy/DeliveryBoyDetailsModal";
-
-import "../../Styles/seller/sellerPickups.css";
+import { enrichDeliveries } from "../../services/deliveryEnrichmentService";
+import "../../Styles/delivery-boy/delivery-boy.css";
 
 const AvailableDeliveries = () => {
     const [deliveries, setDeliveries] = useState([]);
@@ -27,7 +26,11 @@ const AvailableDeliveries = () => {
 
             const data = await getAvailableDeliveries();
 
-            setDeliveries(Array.isArray(data) ? data : []);
+            const deliveryData = Array.isArray(data) ? data : [];
+
+            const enrichedData = await enrichDeliveries(deliveryData);
+
+            setDeliveries(enrichedData);
         } catch (err) {
             console.error("Failed to fetch available deliveries:", err);
 

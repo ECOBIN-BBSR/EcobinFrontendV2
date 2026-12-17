@@ -1,4 +1,3 @@
-
 import {
     MapPin,
     CalendarDays,
@@ -26,8 +25,11 @@ const MyDeliveryCard = ({
     const destinationAddress =
         delivery.destinationAddress ?? delivery.DestinationAddress;
 
-    const productId =
-        delivery.productId ?? delivery.ProductId;
+    const product = delivery.product;
+
+    const productName = product?.name ?? product?.Name ?? "Product not available";
+    const productBrand = product?.brand ?? product?.Brand;
+    const productModel = product?.model ?? product?.Model;
 
     const schedule =
         delivery.selectedSchedule ?? delivery.SelectedSchedule;
@@ -96,8 +98,16 @@ const MyDeliveryCard = ({
                 <div className="pickup-detail-row">
                     <Package size={17} />
                     <div>
-                        <strong>Product ID</strong>
-                        <p>{productId || "Not available"}</p>
+                        <strong>Product</strong>
+                        <p>{productName}</p>
+
+                        {productBrand && (
+                            <p>Brand: {productBrand}</p>
+                        )}
+
+                        {productModel && (
+                            <p>Model: {productModel}</p>
+                        )}
                     </div>
                 </div>
             </div>

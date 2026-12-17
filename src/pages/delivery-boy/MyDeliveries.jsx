@@ -14,8 +14,8 @@ import {
 import MyDeliveryList from "../../components/delivery-boy/MyDeliveryList";
 import DeliveryBoyDetailsModal from "../../components/delivery-boy/DeliveryBoyDetailsModal";
 import DeliveryFailureModal from "../../components/delivery-boy/DeliveryFailureModal";
-
-import "../../Styles/seller/sellerPickups.css";
+import { enrichDeliveries } from "../../services/deliveryEnrichmentService";
+import "../../Styles/delivery-boy/delivery-boy.css";
 
 const MyDeliveries = () => {
     const [deliveries, setDeliveries] = useState([]);
@@ -34,7 +34,11 @@ const MyDeliveries = () => {
 
             const data = await getMyDeliveries();
 
-            setDeliveries(Array.isArray(data) ? data : []);
+            const deliveryData = Array.isArray(data) ? data : [];
+
+            const enrichedData = await enrichDeliveries(deliveryData);
+
+            setDeliveries(enrichedData);
         } catch (err) {
             console.error("Failed to fetch my deliveries:", err);
 

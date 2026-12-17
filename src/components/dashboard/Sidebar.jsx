@@ -1,12 +1,9 @@
-
 import { NavLink } from "react-router-dom";
 import {
     LayoutDashboard,
     Package,
     Search,
     Gavel,
-    ShoppingBag,
-    PlusCircle,
     ClipboardList,
     User,
     Users,
@@ -14,7 +11,6 @@ import {
 } from "lucide-react";
 
 const navigation = {
-
     Collector: [
         {
             name: "Dashboard",
@@ -31,7 +27,7 @@ const navigation = {
             path: "/collector/my-bids",
             icon: Gavel
         },
-                {
+        {
             name: "My Chats",
             path: "/collector/my-chats",
             icon: User
@@ -39,7 +35,7 @@ const navigation = {
         {
             name: "My Pickups",
             path: "/collector/pickups",
-            icon: User
+            icon: ClipboardList
         }
     ],
 
@@ -59,7 +55,7 @@ const navigation = {
             path: "/seller/bids",
             icon: Gavel
         },
-                {
+        {
             name: "Chats",
             path: "/seller/chats",
             icon: User
@@ -93,59 +89,52 @@ const navigation = {
             icon: User
         }
     ],
-    
+
     SuperAdmin: [
-        { 
-            name: "Dashboard", 
-            path: "/superadmin", 
-            icon: LayoutDashboard 
+        {
+            name: "Dashboard",
+            path: "/superadmin",
+            icon: LayoutDashboard
         },
-        { 
-            name: "Users", 
-            path: "/superadmin/users", 
-            icon: Users },
-        { 
-            name: "Bids", 
-            path: "/superadmin/bids", 
-            icon: Gavel },
-        { 
-            name: "Pickups / Deliveries", 
-            path: "/superadmin/deliveries", 
-            icon: Truck 
+        {
+            name: "Users",
+            path: "/superadmin/users",
+            icon: Users
         },
-        { 
-            name: "Products", 
-            path: "/superadmin/products", 
+        {
+            name: "Bids",
+            path: "/superadmin/bids",
+            icon: Gavel
+        },
+        {
+            name: "Pickups / Deliveries",
+            path: "/superadmin/deliveries",
+            icon: Truck
+        },
+        {
+            name: "Products",
+            path: "/superadmin/products",
             icon: Package
         }
     ]
-
 };
 
-function Sidebar({ role, collapsed, activePath }) {
-
+function Sidebar({ role, collapsed }) {
     const items = navigation[role] || [];
 
     return (
         <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
-
             <div className="sidebar-content">
-
                 {items.map((item) => {
-
                     const Icon = item.icon;
 
                     return (
                         <NavLink
                             key={item.path}
                             to={item.path}
-                            end={item.path === `/${role.toLowerCase()}`}
+                            end={item.name === "Dashboard"}
                             className={({ isActive }) =>
-                                `sidebar-link ${
-                                    isActive || item.path === activePath
-                                        ? "active"
-                                        : ""
-                                }`
+                                `sidebar-link ${isActive ? "active" : ""}`
                             }
                             title={collapsed ? item.name : ""}
                         >
@@ -154,13 +143,10 @@ function Sidebar({ role, collapsed, activePath }) {
                             {!collapsed && (
                                 <span>{item.name}</span>
                             )}
-
                         </NavLink>
                     );
                 })}
-
             </div>
-
         </aside>
     );
 }

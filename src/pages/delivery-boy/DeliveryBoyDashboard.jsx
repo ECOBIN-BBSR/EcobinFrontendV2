@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { RefreshCw, Truck } from "lucide-react";
 
@@ -11,8 +10,7 @@ import {
 } from "../../services/deliveryService";
 
 import DeliveryBoyStats from "../../components/delivery-boy/DeliveryBoyStats";
-
-import "../../Styles/seller/sellerPickups.css";
+import "../../Styles/delivery-boy/delivery-boy.css";
 
 const DeliveryBoyDashboard = () => {
     const [stats, setStats] = useState({
