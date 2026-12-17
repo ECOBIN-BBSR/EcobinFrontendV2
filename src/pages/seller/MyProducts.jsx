@@ -56,7 +56,9 @@ function MyProducts() {
 
         return products.filter(product =>
             product.name?.toLowerCase().includes(query) ||
-            product.category?.toLowerCase().includes(query)
+            (product.categoryName ?? product.category?.name ?? product.category)
+                ?.toLowerCase()
+                .includes(query)
         );
     }, [products, search]);
 

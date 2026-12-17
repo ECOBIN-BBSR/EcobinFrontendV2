@@ -2,6 +2,27 @@
 import api from "./api";
 
 const PRODUCT_API = "/v1/products";
+const PRODUCT_CATEGORY_API = "/v1/product-categories";
+
+export const getAllProductCategories = async () => {
+    const response = await api.get(PRODUCT_CATEGORY_API);
+    return response.data;
+};
+
+export const createProductCategory = async (category) => {
+    const response = await api.post(PRODUCT_CATEGORY_API, category);
+    return response.data;
+};
+
+export const updateProductCategory = async (id, category) => {
+    const response = await api.put(`${PRODUCT_CATEGORY_API}/${id}`, category);
+    return response.data;
+};
+
+export const deleteProductCategory = async (id) => {
+    const response = await api.delete(`${PRODUCT_CATEGORY_API}/${id}`);
+    return response.data;
+};
 
 // GET: Get all active products
 export const getAllProducts = async () => {
@@ -37,6 +58,11 @@ export const createProduct = async (productData, images = []) => {
 // GET: Get product by ID
 export const getProductById = async (id) => {
     const response = await api.get(`${PRODUCT_API}/${id}`);
+    return response.data;
+};
+// GET: Get product category by ID
+export const getProductCategoryById = async (id) => {
+    const response = await api.get(`${PRODUCT_CATEGORY_API}/${id}`);
     return response.data;
 };
 

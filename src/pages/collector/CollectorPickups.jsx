@@ -218,7 +218,10 @@ function CollectorPickups() {
                 delivery.seller?.name ?? delivery.seller?.Name,
                 delivery.product?.name ?? delivery.product?.Name,
                 delivery.product?.brand ?? delivery.product?.Brand,
-                delivery.product?.category ?? delivery.product?.Category
+                delivery.product?.categoryName ??
+                    delivery.product?.category?.name ??
+                    delivery.product?.category ??
+                    delivery.product?.Category
             ];
 
             const matchesSearch = searchableFields.some(value =>

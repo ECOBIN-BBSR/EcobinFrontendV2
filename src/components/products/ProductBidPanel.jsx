@@ -338,7 +338,7 @@ function ProductBidPanel({ product }) {
                                 ? (
                                     <>
                                         Rs. {formattedAmount}
-                                        {isOwnHighestBid && " (You)"}
+                                        {isOwnHighestBid && " (Me)"}
                                     </>
                                 )
                                 : "No bids yet"}
@@ -504,7 +504,7 @@ function ProductBidPanel({ product }) {
                                     ? (
                                         <>
                                             Rs. {formattedAmount}
-                                            {isOwnHighestBid && " (You)"}
+                                            {isOwnHighestBid && " (Me)"}
                                         </>
                                     )
                                     : "No bids yet"}
