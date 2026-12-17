@@ -1,7 +1,7 @@
 
 import api from "./api";
 
-const PRODUCT_API = "http://localhost:8081/api/v1/products";
+const PRODUCT_API = "/v1/products";
 
 // GET: Get all active products
 export const getAllProducts = async () => {
