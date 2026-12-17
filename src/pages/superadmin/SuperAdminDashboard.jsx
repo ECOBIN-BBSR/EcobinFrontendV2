@@ -15,14 +15,6 @@ import {
   Cell,
 } from "recharts";
 
-import {
-  getAdminSummary,
-  getRevenueAndPickups,
-  getCategoryDistribution,
-  getTopProducts,
-  getRecentTransactions,
-  getEnvironmentalImpact,
-} from "../../services/adminAnalyticsService";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import "../../Styles/superadmin/superadmin-dashboard.css";
@@ -35,6 +27,54 @@ const CATEGORY_COLORS = [
   "#DCEDE2",
   "#8AA99A",
 ];
+
+// DEMO DATA FOR FRONTEND PREVIEW ONLY.
+// Replace these values with backend API responses when the analytics endpoints are ready.
+const DEMO_SUMMARY = {
+  totalProductsListed: 128,
+  productsSold: 86,
+  totalSellerRevenue: 124500,
+  activeListings: 42,
+};
+
+const DEMO_REVENUE_PICKUPS = [
+  { month: "Jul", sellerRevenue: 10000, collectorPickups: 18 },
+  { month: "Aug", sellerRevenue: 15000, collectorPickups: 24 },
+  { month: "Sep", sellerRevenue: 18000, collectorPickups: 31 },
+  { month: "Oct", sellerRevenue: 22000, collectorPickups: 35 },
+  { month: "Nov", sellerRevenue: 27500, collectorPickups: 43 },
+  { month: "Dec", sellerRevenue: 32000, collectorPickups: 52 },
+];
+
+const DEMO_CATEGORIES = [
+  { categoryName: "Computer Components", productCount: 30 },
+  { categoryName: "Mobile Phones", productCount: 26 },
+  { categoryName: "Laptops", productCount: 22 },
+  { categoryName: "Batteries", productCount: 18 },
+  { categoryName: "Accessories", productCount: 18 },
+  { categoryName: "Other Electronics", productCount: 14 },
+];
+
+const DEMO_TOP_PRODUCTS = [
+  { productId: 1, productName: "Used Laptops", categoryName: "Laptops", unitsSold: 14 },
+  { productId: 2, productName: "Mobile Components", categoryName: "Mobile Phones", unitsSold: 11 },
+  { productId: 3, productName: "Computer RAM", categoryName: "Computer Components", unitsSold: 9 },
+  { productId: 4, productName: "Circuit Boards", categoryName: "Computer Components", unitsSold: 7 },
+  { productId: 5, productName: "Battery Packs", categoryName: "Batteries", unitsSold: 5 },
+];
+
+const DEMO_TRANSACTIONS = [
+  { transactionId: 101, productName: "Dell Latitude Laptop", sellerName: "Seller 01", collectorName: "Collector 04", amount: 8000, status: "COMPLETED" },
+  { transactionId: 102, productName: "RAM Module", sellerName: "Seller 03", collectorName: "Collector 02", amount: 1200, status: "COMPLETED" },
+  { transactionId: 103, productName: "Battery Pack", sellerName: "Seller 02", collectorName: "Collector 01", amount: 900, status: "PENDING" },
+  { transactionId: 104, productName: "Cisco Router Power Unit", sellerName: "Seller 05", collectorName: "Collector 03", amount: 1650, status: "CANCELLED" },
+];
+
+const DEMO_ENVIRONMENTAL_IMPACT = {
+  ewasteReusedKg: 125,
+  devicesRecovered: 32,
+  ewasteDivertedKg: 180,
+};
 
 const formatCurrency = (value) => {
   if (value === null || value === undefined) return "—";
@@ -63,94 +103,16 @@ function SuperAdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const fetchDashboardData = useCallback(async () => {
+  const fetchDashboardData = useCallback(() => {
+    // Reload the local demo values while backend analytics endpoints are pending.
     setLoading(true);
     setError("");
-
-    const results = await Promise.allSettled([
-      getAdminSummary(),
-      getRevenueAndPickups(),
-      getCategoryDistribution(),
-      getTopProducts(),
-      getRecentTransactions(),
-      getEnvironmentalImpact(),
-    ]);
-
-    const [
-      summaryResult,
-      revenueResult,
-      categoryResult,
-      productsResult,
-      transactionsResult,
-      impactResult,
-    ] = results;
-
-    const failedSections = [];
-
-    if (summaryResult.status === "fulfilled") {
-      setSummary(summaryResult.value);
-    } else {
-      setSummary(null);
-      failedSections.push("Summary");
-    }
-
-    if (revenueResult.status === "fulfilled") {
-      setRevenuePickups(
-        Array.isArray(revenueResult.value)
-          ? revenueResult.value
-          : []
-      );
-    } else {
-      setRevenuePickups([]);
-      failedSections.push("Revenue and pickups");
-    }
-
-    if (categoryResult.status === "fulfilled") {
-      setCategories(
-        Array.isArray(categoryResult.value)
-          ? categoryResult.value
-          : []
-      );
-    } else {
-      setCategories([]);
-      failedSections.push("Categories");
-    }
-
-    if (productsResult.status === "fulfilled") {
-      setTopProducts(
-        Array.isArray(productsResult.value)
-          ? productsResult.value
-          : []
-      );
-    } else {
-      setTopProducts([]);
-      failedSections.push("Top products");
-    }
-
-    if (transactionsResult.status === "fulfilled") {
-      setTransactions(
-        Array.isArray(transactionsResult.value)
-          ? transactionsResult.value
-          : []
-      );
-    } else {
-      setTransactions([]);
-      failedSections.push("Transactions");
-    }
-
-    if (impactResult.status === "fulfilled") {
-      setEnvironmentalImpact(impactResult.value);
-    } else {
-      setEnvironmentalImpact(null);
-      failedSections.push("Environmental impact");
-    }
-
-    if (failedSections.length > 0) {
-      setError(
-        `Unable to load: ${failedSections.join(", ")}.`
-      );
-    }
-
+    setSummary(DEMO_SUMMARY);
+    setRevenuePickups(DEMO_REVENUE_PICKUPS);
+    setCategories(DEMO_CATEGORIES);
+    setTopProducts(DEMO_TOP_PRODUCTS);
+    setTransactions(DEMO_TRANSACTIONS);
+    setEnvironmentalImpact(DEMO_ENVIRONMENTAL_IMPACT);
     setLoading(false);
   }, []);
 
@@ -436,7 +398,7 @@ function SuperAdminDashboard() {
           <div className="superadmin-panel-header">
             <div>
               <h2>Revenue Overview</h2>
-              <p>Monthly seller revenue and collector pickups</p>
+              <p>Demo data · Monthly seller revenue and collector pickups</p>
             </div>
           </div>
 
@@ -522,7 +484,7 @@ function SuperAdminDashboard() {
           <div className="superadmin-panel-header">
             <div>
               <h2>Product Category Distribution</h2>
-              <p>Marketplace products by category</p>
+              <p>Demo data · Marketplace products by category</p>
             </div>
           </div>
 
@@ -532,18 +494,18 @@ function SuperAdminDashboard() {
             <div className="superadmin-category-content">
 
               <div className="superadmin-donut-wrapper">
-                <ResponsiveContainer width="100%" height={250}>
-                  <PieChart>
-                    <Pie
-                      data={categories}
-                      dataKey="productCount"
-                      nameKey="categoryName"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={55}
-                      outerRadius={85}
-                      paddingAngle={3}
-                    >
+                <ResponsiveContainer width="100%" height={210}>
+                    <PieChart>
+                        <Pie
+                        data={categories}
+                        dataKey="productCount"
+                        nameKey="categoryName"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={42}
+                        outerRadius={65}
+                        paddingAngle={3}
+                        >
                       {categories.map((item, index) => (
                         <Cell
                           key={item.categoryName}
@@ -594,7 +556,7 @@ function SuperAdminDashboard() {
           <div className="superadmin-panel-header">
             <div>
               <h2>Top Performing Products</h2>
-              <p>Best-selling items by units sold</p>
+              <p>Demo data · Best-selling items by units sold</p>
             </div>
           </div>
 
@@ -697,7 +659,7 @@ function SuperAdminDashboard() {
           <div className="superadmin-panel-header">
             <div>
               <h2>Recent Platform Transactions</h2>
-              <p>Latest e-waste orders</p>
+              <p>Demo data · Latest e-waste orders</p>
             </div>
           </div>
 
