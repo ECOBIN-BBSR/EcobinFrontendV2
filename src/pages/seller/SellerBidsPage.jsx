@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import { Clock3, Info, Package } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import bidService from "../../services/bidService";
 import { getProductById } from "../../services/productService";
+import { useAuth } from "../../context/AuthContext";
+import { createOrGetChatRoom } from "../../services/chatService";
 
 import "../../Styles/seller/sellerBids.css";
+
+
 
 function isNoBidsError(error) {
     const message = error.response?.data?.message;
@@ -48,6 +52,11 @@ function getBidStatus(bid) {
 }
 
 function SellerBidsPage() {
+    const navigate = useNavigate();
+    const { user } = useAuth();
+
+    const [isOpeningChat, setIsOpeningChat] = useState(false);
+    const [chatError, setChatError] = useState("");
     const location = useLocation();
     const productId = location.state?.productId;
     const [product, setProduct] = useState(null);
@@ -60,6 +69,44 @@ function SellerBidsPage() {
     const [isUpdatingBid, setIsUpdatingBid] = useState(false);
     const [showLockInfo, setShowLockInfo] = useState(false);
     const [reloadCount, setReloadCount] = useState(0);
+
+    const handleOpenChat = async (bid) => {
+        const bidId = getBidId(bid);
+        const userId = user?.userId;
+
+        if (!bidId || !userId) {
+            setChatError("Bid ID or user information is unavailable.");
+            return;
+        }
+
+        try {
+            setIsOpeningChat(true);
+            setChatError("");
+
+            const chatRoom = await createOrGetChatRoom(bidId, userId);
+
+            if (!chatRoom?.id) {
+                throw new Error("Chat Service did not return a valid chat room.");
+            }
+
+            navigate("/seller/chats", {
+                state: {
+                    chatId: chatRoom.id,
+                },
+            });
+
+        } catch (err) {
+            console.error("Failed to open chat:", err);
+
+            setChatError(
+                err.response?.data?.message ||
+                err.message ||
+                "Unable to open chat. Please try again."
+            );
+        } finally {
+            setIsOpeningChat(false);
+        }
+    };
 
     useEffect(() => {
         const timer = window.setInterval(() => setNow(Date.now()), 1000);
@@ -373,6 +420,12 @@ function SellerBidsPage() {
                         )}
                     </section>
 
+                    {chatError && (
+                        <p className="seller-bids-error" role="alert">
+                            {chatError}
+                        </p>
+                    )}
+                    
                     <section className="seller-bids-list-section" aria-labelledby="seller-bids-list-heading">
                         <div className="seller-bids-list-header">
                             <h2 id="seller-bids-list-heading">All bids</h2>
@@ -401,6 +454,17 @@ function SellerBidsPage() {
                                             <span className={`seller-bids-status seller-bids-status--${statusClass}`}>
                                                 {status}
                                             </span>
+
+                                            {status === "ACCEPTED" && (
+                                                <button
+                                                    type="button"
+                                                    className="seller-bids-open-chat-button"
+                                                    onClick={() => handleOpenChat(bid)}
+                                                    disabled={isOpeningChat}
+                                                >
+                                                    {isOpeningChat ? "Opening..." : "Open Chat"}
+                                                </button>
+                                            )}
                                         </li>
                                     );
                                 })}

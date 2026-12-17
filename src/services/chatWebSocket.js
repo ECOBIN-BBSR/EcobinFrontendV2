@@ -1,14 +1,17 @@
 import { Client } from "@stomp/stompjs";
 
-const WS_BASE_URL = import.meta.env.VITE_WS_BASE_URL;
-
 export function createChatWebSocket({
     chatId,
     userId,
+    accessToken, // Add this
     onMessage,
 }) {
     const client = new Client({
-        brokerURL: `${WS_BASE_URL}/ws-native`,
+        brokerURL: "ws://localhost:5119/ws-native",
+
+        connectHeaders: {
+            Authorization: `Bearer ${accessToken}`,
+        },
 
         reconnectDelay: 5000,
         heartbeatIncoming: 4000,
@@ -17,30 +20,18 @@ export function createChatWebSocket({
         onConnect: () => {
             console.log("STOMP connected");
 
-            client.subscribe(
-                `/topic/chats/${chatId}`,
-                (message) => {
-                    try {
-                        const receivedMessage = JSON.parse(message.body);
-
-                        onMessage(receivedMessage);
-
-                    } catch (error) {
-                        console.error(
-                            "Invalid WebSocket message:",
-                            error
-                        );
-                    }
+            client.subscribe(`/topic/chats/${chatId}`, (message) => {
+                try {
+                    const receivedMessage = JSON.parse(message.body);
+                    onMessage(receivedMessage);
+                } catch (error) {
+                    console.error("Invalid WebSocket message:", error);
                 }
-            );
+            });
         },
 
         onStompError: (frame) => {
-            console.error(
-                "STOMP error:",
-                frame.headers,
-                frame.body
-            );
+            console.error("STOMP error:", frame.headers, frame.body);
         },
 
         onWebSocketError: (error) => {
@@ -53,9 +44,7 @@ export function createChatWebSocket({
     return {
         publishMessage(content) {
             if (!client.connected) {
-                throw new Error(
-                    "WebSocket is not connected yet."
-                );
+                throw new Error("WebSocket is not connected yet.");
             }
 
             client.publish({

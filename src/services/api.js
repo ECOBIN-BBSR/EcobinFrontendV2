@@ -8,6 +8,8 @@ export const setAccessToken = (token) => {
     accessToken = token;
 };
 
+export const getAccessToken = () => accessToken;
+
 // Clear access token
 export const clearAccessToken = () => {
     accessToken = null;

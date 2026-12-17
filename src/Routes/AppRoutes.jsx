@@ -77,9 +77,11 @@ function AppRoutes() {
                     />
 
                     {/* Collector Chat */}
+                    
                     <Route
                         path="my-chats"
-                        element={<RoutePlaceholder title="My Chats" />}/>
+                        element={<ChatPage />}
+                    />
                     <Route path="my-account" element={<MyAccount />}
                 />
                 <Route
