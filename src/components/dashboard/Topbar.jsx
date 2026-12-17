@@ -21,6 +21,9 @@ function Topbar({ onToggleSidebar }) {
         else if (role === "SuperAdmin") {
             navigate("/superadmin/my-account");
         }
+        else if (role === "DeliveryBoy") {
+            navigate("/delivery-boy/my-account");
+        }
     };
 
     const handleLogout = async () => {

@@ -12,10 +12,14 @@ const bidService = {
   },
 
   // 2. Update bid status
-  updateBidStatus: async (bidId, status) => {
+  updateBidStatus: async (bidId, status, sellerId = null, collectorId = null) => {
     const response = await api.put(
       `${BASE_URL}/${bidId}/status`,
-      { status }
+      {
+        status,
+        sellerId,
+        collectorId
+      }
     );
     return response.data;
   },

@@ -710,6 +710,12 @@
     font-size: 13px;
 }
 
+.admin-product-delete-status {
+    margin-top: 10px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
 /* Responsive */
 
 @media (max-width: 600px) {

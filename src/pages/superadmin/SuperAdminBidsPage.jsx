@@ -122,7 +122,7 @@ function SuperAdminBidsPage() {
                 }
 
                 if (!Array.isArray(bids)) {
-                    throw new Error(`The bid service returned an invalid list for product ${productId}.`);
+                    throw new Error("The bid service returned an invalid bid list.");
                 }
 
                 return {
@@ -176,10 +176,8 @@ function SuperAdminBidsPage() {
                 bids: group.bids.filter(bid => {
                     const collector = bid._collector;
                     const values = [
-                        group.productId,
                         group.product.name,
                         group.product.Name,
-                        bid._collectorId,
                         collector?.name,
                         collector?.Name,
                         collector?.email,
@@ -270,7 +268,7 @@ function SuperAdminBidsPage() {
                             type="search"
                             value={search}
                             onChange={event => setSearch(event.target.value)}
-                            placeholder="Search product, bidder, or ID"
+                            placeholder="Search product or bidder"
                         />
                     </label>
                 </div>
@@ -313,7 +311,6 @@ function SuperAdminBidsPage() {
                                 onClick={() => toggleProduct(group.productId)}
                             >
                                 <span className="admin-bids-product-label">
-                                    <span>Product ID: {group.productId}</span>
                                     <strong>{group.product.name ?? group.product.Name ?? "Unnamed product"}</strong>
                                 </span>
                                 <span className="admin-bids-product-actions">
@@ -358,15 +355,8 @@ function SuperAdminBidsPage() {
                                                     <strong>
                                                         {collector?.name ??
                                                             collector?.Name ??
-                                                            (bid._collectorId == null
-                                                                ? "Bidder details unavailable"
-                                                                : `Bidder #${bid._collectorId}`)}
+                                                            "Bidder details unavailable"}
                                                     </strong>
-                                                    {bid._collectorId != null && (
-                                                        <span className="admin-bids-secondary">
-                                                            ID: {bid._collectorId}
-                                                        </span>
-                                                    )}
                                                 </td>
                                                 <td>
                                                     <span>{collector?.email ?? collector?.Email ?? "Email unavailable"}</span>
