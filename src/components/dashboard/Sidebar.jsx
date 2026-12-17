@@ -10,7 +10,8 @@ import {
     ClipboardList,
     User,
     Users,
-    Truck
+    Truck,
+    Wallet
 } from "lucide-react";
 
 const navigation = {
@@ -40,6 +41,11 @@ const navigation = {
             name: "My Pickups",
             path: "/collector/pickups",
             icon: User
+        },
+        {
+            name: "Payments",
+            path: "/collector/payments",
+            icon: Wallet
         }
     ],
 
@@ -68,6 +74,11 @@ const navigation = {
             name: "Pickups",
             path: "/seller/pickups",
             icon: ClipboardList
+        },
+        {
+            name: "Payments",
+            path: "/seller/payments",
+            icon: Wallet
         }
     ],
     SuperAdmin: [

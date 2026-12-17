@@ -19,6 +19,7 @@ import CollectorPickups from "../pages/collector/CollectorPickups";
 import Register from "../pages/Register";
 import UsersPage from "../pages/superadmin/Users";
 import SuperAdminProductsPage from "../pages/superadmin/SuperAdminProductsPage";
+import Payments from "../pages/payments/Payments";
 
 function DashboardAccess({ role }) {
     return <ProtectedRoutes allowedRoles={[role]} />;
@@ -77,6 +78,10 @@ function AppRoutes() {
                     path="pickups"
                     element={<CollectorPickups />}
                 />
+                <Route
+                    path="payments"
+                    element={<Payments />}
+                />
                 </Route>
             </Route>
 
@@ -111,6 +116,10 @@ function AppRoutes() {
                     <Route path="my-account" element={<MyAccount />}/>
 
                     <Route path="pickups" element={<SellerPickups />} />
+                    <Route
+                        path="payments"
+                        element={<Payments />}
+                    />
                 </Route>
             </Route>
 
