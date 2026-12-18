@@ -13,7 +13,7 @@ body,
 
 .dashboard-layout {
     min-height: 100vh;
-    background: #f5f7fa;
+    background: #f4f7f5;
 }
 
 
@@ -37,10 +37,10 @@ body,
 
     padding: 0 28px;
 
-    background: rgba(255, 255, 255, 0.97);
-    border-bottom: 1px solid #e5eee8;
+    background: #31564f;
+    border-bottom: 1px solid #2a4b45;
 
-    box-shadow: 0 2px 8px rgba(15, 50, 30, 0.04);
+    box-shadow: 0 2px 8px rgba(18, 55, 43, 0.12);
 }
 
 /* LEFT SECTION */
@@ -58,7 +58,7 @@ body,
     font-weight: 750;
     letter-spacing: -0.7px;
 
-    color: #14532d;
+    color: #ffffff;
 }
 
 /* RIGHT SECTION */
@@ -97,12 +97,12 @@ body,
     border-radius: 10px;
 
     background: transparent;
-    color: #374151;
+    color: #ffffff;
 }
 
 .menu-button:hover {
-    background: #ecfdf3;
-    color: #15803d;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
 }
 
 /* NOTIFICATION BUTTON */
@@ -114,12 +114,12 @@ body,
     border-radius: 50%;
 
     background: transparent;
-    color: #4b5563;
+    color: #ffffff;
 }
 
 .topbar-icon:hover {
-    background: #ecfdf3;
-    color: #15803d;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
 }
 
 /* PROFILE BUTTON */
@@ -134,15 +134,15 @@ body,
     border-radius: 9px;
 
     background: transparent;
-    color: #374151;
+    color: #ffffff;
 
     font-size: 14px;
     font-weight: 600;
 }
 
 .profile-button:hover {
-    background: #ecfdf3;
-    color: #15803d;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
 }
 
 /* LOGOUT BUTTON */
@@ -156,25 +156,25 @@ body,
 
     border-radius: 9px;
 
-    background: #fff5f5;
-    color: #dc2626;
+    background: #ffffff;
+    color: #ef3f43;
 
     font-size: 14px;
     font-weight: 600;
 
-    border: 1px solid #fee2e2;
+    border: 1px solid #ffffff;
 }
 
 .logout-button:hover {
-    background: #fee2e2;
-    border-color: #fecaca;
-    color: #b91c1c;
+    background: #fff1f1;
+    border-color: #fff1f1;
+    color: #d93035;
 }
 
 /* KEYBOARD ACCESSIBILITY */
 
 .topbar button:focus-visible {
-    outline: 2px solid #16a34a;
+    outline: 2px solid #d7e8df;
     outline-offset: 3px;
 }
 
@@ -240,8 +240,8 @@ body,
     top: 65px;
     left: 0;
 
-    background: white;
-    border-right: 1px solid #e5e7eb;
+    background: #31564f;
+    border-right: 1px solid #2a4b45;
 
     transition: width 0.25s ease;
 
@@ -268,7 +268,7 @@ body,
     margin-bottom: 8px;
 
     text-decoration: none;
-    color: #374151;
+    color: #edf5f1;
 
     border-radius: 8px;
     white-space: nowrap;
@@ -277,12 +277,13 @@ body,
 }
 
 .sidebar-link:hover {
-    background: #f1f5f9;
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
 }
 
 .sidebar-link.active {
-    background: #16a34a;
-    color: white;
+    background: #36b66b;
+    color: #ffffff;
 }
 
 /* MAIN CONTENT */
@@ -291,9 +292,10 @@ body,
     margin-left: 250px;
     margin-top: 65px;
 
-    min-height: 100%;
+    min-height: calc(100vh - 65px);
+    background: #f4f7f5;
 
-    padding: 28px 30px;
+    padding: 32px;
 
     transition: margin-left 0.25s ease;
 }
