@@ -97,6 +97,11 @@ const navigation = {
             icon: Users
         },
         {
+            name: "Products",
+            path: "/superadmin/products",
+            icon: Package
+        },
+        {
             name: "Bids",
             path: "/superadmin/bids",
             icon: Gavel
@@ -105,11 +110,6 @@ const navigation = {
             name: "Pickups / Deliveries",
             path: "/superadmin/deliveries",
             icon: Truck
-        },
-        {
-            name: "Products",
-            path: "/superadmin/products",
-            icon: Package
         }
     ]
 };
