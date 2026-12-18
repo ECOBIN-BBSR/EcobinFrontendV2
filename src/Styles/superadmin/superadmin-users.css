@@ -241,13 +241,26 @@
     width: 39px;
     height: 39px;
     border-radius: 50%;
-    background: #dcfce7;
-    color: #15803d;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 15px;
+}
+
+.users-avatar.seller {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.users-avatar.collector {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.users-avatar.super-admin {
+    background: #fee2e2;
+    color: #dc2626;
 }
 
 .users-user-info > div:last-child {
@@ -447,17 +460,17 @@
     color: #b7791f;
 }
 
-.users-status.active {
+.users-status.accept {
     background: #e7f5ec;
     color: #23834a;
 }
 
-.users-status.rejected {
+.users-status.reject {
     background: #feecec;
     color: #c53030;
 }
 
-.users-status.suspended {
+.users-status.suspend {
     background: #eeeef2;
     color: #626270;
 }
@@ -851,5 +864,39 @@
 
     .users-filter-options button {
         padding: 9px 13px;
+    }
+}
+/* Four statistic cards */
+.users-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Delivery Boy statistic */
+.users-stat-icon.purple {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+/* Delivery Boy avatar */
+.users-avatar.delivery-boy {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+/* Delivery Boy account type */
+.users-type.delivery-boy {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+@media (max-width: 900px) {
+    .users-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .users-stats {
+        grid-template-columns: 1fr;
     }
 }

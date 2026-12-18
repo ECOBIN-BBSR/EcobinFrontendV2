@@ -5,10 +5,8 @@ import {
     getMyDeliveries,
     getDeliveryById,
     acceptDelivery,
-    startPickup,
     completeDelivery,
-    cancelDelivery,
-    failDelivery
+    cancelDelivery
 } from "../../services/deliveryService";
 
 import { getUsersByIds } from "../../services/userServices";
@@ -198,7 +196,12 @@ function CollectorPickups() {
 
         active: deliveries.filter(
             delivery =>
-                ["Accepted", "Pickup"].includes(getStatus(delivery))
+                [
+                    "Accepted",
+                    "DeliveryAssigned",
+                    "Pickup",
+                    "InTransit"
+                ].includes(getStatus(delivery))
         ).length,
 
         completed: deliveries.filter(
@@ -215,10 +218,14 @@ function CollectorPickups() {
                 getId(delivery),
                 getProductId(delivery),
                 getAddress(delivery),
+                delivery.destinationAddress ?? delivery.DestinationAddress,
                 delivery.seller?.name ?? delivery.seller?.Name,
                 delivery.product?.name ?? delivery.product?.Name,
                 delivery.product?.brand ?? delivery.product?.Brand,
-                delivery.product?.category ?? delivery.product?.Category
+                delivery.product?.categoryName ??
+                    delivery.product?.category?.name ??
+                    delivery.product?.category ??
+                    delivery.product?.Category
             ];
 
             const matchesSearch = searchableFields.some(value =>
@@ -232,7 +239,6 @@ function CollectorPickups() {
             return matchesSearch && matchesFilter;
         });
     }, [deliveries, search, activeFilter]);
-
 
     // Attach previously fetched seller and product information
     // to delivery details
@@ -309,7 +315,7 @@ function CollectorPickups() {
         }
     };
 
-    // Accept delivery
+    // Accept delivery and confirm selected schedule
     const handleAccept = async scheduleOptionId => {
         try {
             setSubmitting(true);
@@ -338,40 +344,17 @@ function CollectorPickups() {
         }
     };
 
-    // Start pickup
-    const handleStartPickup = async delivery => {
-        const confirmed = window.confirm(
-            `Are you sure you want to start pickup for delivery #${getId(delivery)}?`
-        );
-
-        if (!confirmed) return;
-
-        try {
-            setSubmitting(true);
-
-            await startPickup(getId(delivery));
-
-            await fetchDeliveries();
-
-        } catch (err) {
-            alert(
-                getErrorMessage(err, "Unable to start pickup.")
-            );
-        } finally {
-            setSubmitting(false);
-        }
-    };
-
-    // Complete delivery
+    // Confirm receipt of delivery
     const handleComplete = async delivery => {
         const confirmed = window.confirm(
-            `Are you sure you want to complete delivery #${getId(delivery)}?`
+            `Are you sure you want to confirm receipt of delivery #${getId(delivery)}?`
         );
 
         if (!confirmed) return;
 
         try {
             setSubmitting(true);
+            setActionError("");
 
             await completeDelivery(getId(delivery));
 
@@ -379,25 +362,25 @@ function CollectorPickups() {
 
         } catch (err) {
             alert(
-                getErrorMessage(err, "Unable to complete delivery.")
+                getErrorMessage(
+                    err,
+                    "Unable to confirm delivery receipt."
+                )
             );
         } finally {
             setSubmitting(false);
         }
     };
 
-    // Open cancel/fail reason modal
-    const handleOpenReason = (delivery, type) => {
+    // Open cancellation reason modal
+    const handleOpenCancel = delivery => {
         setReason("");
         setActionError("");
 
-        setReasonTarget({
-            delivery,
-            type
-        });
+        setReasonTarget(delivery);
     };
 
-    // Submit cancel/fail
+    // Submit cancellation
     const handleReasonSubmit = async () => {
         if (!reason.trim()) {
             setActionError("Please provide a reason.");
@@ -408,17 +391,12 @@ function CollectorPickups() {
             setSubmitting(true);
             setActionError("");
 
-            const id = getId(reasonTarget.delivery);
-
-            if (reasonTarget.type === "cancel") {
-                await cancelDelivery(id, {
+            await cancelDelivery(
+                getId(reasonTarget),
+                {
                     reason: reason.trim()
-                });
-            } else {
-                await failDelivery(id, {
-                    reason: reason.trim()
-                });
-            }
+                }
+            );
 
             setReasonTarget(null);
             setReason("");
@@ -429,9 +407,7 @@ function CollectorPickups() {
             setActionError(
                 getErrorMessage(
                     err,
-                    reasonTarget.type === "cancel"
-                        ? "Unable to cancel delivery."
-                        : "Unable to mark delivery as failed."
+                    "Unable to cancel delivery."
                 )
             );
         } finally {
@@ -447,7 +423,7 @@ function CollectorPickups() {
                 <div>
                     <h1>My Pickups</h1>
                     <p>
-                        Manage your assigned deliveries and pickup requests.
+                        Manage delivery requests and track their progress.
                     </p>
                 </div>
             </div>
@@ -460,9 +436,9 @@ function CollectorPickups() {
 
                 <div className="pickup-list-header">
                     <div>
-                        <h2>Assigned Deliveries</h2>
+                        <h2>My Deliveries</h2>
                         <p>
-                            View and manage deliveries assigned to you.
+                            Review delivery requests and confirm received deliveries.
                         </p>
                     </div>
 
@@ -495,14 +471,8 @@ function CollectorPickups() {
                     error={error}
                     onRetry={fetchDeliveries}
                     onAccept={handleOpenAccept}
-                    onStartPickup={handleStartPickup}
                     onComplete={handleComplete}
-                    onCancel={delivery =>
-                        handleOpenReason(delivery, "cancel")
-                    }
-                    onFail={delivery =>
-                        handleOpenReason(delivery, "fail")
-                    }
+                    onCancel={handleOpenCancel}
                     onViewDetails={handleViewDetails}
                 />
 
@@ -530,19 +500,11 @@ function CollectorPickups() {
                 />
             )}
 
-            {/* Cancel / Fail Modal */}
+            {/* Cancellation Reason Modal */}
             {reasonTarget && (
                 <DeliveryReasonModal
-                    title={
-                        reasonTarget.type === "cancel"
-                            ? "Cancel Delivery"
-                            : "Mark Delivery as Failed"
-                    }
-                    description={
-                        reasonTarget.type === "cancel"
-                            ? "Please provide a reason for cancelling this delivery."
-                            : "Please explain why this delivery could not be completed."
-                    }
+                    title="Cancel Delivery"
+                    description="Please provide a reason for cancelling this delivery."
                     reason={reason}
                     onReasonChange={setReason}
                     loading={submitting}

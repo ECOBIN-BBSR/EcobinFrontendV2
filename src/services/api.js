@@ -8,6 +8,8 @@ export const setAccessToken = (token) => {
     accessToken = token;
 };
 
+export const getAccessToken = () => accessToken;
+
 // Clear access token
 export const clearAccessToken = () => {
     accessToken = null;
@@ -17,9 +19,9 @@ export const clearAccessToken = () => {
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     withCredentials: true,
-    headers: {
-        "Content-Type": "application/json",
-    },
+    // headers: {
+    //     "Content-Type": "application/json",
+    // },
 });
 
 // Single shared refresh function

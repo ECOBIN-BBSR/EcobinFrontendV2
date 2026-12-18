@@ -14,6 +14,7 @@ import ProductDetails from "../../components/products/ProductDetails";
 import ProductBidPanel from "../../components/products/ProductBidPanel";
 import {
     deleteProduct,
+    getAllProductCategories,
     getProductById,
     updateProduct
 } from "../../services/productService";
@@ -24,7 +25,7 @@ import "../../Styles/products/productDetailsPage.css";
 const getEditableProduct = product => ({
     name: product.name || "",
     description: product.description || "",
-    category: product.category || "",
+    categoryId: product.categoryId || "",
     condition: product.condition || "",
     brand: product.brand || "",
     model: product.model || "",
@@ -66,6 +67,48 @@ function ProductDetailsPage({
     const [actionMessage, setActionMessage] = useState("");
     const [isSaving, setIsSaving] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [categories, setCategories] = useState([]);
+    const [categoriesLoading, setCategoriesLoading] = useState(true);
+    const [categoryError, setCategoryError] = useState("");
+
+    useEffect(() => {
+        if (!sellerActions) {
+            return undefined;
+        }
+
+        let isCurrent = true;
+
+        const fetchCategories = async () => {
+            try {
+                const result = await getAllProductCategories();
+                if (!Array.isArray(result)) {
+                    throw new Error("The category service returned an invalid category list.");
+                }
+
+                if (isCurrent) {
+                    setCategories(result);
+                }
+            } catch (fetchError) {
+                if (isCurrent) {
+                    setCategoryError(
+                        fetchError.response?.data?.message ||
+                        fetchError.message ||
+                        "Unable to load product categories."
+                    );
+                }
+            } finally {
+                if (isCurrent) {
+                    setCategoriesLoading(false);
+                }
+            }
+        };
+
+        fetchCategories();
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [sellerActions]);
 
     useEffect(() => {
         let isCurrent = true;
@@ -352,12 +395,25 @@ function ProductDetailsPage({
                                     <div className="seller-product-edit-row">
                                         <label>
                                             Category
-                                            <input
-                                                name="category"
-                                                value={editForm.category}
+                                            <select
+                                                name="categoryId"
+                                                value={editForm.categoryId}
                                                 onChange={handleEditChange}
                                                 required
-                                            />
+                                                disabled={categoriesLoading || Boolean(categoryError)}
+                                            >
+                                                <option value="">Select category</option>
+                                                {categories.map(category => (
+                                                    <option key={category.id} value={category.id}>
+                                                        {category.name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                            {categoryError && (
+                                                <span className="seller-product-action-error" role="alert">
+                                                    {categoryError}
+                                                </span>
+                                            )}
                                         </label>
                                         <label>
                                             Condition

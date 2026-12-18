@@ -305,6 +305,16 @@
     color: #b91c1c;
 }
 
+.pickup-status.deliveryassigned {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.pickup-status.intransit {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
 .pickup-card-details {
     display: flex;
     flex-direction: column;

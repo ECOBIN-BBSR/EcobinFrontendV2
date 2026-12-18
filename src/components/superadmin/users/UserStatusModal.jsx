@@ -1,21 +1,19 @@
-
 import { useState } from "react";
 import { X, ShieldCheck, Loader2 } from "lucide-react";
 
 const STATUSES = [
-    { label: "Pending", value: 1 },
-    { label: "Active", value: 2 },
-    { label: "Rejected", value: 3 },
-    { label: "Suspended", value: 4 }
+    { label: "Accept", value: 2 },
+    { label: "Reject", value: 3 },
+    { label: "Suspend", value: 4 }
 ];
 
 // Converts API status into numeric enum value
 const getStatusValue = (value) => {
     const statusMap = {
         pending: 1,
-        active: 2,
-        rejected: 3,
-        suspended: 4
+        accept: 2,
+        reject: 3,
+        suspend: 4
     };
 
     if (typeof value === "number") return value;

@@ -15,6 +15,14 @@ function Topbar({ onToggleSidebar }) {
         }
         else if (role === "Collector") {
             navigate("/collector/my-account");
+        }else if (role === "DeliveryBoy") {
+            navigate("/delivery-boy/my-account");
+        }
+        else if (role === "SuperAdmin") {
+            navigate("/superadmin/my-account");
+        }
+        else if (role === "DeliveryBoy") {
+            navigate("/delivery-boy/my-account");
         }
     };
 

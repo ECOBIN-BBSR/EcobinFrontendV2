@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 
@@ -24,12 +23,8 @@ function UsersPage() {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
-    // Selected user for the two modals
     const [selectedUser, setSelectedUser] = useState(null);
-
-    // Which modal is currently open
     const [activeModal, setActiveModal] = useState(null);
-
     const [statusFilter, setStatusFilter] = useState("All");
 
     const fetchUsers = useCallback(async () => {
@@ -88,7 +83,6 @@ function UsersPage() {
         try {
             await updateUserStatus(selectedUser.id, newStatus);
 
-            // Update local state without fetching all users again
             setUsers((previousUsers) =>
                 previousUsers.map((user) =>
                     user.id === selectedUser.id
@@ -96,11 +90,6 @@ function UsersPage() {
                         : user
                 )
             );
-
-            setSelectedUser((previousUser) => ({
-                ...previousUser,
-                userStatus: newStatus
-            }));
 
             setActiveModal(null);
             setSelectedUser(null);
@@ -115,10 +104,9 @@ function UsersPage() {
         }
     };
 
-    // Search and account type filtering
+    // Account type and status filtering
     const filteredUsers = useMemo(() => {
         return users.filter((user) => {
-
             const accountType = String(
                 user.accountType ?? ""
             ).toLowerCase();
@@ -129,18 +117,23 @@ function UsersPage() {
             const isCollector =
                 accountType === "collector" || accountType === "2";
 
+            const isDeliveryBoy =
+                accountType === "deliveryboy" || accountType === "4";
+
             // Account type filtering
             const matchesType =
-                (filter === "All" && (isSeller || isCollector)) ||
+                (filter === "All" &&
+                    (isSeller || isCollector || isDeliveryBoy)) ||
                 (filter === "Seller" && isSeller) ||
-                (filter === "Collector" && isCollector);
+                (filter === "Collector" && isCollector) ||
+                (filter === "DeliveryBoy" && isDeliveryBoy);
 
-            // Account status filtering
+            // Normalize backend status values
             const statusMap = {
                 "1": "Pending",
-                "2": "Active",
-                "3": "Rejected",
-                "4": "Suspended"
+                "2": "Accept",
+                "3": "Reject",
+                "4": "Suspend"
             };
 
             const userStatus = statusMap[
@@ -152,7 +145,7 @@ function UsersPage() {
                 userStatus.toLowerCase() === statusFilter.toLowerCase();
 
             // Search filtering
-            const query = search.toLowerCase();
+            const query = search.trim().toLowerCase();
 
             const matchesSearch = [
                 user.name,
@@ -167,14 +160,20 @@ function UsersPage() {
         });
     }, [users, search, filter, statusFilter]);
 
+    // Statistics
     const sellers = users.filter((user) => {
-        const type = String(user.accountType).toLowerCase();
+        const type = String(user.accountType ?? "").toLowerCase();
         return type === "seller" || type === "1";
     }).length;
 
     const collectors = users.filter((user) => {
-        const type = String(user.accountType).toLowerCase();
+        const type = String(user.accountType ?? "").toLowerCase();
         return type === "collector" || type === "2";
+    }).length;
+
+    const deliveryBoys = users.filter((user) => {
+        const type = String(user.accountType ?? "").toLowerCase();
+        return type === "deliveryboy" || type === "4";
     }).length;
 
     return (
@@ -184,7 +183,7 @@ function UsersPage() {
                 <div>
                     <h1>Manage Users</h1>
                     <p>
-                        View and manage registered sellers and collectors.
+                        View and manage registered sellers, collectors and delivery boys.
                     </p>
                 </div>
 
@@ -202,9 +201,10 @@ function UsersPage() {
             </div>
 
             <UserStats
-                total={sellers + collectors}
+                total={sellers + collectors + deliveryBoys}
                 sellers={sellers}
                 collectors={collectors}
+                deliveryBoys={deliveryBoys}
             />
 
             <section className="users-content">

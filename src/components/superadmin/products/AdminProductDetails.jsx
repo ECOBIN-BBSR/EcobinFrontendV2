@@ -1,16 +1,77 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X, Trash2 } from "lucide-react";
 
 import ProductDetails from "../../products/ProductDetails";
+import bidService from "../../../services/bidService";
 import { deleteProduct } from "../../../services/productService";
 
 function AdminProductDetails({ product, onClose, onDeleted }) {
     const [deleting, setDeleting] = useState(false);
     const [error, setError] = useState("");
+    const [bidCheckStatus, setBidCheckStatus] = useState("loading");
+    const [hasRunningBids, setHasRunningBids] = useState(false);
+    const [bidCheckError, setBidCheckError] = useState("");
+    const productId = product?.id ?? product?.Id;
+
+    useEffect(() => {
+        let isCurrent = true;
+        setBidCheckStatus("loading");
+        setHasRunningBids(false);
+        setBidCheckError("");
+
+        const checkProductBids = async () => {
+            try {
+                const bids = await bidService.getBidsByProduct(productId);
+                if (!Array.isArray(bids)) {
+                    throw new Error("The bid service returned an invalid response.");
+                }
+
+                if (isCurrent) {
+                    setHasRunningBids(bids.length > 0);
+                    setBidCheckStatus("complete");
+                }
+            } catch (bidError) {
+                const message = bidError.response?.data?.message;
+                const noBidsFound =
+                    bidError.response?.status === 400 &&
+                    typeof message === "string" &&
+                    message.trim().toLowerCase() === "no bids found for this product";
+
+                if (isCurrent) {
+                    if (noBidsFound) {
+                        setHasRunningBids(false);
+                        setBidCheckStatus("complete");
+                    } else {
+                        console.error("Failed to check product bids:", bidError);
+                        setBidCheckError(
+                            message || bidError.message ||
+                            "Unable to check whether this product has running bids."
+                        );
+                        setBidCheckStatus("error");
+                    }
+                }
+            }
+        };
+
+        if (productId == null) {
+            setBidCheckError("Unable to check bids because the product ID is unavailable.");
+            setBidCheckStatus("error");
+        } else {
+            void checkProductBids();
+        }
+
+        return () => {
+            isCurrent = false;
+        };
+    }, [productId]);
 
     if (!product) return null;
 
     const handleDelete = async () => {
+        if (bidCheckStatus !== "complete" || hasRunningBids) {
+            return;
+        }
+
         const confirmed = window.confirm(
             `Are you sure you want to delete "${product.name ?? product.Name}"?`
         );
@@ -20,8 +81,6 @@ function AdminProductDetails({ product, onClose, onDeleted }) {
         try {
             setDeleting(true);
             setError("");
-
-            const productId = product.id ?? product.Id;
 
             await deleteProduct(productId);
 
@@ -70,13 +129,28 @@ function AdminProductDetails({ product, onClose, onDeleted }) {
                         {error}
                     </p>
                 )}
+                {bidCheckStatus === "loading" && (
+                    <p className="admin-product-delete-status" role="status">
+                        Checking for running bids...
+                    </p>
+                )}
+                {hasRunningBids && (
+                    <p className="admin-product-delete-error" role="alert">
+                        This product cannot be deleted because it has running bids.
+                    </p>
+                )}
+                {bidCheckError && (
+                    <p className="admin-product-delete-error" role="alert">
+                        {bidCheckError} Deletion is unavailable until bid status can be verified.
+                    </p>
+                )}
 
                 <div className="admin-product-details-actions">
                     <button
                         type="button"
                         className="admin-product-delete-button"
                         onClick={handleDelete}
-                        disabled={deleting}
+                        disabled={deleting || bidCheckStatus !== "complete" || hasRunningBids}
                     >
                         <Trash2 size={17} />
                         {deleting ? "Deleting..." : "Delete Product"}

@@ -4,6 +4,7 @@ import { Gavel, Pencil, X } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 import bidService from "../../services/bidService";
+import { getUsersByIds } from "../../services/userServices";
 
 function formatCountdown(milliseconds) {
     const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
@@ -168,6 +169,10 @@ function ProductBidPanel({ product }) {
         deadlineTime !== null &&
         now !== null &&
         deadlineTime <= now;
+    const highestBidStatus = highestBid?.status ?? highestBid?.Status;
+    const highestBidAccepted =
+        typeof highestBidStatus === "string" &&
+        highestBidStatus.trim().toUpperCase() === "ACCEPTED";
 
     const highestBidId =
         highestBid?.bidId ?? highestBid?.id ??
@@ -244,7 +249,7 @@ function ProductBidPanel({ product }) {
             return;
         }
 
-        if (bidExpired) {
+        if (bidExpired || highestBidAccepted) {
             setFormError("Bidding has ended for this product.");
             return;
         }
@@ -267,6 +272,12 @@ function ProductBidPanel({ product }) {
             return;
         }
 
+        const productOwnerId = product?.ownerId ?? product?.OwnerId;
+        if (!isEditingBid && productOwnerId == null) {
+            setFormError("The product owner could not be identified.");
+            return;
+        }
+
         try {
             setIsSubmitting(true);
             if (isEditingBid) {
@@ -281,10 +292,30 @@ function ProductBidPanel({ product }) {
                     amount
                 );
             } else {
+                const owners = await getUsersByIds([productOwnerId]);
+                const owner = Array.isArray(owners)
+                    ? owners.find(
+                        candidate =>
+                            String(candidate.id ?? candidate.Id) ===
+                            String(productOwnerId)
+                    )
+                    : null;
+                const recipientEmail =
+                    owner?.email ?? owner?.Email;
+
+                if (
+                    typeof recipientEmail !== "string" ||
+                    !recipientEmail.trim()
+                ) {
+                    setFormError("The product owner's email could not be loaded.");
+                    return;
+                }
+
                 await bidService.placeBid({
                     productId: product.id,
                     collectorId: user.userId,
-                    bidPrice: amount
+                    bidPrice: amount,
+                    recipientEmail: recipientEmail.trim()
                 });
             }
 
@@ -314,7 +345,11 @@ function ProductBidPanel({ product }) {
     };
 
     const actionDisabled =
-        loading || Boolean(error) || bidExpired || !user?.userId;
+        loading ||
+        Boolean(error) ||
+        bidExpired ||
+        highestBidAccepted ||
+        !user?.userId;
 
 
     return (
@@ -338,7 +373,7 @@ function ProductBidPanel({ product }) {
                                 ? (
                                     <>
                                         Rs. {formattedAmount}
-                                        {isOwnHighestBid && " (You)"}
+                                        {isOwnHighestBid && " (Me)"}
                                     </>
                                 )
                                 : "No bids yet"}
@@ -349,7 +384,7 @@ function ProductBidPanel({ product }) {
                         You could be the first bidder!
                     </p>
                 )}
-                {!loading && !error && isOwnHighestBid && (
+                {!loading && !error && isOwnHighestBid && !highestBidAccepted && (
                     <>
                         <p className="product-bid-owner-message" role="status">
                             Your bid is currently the highest.
@@ -365,7 +400,11 @@ function ProductBidPanel({ product }) {
 
                 {/* Bid Countdown */}
 
-                {deadlineTime === null ? (
+                {highestBidAccepted ? (
+                    <p className="product-bid-countdown" role="status">
+                        Bid is over
+                    </p>
+                ) : deadlineTime === null ? (
                     <p className="product-bid-countdown">
                         Bid deadline unavailable
                     </p>
@@ -427,7 +466,7 @@ function ProductBidPanel({ product }) {
                 >
                     Place bid
                 </button>
-                {isOwnHighestBid && (
+                {isOwnHighestBid && !highestBidAccepted && (
                     <button
                         ref={editBidButtonRef}
                         className="product-bid-edit-button"
@@ -445,7 +484,7 @@ function ProductBidPanel({ product }) {
                     </button>
                 )}
 
-                {bidExpired && <span>Bidding has ended.</span>}
+                {bidExpired && !highestBidAccepted && <span>Bidding has ended.</span>}
                 {isOwnHighestBid && Number.isFinite(highestBidCreatedTime) && !bidEditWindowOpen && (
                     <span>The 30-minute edit window has ended.</span>
                 )}
@@ -504,7 +543,7 @@ function ProductBidPanel({ product }) {
                                     ? (
                                         <>
                                             Rs. {formattedAmount}
-                                            {isOwnHighestBid && " (You)"}
+                                            {isOwnHighestBid && " (Me)"}
                                         </>
                                     )
                                     : "No bids yet"}

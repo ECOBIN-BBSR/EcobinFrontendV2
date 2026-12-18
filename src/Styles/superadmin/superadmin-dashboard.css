@@ -1,0 +1,727 @@
+
+.superadmin-dashboard {
+  width: 100%;
+  padding: 24px;
+  color: #24372d;
+  background: #f7faf8;
+  min-height: 100vh;
+}
+
+.superadmin-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.superadmin-eyebrow {
+  color: #39815c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.superadmin-page-header h1 {
+  margin: 8px 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: #183c2b;
+}
+
+.superadmin-page-header p,
+.superadmin-panel-header p {
+  margin: 0;
+  color: #829087;
+  font-size: 13px;
+}
+
+/* KPI CARDS */
+
+.superadmin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.superadmin-stat-card {
+  background: #fff;
+  border: 1px solid #e8eee9;
+  border-radius: 13px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.superadmin-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #748078;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.superadmin-stat-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #eaf4ed;
+  color: #176b45;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.superadmin-stat-card h2 {
+  margin: 17px 0 7px;
+  color: #183c2b;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.superadmin-stat-card p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.stat-positive {
+  color: #39815c;
+}
+
+/* COMMON PANELS */
+
+.superadmin-panel {
+  background: #fff;
+  border: 1px solid #e8eee9;
+  border-radius: 13px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.superadmin-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.superadmin-panel-header h2 {
+  margin: 0 0 6px;
+  color: #244332;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.superadmin-period-label {
+  padding: 8px 11px;
+  background: #f1f6f2;
+  border-radius: 7px;
+  color: #50725d;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* REVENUE AND PICKUP CHART */
+
+.superadmin-activity-panel {
+  margin-bottom: 22px;
+}
+
+.superadmin-chart-container {
+  width: 100%;
+  min-height: 320px;
+}
+
+.superadmin-chart-note {
+  margin: 8px 0 0;
+  color: #929d95;
+  font-size: 11px;
+}
+
+/* CATEGORY AND TOP PRODUCTS */
+
+.superadmin-analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.superadmin-category-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.superadmin-donut-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.superadmin-donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.superadmin-donut-center strong {
+  color: #244332;
+  font-size: 21px;
+}
+
+.superadmin-donut-center span {
+  color: #87938b;
+  font-size: 10px;
+}
+
+.superadmin-category-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 110px;
+}
+
+.superadmin-category-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #68766e;
+  font-size: 11px;
+}
+
+.superadmin-category-item strong {
+  margin-left: auto;
+  color: #344c3c;
+}
+
+.superadmin-category-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+/* TOP PRODUCTS */
+
+.superadmin-top-products {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.superadmin-product-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.superadmin-product-rank {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #edf5ef;
+  border-radius: 8px;
+  color: #176b45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.superadmin-product-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.superadmin-product-info strong {
+  color: #344c3c;
+  font-size: 12px;
+}
+
+.superadmin-product-info span {
+  color: #929d95;
+  font-size: 10px;
+}
+
+.superadmin-progress-track {
+  width: 100%;
+  height: 5px;
+  background: #edf2ee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.superadmin-progress-fill {
+  height: 100%;
+  background: #39815c;
+  border-radius: 10px;
+}
+
+.superadmin-product-count {
+  color: #50725d;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* TRANSACTIONS TABLE */
+
+.superadmin-transactions-panel {
+  margin-bottom: 20px;
+}
+
+.superadmin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.superadmin-transactions-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.superadmin-transactions-table th {
+  padding: 13px 12px;
+  background: #f7faf8;
+  color: #75847a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.superadmin-transactions-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf1ee;
+  color: #526359;
+  font-size: 12px;
+}
+
+.superadmin-transactions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.superadmin-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-completed {
+  color: #23764b;
+  background: #e8f5ec;
+}
+
+.status-pending {
+  color: #a97719;
+  background: #fff5df;
+}
+
+.status-processing {
+  color: #4675a5;
+  background: #eaf2fb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .superadmin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .superadmin-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .superadmin-dashboard {
+    padding: 15px;
+  }
+
+  .superadmin-page-header h1 {
+    font-size: 22px;
+  }
+
+  .superadmin-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .superadmin-stat-card {
+    padding: 14px;
+  }
+
+  .superadmin-stat-card h2 {
+    font-size: 19px;
+  }
+
+  .superadmin-stat-top {
+    font-size: 10px;
+  }
+
+  .superadmin-panel {
+    padding: 15px;
+  }
+
+  .superadmin-panel-header h2 {
+    font-size: 14px;
+  }
+
+  .superadmin-category-content {
+    flex-direction: column;
+  }
+
+  .superadmin-donut-wrapper {
+    width: 100%;
+  }
+
+  .superadmin-category-legend {
+    width: 100%;
+  }
+
+  .superadmin-chart-container {
+    min-height: 280px;
+  }
+}
+
+/* HEADER ACTIONS */
+
+.superadmin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.superadmin-download-btn,
+.superadmin-refresh-btn {
+  padding: 10px 14px;
+  border: 1px solid #e3ebe5;
+  border-radius: 8px;
+  background: #fff;
+  color: #176b45;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.superadmin-download-btn {
+  background: #176b45;
+  color: #fff;
+}
+
+.superadmin-download-btn:hover {
+  background: #105536;
+}
+
+/* FIRST ROW: CHART, CATEGORY, TOP PRODUCTS */
+
+.superadmin-main-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.85fr;
+  gap: 16px;
+  margin-bottom: 18px;
+  align-items: stretch;
+}
+
+.superadmin-main-analytics-grid > .superadmin-panel {
+  min-width: 0;
+  padding: 17px;
+}
+
+.superadmin-main-analytics-grid .superadmin-panel-header {
+  margin-bottom: 12px;
+}
+
+.superadmin-main-analytics-grid .superadmin-panel-header h2 {
+  font-size: 14px;
+}
+
+.superadmin-main-analytics-grid .superadmin-panel-header p {
+  font-size: 11px;
+}
+
+.superadmin-category-content {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.superadmin-donut-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.superadmin-category-legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.superadmin-category-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.superadmin-category-item strong {
+  margin-left: auto;
+}
+
+/* TOP PRODUCTS */
+
+.superadmin-top-products {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.superadmin-product-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.superadmin-product-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.superadmin-product-info strong {
+  font-size: 11px;
+}
+
+.superadmin-product-info span {
+  font-size: 10px;
+}
+
+.superadmin-product-count {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* SECOND ROW: IMPACT + TRANSACTIONS */
+
+.superadmin-bottom-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 2fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.superadmin-impact-panel {
+  padding: 19px;
+  border: 1px solid #cce6d4;
+  border-radius: 13px;
+  background: #eaf6ed;
+  min-width: 0;
+}
+
+.superadmin-impact-panel .superadmin-panel-header h2 {
+  color: #244b35;
+  font-size: 15px;
+}
+
+.superadmin-impact-panel .superadmin-panel-header p {
+  color: #6b8874;
+  font-size: 11px;
+}
+
+.impact-leaf {
+  margin-right: 7px;
+  color: #39815c;
+}
+
+.superadmin-impact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.superadmin-impact-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 10px;
+  border: 1px solid #e4eee5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.superadmin-impact-icon {
+  display: flex;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8f4eb;
+  color: #39815c;
+  font-size: 15px;
+}
+
+.superadmin-impact-item span {
+  flex: 1;
+  color: #66756b;
+  font-size: 11px;
+}
+
+.superadmin-impact-item strong {
+  color: #26724b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* TRANSACTIONS */
+
+.superadmin-bottom-grid .superadmin-transactions-panel {
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 19px;
+}
+
+.superadmin-bottom-grid .superadmin-panel-header {
+  margin-bottom: 12px;
+}
+
+.superadmin-bottom-grid .superadmin-transactions-table {
+  min-width: 580px;
+}
+
+.superadmin-bottom-grid .superadmin-transactions-table th {
+  padding: 10px 8px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.superadmin-bottom-grid .superadmin-transactions-table td {
+  padding: 12px 8px;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .superadmin-main-analytics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .superadmin-main-analytics-grid > .superadmin-panel:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .superadmin-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .superadmin-main-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .superadmin-main-analytics-grid > .superadmin-panel:last-child {
+    grid-column: auto;
+  }
+
+  .superadmin-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .superadmin-category-content {
+    flex-direction: row;
+  }
+
+  .superadmin-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .superadmin-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+.superadmin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.superadmin-download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 1px solid #176b45;
+  border-radius: 8px;
+  background: #176b45;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.superadmin-download-btn:hover {
+  background: #105536;
+}
+
+.csv-download-btn {
+  background: #fff;
+  color: #176b45;
+}
+
+.csv-download-btn:hover {
+  background: #edf6ef;
+}
+
+.superadmin-refresh-btn {
+  padding: 10px 13px;
+  border: 1px solid #e3ebe5;
+  border-radius: 8px;
+  background: #fff;
+  color: #176b45;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .superadmin-header-actions {
+    width: 100%;
+  }
+
+  .superadmin-header-actions button {
+    flex: 1;
+  }
+}

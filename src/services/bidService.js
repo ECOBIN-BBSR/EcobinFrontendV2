@@ -1,7 +1,7 @@
 
 import api from "./api";
 
-const BASE_URL = "http://localhost:8082/api/v1/bids";
+const BASE_URL = "/v1/bids";
 
 const bidService = {
 
@@ -12,10 +12,14 @@ const bidService = {
   },
 
   // 2. Update bid status
-  updateBidStatus: async (bidId, status) => {
+  updateBidStatus: async (bidId, status, sellerId = null, collectorId = null) => {
     const response = await api.put(
       `${BASE_URL}/${bidId}/status`,
-      { status }
+      {
+        status,
+        sellerId,
+        collectorId
+      }
     );
     return response.data;
   },

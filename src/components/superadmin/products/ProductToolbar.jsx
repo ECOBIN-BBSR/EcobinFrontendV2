@@ -9,14 +9,6 @@ function ProductToolbar({
     loading,
     error
 }) {
-    const formatCategory = category =>
-        category
-            .split("_")
-            .map(word =>
-                word.charAt(0) + word.slice(1).toLowerCase()
-            )
-            .join(" ");
-
     return (
         <div className="admin-products-toolbar">
 
@@ -45,8 +37,8 @@ function ProductToolbar({
                     <option value="All">All categories</option>
 
                     {categories.map(category => (
-                        <option key={category} value={category}>
-                            {formatCategory(category)}
+                        <option key={category.id} value={category.id}>
+                            {category.name}
                         </option>
                     ))}
                 </select>

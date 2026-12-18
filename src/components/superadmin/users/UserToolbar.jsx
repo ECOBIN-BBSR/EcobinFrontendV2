@@ -1,4 +1,3 @@
-
 import { Search } from "lucide-react";
 
 function UserToolbar({
@@ -9,15 +8,25 @@ function UserToolbar({
     statusFilter,
     setStatusFilter
 }) {
-    const accountFilters = ["All", "Seller", "Collector"];
+    const accountFilters = [
+        "All",
+        "Seller",
+        "Collector",
+        "DeliveryBoy"
+    ];
 
     const statusFilters = [
         "All",
         "Pending",
-        "Active",
-        "Rejected",
-        "Suspended"
+        "Accept",
+        "Reject",
+        "Suspend"
     ];
+
+    const getFilterLabel = (item) => {
+        if (item === "DeliveryBoy") return "Delivery Boys";
+        return item;
+    };
 
     return (
         <div className="users-toolbar-container">
@@ -50,7 +59,7 @@ function UserToolbar({
                             className={filter === item ? "active" : ""}
                             onClick={() => setFilter(item)}
                         >
-                            {item}
+                            {getFilterLabel(item)}
                         </button>
                     ))}
 

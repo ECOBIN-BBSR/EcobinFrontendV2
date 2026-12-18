@@ -23,6 +23,124 @@
     margin-bottom: 25px;
 }
 
+.admin-products-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-products-add-category-btn {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 14px;
+    color: #ffffff;
+    background: #159447;
+    border: 1px solid #159447;
+    border-radius: 9px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-products-add-category-btn:hover {
+    background: #117a3a;
+}
+
+.admin-products-category-success {
+    margin: -10px 0 18px;
+    color: #17653a;
+    font-size: 13px;
+}
+
+.admin-products-category-load-error {
+    margin: -14px 0 18px;
+    color: #a52c2c;
+    font-size: 13px;
+}
+
+.admin-category-manager {
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #dce8e0;
+    border-radius: 10px;
+}
+
+.admin-category-manager summary {
+    padding: 14px 17px;
+    color: #33483a;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.admin-category-manager-controls {
+    padding: 0 17px 16px;
+}
+
+.admin-category-manager-controls > label {
+    display: block;
+    margin-bottom: 7px;
+    color: #65736a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-category-manager-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.admin-category-manager-actions select {
+    min-width: 0;
+    min-height: 39px;
+    flex: 1;
+    padding: 0 10px;
+    color: #263b30;
+    background: #ffffff;
+    border: 1px solid #dce8e0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.admin-category-manager-actions button {
+    min-height: 39px;
+    padding: 0 13px;
+    color: #287341;
+    background: #f0fbf5;
+    border: 1px solid #ccebd9;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-category-manager-actions .admin-category-manager-delete {
+    color: #a52c2c;
+    background: #fff7f7;
+    border-color: #efcaca;
+}
+
+.admin-category-manager-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.admin-category-manager-controls > p {
+    margin: 9px 0 0;
+    color: #78847c;
+    font-size: 12px;
+}
+
+.admin-category-manager-controls > .admin-category-manager-error {
+    color: #a52c2c;
+}
+
 .admin-products-header h1 {
     margin: 0 0 7px;
     font-size: 27px;
@@ -66,6 +184,134 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+/* =========================================
+   CATEGORY MODAL
+========================================= */
+
+.admin-category-modal-overlay {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 29, 21, 0.55);
+}
+
+.admin-category-modal {
+    width: min(100%, 440px);
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e2eee7;
+    border-radius: 14px;
+    box-shadow: 0 22px 65px rgba(13, 30, 20, 0.22);
+}
+
+.admin-category-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.admin-category-modal-header h2 {
+    margin: 0 0 6px;
+    color: #263b30;
+    font-size: 20px;
+}
+
+.admin-category-modal-header p {
+    margin: 0;
+    color: #78847c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-category-modal-header > button {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    color: #65736a;
+    background: #f5f8f6;
+    border: 1px solid #e2eee7;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.admin-category-modal-header > button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.admin-category-modal form > label {
+    display: block;
+    margin-bottom: 7px;
+    color: #394b40;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-category-modal form > input {
+    width: 100%;
+    min-height: 43px;
+    padding: 0 12px;
+    color: #263b30;
+    border: 1px solid #cfded4;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-category-modal form > input:focus {
+    border-color: #159447;
+    box-shadow: 0 0 0 3px rgba(21, 148, 71, 0.12);
+}
+
+.admin-category-modal-error {
+    margin: 9px 0 0;
+    color: #a52c2c;
+    font-size: 13px;
+}
+
+.admin-category-modal footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 24px;
+}
+
+.admin-category-modal footer button {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-category-cancel-btn {
+    color: #526157;
+    background: #ffffff;
+    border-color: #d5e0d8;
+}
+
+.admin-category-save-btn {
+    color: #ffffff;
+    background: #159447;
+    border-color: #159447;
+}
+
+.admin-category-modal footer button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 /* =========================================
@@ -461,6 +707,12 @@
 .admin-product-delete-error {
     margin-top: 10px;
     color: #dc2626;
+    font-size: 13px;
+}
+
+.admin-product-delete-status {
+    margin-top: 10px;
+    color: #4b5563;
     font-size: 13px;
 }
 
