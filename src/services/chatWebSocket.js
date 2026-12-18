@@ -7,7 +7,7 @@ export function createChatWebSocket({
     onMessage,
 }) {
     const client = new Client({
-        brokerURL: "ws://ecobingateway.onrender.com/ws-native",
+        brokerURL: "wss://ecobingateway.onrender.com/ws-native",
 
         connectHeaders: {
             Authorization: `Bearer ${accessToken}`,
